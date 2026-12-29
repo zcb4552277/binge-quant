@@ -48,7 +48,6 @@ select{background:#121a33;color:#fff;border:1px solid #33406b;border-radius:10px
 .corner.br{bottom:6px;right:6px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:14px}
 .panel{margin:8px;background:#101830;border:1px solid #27335c;border-radius:18px;padding:10px}
 .panel .bar{padding:0}
-.classbtn{width:100%;margin-top:8px;background:#ffc400;color:#1a1200;border-radius:999px;padding:12px;font-size:16px;font-weight:900}
 .desc{font-size:13px;color:#c3cdea;line-height:1.65;padding:10px 4px 2px}
 .search{margin:8px}.cnt{display:block;font-size:12px;font-weight:800;opacity:.85;margin-top:2px}.countbar{margin:8px;padding:10px 12px;background:#151e38;border:1px solid #27335c;border-radius:12px;font-weight:900;color:#ffd60a}
 .banner{transition:padding .25s}.banner.compact{padding:5px 4px 4px}.banner.compact .risk{display:none}.banner.compact h1{font-size:19px;margin:0}.banner.compact .contact{font-size:12px;margin-top:0;padding:1px 2px}.banner.compact .copywx{padding:3px 10px;font-size:12px}
@@ -67,12 +66,11 @@ html{scroll-padding-top:86px}#countbar,.panel{scroll-margin-top:86px}
 <button data-b="watch">⭐自选股 <span id="wn">0</span></button><button data-b="hold">💰我的持仓 <span id="hn">0</span></button><button data-b="flow">⚡资金异动抢筹</button>
 <button data-b="openPull">🌅开盘直拉</button><button data-b="noonPull">🌞午盘直拉</button><button data-b="tailPull">🌇尾盘拉升</button>
 <button data-b="tailFlow">🔥尾盘抢筹</button><button data-b="open">🌄隔天高开</button><button data-b="rank">📊涨跌排行榜</button>
-<button data-b="top6">🏆买入前6名</button><button data-b="market">📈大盘监控</button></div>
-<button class="classbtn" id="classbtn">📋分类榜单（快买快卖/负溢价/妖债等）</button>
-<div class="sub" id="classboards" style="display:none"><button data-b="fast">快买快卖</button>
-<button data-b="neg">负溢价</button><button data-b="low">低溢价</button><button data-b="yao">妖榜</button>
-<button data-b="prob">上涨概率</button><button data-b="speed">5分钟涨速</button><button data-b="vol">成交量/人气</button>
-<button data-b="auction">集合竞价</button><button data-b="signal">买卖信号</button><button data-b="all">全部</button></div>
+<button data-b="top6">🏆买入前6名</button><button data-b="market">📈大盘监控</button>
+<button data-b="fast">快买快卖</button><button data-b="signal">买卖信号</button><button data-b="neg">负溢价</button>
+<button data-b="low">低溢价</button><button data-b="yao">妖榜</button><button data-b="prob">上涨概率</button>
+<button data-b="speed">5分钟涨速</button><button data-b="vol">成交量/人气</button><button data-b="auction">集合竞价</button>
+<button data-b="all">全部</button><button id="calcbtn" style="grid-column:span 2;color:#ffd60a">套利计算器</button></div>
 </div></div><div class="sortbar" id="sortbar"><button data-s="desc" class="on">涨跌 高→低</button><button data-s="asc">涨跌 低→高</button>
 <select id="filter"><option value="pct">筛选:涨跌幅</option><option value="amount">成交额</option><option value="premium">溢价率低</option><option value="buy">买入信号</option><option value="flow">资金异动</option><option value="openPct">隔天高开</option><option value="risk">风险低</option></select></div>
 <div id="status">加载中…</div><div class="countbar" id="countbar">可转债：提取中…</div><div id="list"><div class="meta" style="padding:16px">列表加载中…</div></div>
@@ -185,7 +183,7 @@ function pred(x){return '<span class="sig" style="color:#ff453a">买入信号 '+
  +'风险 <span class="badge '+x.risk[1]+'">'+x.risk[0]+'</span>'+(x.riskN>=2?' 🔴高风险':'')+'<br>'}
 function adds(x){return '<div class="adds"><button class="detailBtn" onclick="detail(\''+x.code+'\')">👁查看详情</button><button class="'+(watch.includes(x.code)?"on":"")+'" onclick="togW(\''+x.code+'\')">'+(watch.includes(x.code)?"⭐已自选":"☆加入自选")+'</button><button class="'+(holds.includes(x.code)?"on":"")+'" onclick="togH(\''+x.code+'\')">'+(holds.includes(x.code)?"💰已持仓":"💰加入持仓")+'</button></div>'}
 function render(){updateCounts();$("#hn").textContent=holds.length;$("#wn").textContent=watch.length;
-document.querySelectorAll("#boards button, #classboards button").forEach(b=>b.classList.toggle("on",b.dataset.b==board));
+document.querySelectorAll("#boards button[data-b]").forEach(b=>b.classList.toggle("on",b.dataset.b==board));
  if(board=="market"){$("#list").innerHTML='<div class="grid">'+["bond","stock","etf","gold"].map(t=>{const l=data[t],up=l.filter(x=>x.pct>0).length,dn=l.filter(x=>x.pct<0).length;
   const lead=l.slice().sort((a,b)=>b.pct-a.pct)[0];return '<div class="card"><div class="nm">'+({bond:"可转债",stock:"股票",etf:"ETF",gold:"黄金"})[t]+'</div><div class="meta">涨 '+up+' · 跌 '+dn+'<br>领涨 '+(lead?lead.name+" "+lead.pct.toFixed(2)+"%":"-")+'<br>成交 '+fmtAmt(l.reduce((s,x)=>s+x.amount,0))+'<br>资金异动最强 '+(l.slice().sort((a,b)=>b.flow-a.flow)[0]?.name||"-")+'</div>'+(lead?adds(lead):"")+'</div>'}).join("")+'</div>';return}
  let l=cur();
@@ -220,8 +218,8 @@ $("#modal").onclick=e=>{if(e.target.id=="modal")e.target.style.display="none"};
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;if(b.dataset.e)etf=b.dataset.e;board="all";query="";showN=120;$("#q").value="";
  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x==b));
  $("#goldsub").style.display=tab=="gold"?"grid":"none";render();setTimeout(()=>$("#countbar").scrollIntoView({behavior:"smooth",block:"start"}),50)});
-$("#classbtn").onclick=()=>{const c=$("#classboards");c.style.display=c.style.display=="none"?"grid":"none"};
-document.querySelectorAll("#boards button, #classboards button").forEach(b=>b.onclick=()=>{board=(board==b.dataset.b)?"all":b.dataset.b;showN=120;render()});
+$("#calcbtn").onclick=()=>{const m=$("#modal"),b=$("#mbox");b.innerHTML='<h3>套利计算器</h3>买入价 <input id="cb" type="number" step="0.001" style="width:110px;padding:8px;border-radius:8px"> 卖出价 <input id="cs" type="number" step="0.001" style="width:110px;padding:8px;border-radius:8px"><br>数量 <input id="cq" type="number" value="100" style="width:110px;padding:8px;border-radius:8px"> <button id="cgo" style="background:#ffc400;color:#1a1200;padding:9px 16px">计算</button><div id="cout" style="margin-top:10px;font-weight:900"></div><br><button onclick="document.querySelector(\'#modal\').style.display=\'none\'">关闭</button>';m.style.display="block";$("#cgo").onclick=()=>{const buy=+$("#cb").value,sell=+$("#cs").value,q=+$("#cq").value||0;if(!buy||!sell){$("#cout").textContent="填买入价和卖出价";return}const fee=(buy+sell)*q*0.0005,profit=(sell-buy)*q-fee;$("#cout").textContent="毛利 "+((sell-buy)*q).toFixed(2)+" 元 · 估算费用 "+fee.toFixed(2)+" 元 · 净利 "+profit.toFixed(2)+" 元 · 收益率 "+(((sell-buy)/buy)*100).toFixed(2)+"%（费用估算，以券商为准）"}};
+document.querySelectorAll("#boards button[data-b]").forEach(b=>b.onclick=()=>{board=(board==b.dataset.b)?"all":b.dataset.b;showN=120;render()});
 document.querySelectorAll("#goldsub button").forEach(b=>b.onclick=()=>{gold=b.dataset.g;showN=120;
  document.querySelectorAll("#goldsub button").forEach(x=>x.classList.toggle("on",x==b));render()});
 document.querySelectorAll("#sortbar button").forEach(b=>b.onclick=()=>{sortDir=b.dataset.s;showN=120;
