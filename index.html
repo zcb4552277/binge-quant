@@ -39,13 +39,25 @@ button.on{background:#00c8f0;color:#00131a}.sub{display:grid;grid-template-colum
 #modal{display:none;position:fixed;inset:0;background:#000c;z-index:150;overflow:auto}#modal .box{background:#151e38;margin:10% 14px;border-radius:16px;padding:16px;line-height:1.8}
 select{background:#121a33;color:#fff;border:1px solid #33406b;border-radius:10px;padding:9px}
 .sortbar{display:flex;gap:6px;padding:0 8px;flex-wrap:wrap}.sortbar button{font-size:13px;padding:8px 12px}.sortbar button.on{background:#ffc400;color:#1a1200}
+
+.contact{display:inline-block;background:rgba(60,10,0,.72);border-radius:999px;padding:5px 18px;margin-top:4px;box-shadow:inset 0 0 0 1px #ffaa3344}
+.corner{position:absolute;width:22px;height:22px;z-index:3;pointer-events:none;border-color:#ffcf5a;border-style:solid;border-width:0}
+.corner.tl{top:6px;left:6px;border-top-width:3px;border-left-width:3px;border-top-left-radius:14px}
+.corner.tr{top:6px;right:6px;border-top-width:3px;border-right-width:3px;border-top-right-radius:14px}
+.corner.bl{bottom:6px;left:6px;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:14px}
+.corner.br{bottom:6px;right:6px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:14px}
+.panel{margin:8px;background:#101830;border:1px solid #27335c;border-radius:18px;padding:10px}
+.panel .bar{padding:0}
+.classbtn{width:100%;margin-top:8px;background:#ffc400;color:#1a1200;border-radius:999px;padding:12px;font-size:16px;font-weight:900}
+.desc{font-size:13px;color:#c3cdea;line-height:1.65;padding:10px 4px 2px}
+.search{margin:8px}
 </style></head><body>
-<div class="banner" id="banner"><canvas id="fire"></canvas>
+<div class="banner" id="banner"><canvas id="fire"></canvas><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
 <svg class="bolt top" viewBox="0 0 1000 14" preserveAspectRatio="none"><polyline points="0,7 120,2 180,11 320,3 390,12 540,2 610,11 760,3 830,12 1000,5" fill="none" stroke="#ffe600" stroke-width="3"/><polyline points="0,9 150,5 260,12 430,4 560,12 720,5 880,12 1000,7" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
 <svg class="bolt bot" viewBox="0 0 1000 14" preserveAspectRatio="none"><polyline points="0,7 120,2 180,11 320,3 390,12 540,2 610,11 760,3 830,12 1000,5" fill="none" stroke="#ffe600" stroke-width="3"/><polyline points="0,9 150,5 260,12 430,4 560,12 720,5 880,12 1000,7" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
 <div class="inner"><div class="risk"><span>辅助工具仅供参考 · 投资有风险 · 使用本工具一切后果自己承担 · 信号%是模型评分不是保证</span></div>
 <h1>❤️‍🔥斌哥专属A股量化指标系统❤️‍🔥</h1><div class="contact">有问题联系斌哥🌎4552277微信</div></div></div>
-<div class="bar"><div class="tabs" id="tabs">
+<div class="panel"><div class="bar"><div class="tabs" id="tabs">
 <button data-t="bond" class="on">💎可转债</button><button data-t="stock">📈股票</button><button data-t="etf">🔄ETF<br>T+0/T+1</button><button data-t="gold">🥇黄金<br>股+ETF</button></div>
 <div class="sub" id="etfsub" style="display:none"><button data-e="t0" class="on">ETF T+0</button><button data-e="t1">ETF T+1</button><button data-e="all">全部ETF</button></div>
 <div class="sub" id="goldsub" style="display:none"><button data-g="all" class="on">全部黄金</button><button data-g="stock">黄金股</button><button data-g="etf">黄金ETF</button></div>
@@ -53,11 +65,14 @@ select{background:#121a33;color:#fff;border:1px solid #33406b;border-radius:10px
 <button data-b="watch">⭐自选股 <span id="wn">0</span></button><button data-b="hold">💰我的持仓 <span id="hn">0</span></button><button data-b="flow">⚡资金异动抢筹</button>
 <button data-b="openPull">🌅开盘直拉</button><button data-b="noonPull">🌞午盘直拉</button><button data-b="tailPull">🌇尾盘拉升</button>
 <button data-b="tailFlow">🔥尾盘抢筹</button><button data-b="open">🌄隔天高开</button><button data-b="rank">📊涨跌排行榜</button>
-<button data-b="top6">🏆买入前6名</button><button data-b="market">📈大盘监控</button><button data-b="fast">快买快卖</button>
+<button data-b="top6">🏆买入前6名</button><button data-b="market">📈大盘监控</button></div>
+<button class="classbtn" id="classbtn">📋分类榜单（快买快卖/负溢价/妖债等）</button>
+<div class="desc">⭐自选股是还没买、盯着看的，💰我的持仓是已经买入的，两份名单分开、互不影响；点大类别直接显示该类全部，全部列表默认按当天涨跌从高到低、只显示名称/当天涨跌/价格，点名称或查看详情看预测监控全部；所有功能点一次选中、再点一次取消。四类都有同一套分类榜单：快买快卖/买卖信号/负溢价/低溢价/妖榜/上涨概率/5分钟涨速/成交量/人气/成交活跃/集合竞价/全部，点「分类榜单」展开切换。</div>
+<div class="sub" id="classboards" style="display:none"><button data-b="fast">快买快卖</button>
 <button data-b="neg">负溢价</button><button data-b="low">低溢价</button><button data-b="yao">妖榜</button>
 <button data-b="prob">上涨概率</button><button data-b="speed">5分钟涨速</button><button data-b="vol">成交量/人气</button>
 <button data-b="auction">集合竞价</button><button data-b="signal">买卖信号</button><button data-b="all">全部</button></div>
-<div class="search"><input id="q" placeholder="名称/代码/拼音首字母模糊搜索"><button id="qs">确认搜索</button></div></div>
+</div></div><div class="search"><input id="q" placeholder="名称/代码/拼音首字母模糊搜索"><button id="qs">确认搜索</button></div>
 <div class="sortbar" id="sortbar"><button data-s="desc" class="on">涨跌 高→低</button><button data-s="asc">涨跌 低→高</button>
 <select id="filter"><option value="pct">筛选:涨跌幅</option><option value="amount">成交额</option><option value="premium">溢价率低</option><option value="buy">买入信号</option><option value="flow">资金异动</option><option value="openPct">隔天高开</option><option value="risk">风险低</option></select></div>
 <div id="status">加载中…</div><div id="list"></div>
@@ -144,12 +159,12 @@ function pred(x){return '<span class="sig" style="color:#ff453a">买入信号 '+
  +'风险 <span class="badge '+x.risk[1]+'">'+x.risk[0]+'</span>'+(x.riskN>=2?' 🔴高风险':'')+'<br>'}
 function adds(x){return '<div class="adds"><button class="detailBtn" onclick="detail(\''+x.code+'\')">👁查看详情</button><button class="'+(watch.includes(x.code)?"on":"")+'" onclick="togW(\''+x.code+'\')">'+(watch.includes(x.code)?"⭐已自选":"☆加入自选")+'</button><button class="'+(holds.includes(x.code)?"on":"")+'" onclick="togH(\''+x.code+'\')">'+(holds.includes(x.code)?"💰已持仓":"💰加入持仓")+'</button></div>'}
 function render(){$("#hn").textContent=holds.length;$("#wn").textContent=watch.length;
- document.querySelectorAll("#boards button").forEach(b=>b.classList.toggle("on",b.dataset.b==board));
+document.querySelectorAll("#boards button, #classboards button").forEach(b=>b.classList.toggle("on",b.dataset.b==board));
  if(board=="market"){$("#list").innerHTML='<div class="grid">'+["bond","stock","etf","gold"].map(t=>{const l=data[t],up=l.filter(x=>x.pct>0).length,dn=l.filter(x=>x.pct<0).length;
   const lead=l.slice().sort((a,b)=>b.pct-a.pct)[0];return '<div class="card"><div class="nm">'+({bond:"可转债",stock:"股票",etf:"ETF",gold:"黄金"})[t]+'</div><div class="meta">涨 '+up+' · 跌 '+dn+'<br>领涨 '+(lead?lead.name+" "+lead.pct.toFixed(2)+"%":"-")+'<br>成交 '+fmtAmt(l.reduce((s,x)=>s+x.amount,0))+'<br>资金异动最强 '+(l.slice().sort((a,b)=>b.flow-a.flow)[0]?.name||"-")+'</div>'+(lead?adds(lead):"")+'</div>'}).join("")+'</div>';return}
  const l=cur();
  if(board=="all"&&!query){$("#list").innerHTML=l.length?l.map(x=>{const cls=x.pct>0?"up":x.pct<0?"dn":"flat";
-   return '<div class="row"><div class="nm" onclick="detail(\''+x.code+'\')">'+((x.riskN>=2)?"🔴":"")+x.name+'</div><div class="pct '+cls+'">'+(x.pct>=0?"+":"")+x.pct.toFixed(2)+'%</div><div class="pr">'+x.price+'</div><div class="rowmeta">'+pred(x)+(x.stockName?('正股 '+x.stockName+' '+(x.stockPct!=null?(x.stockPct>=0?"+":"")+x.stockPct.toFixed(2)+"%":"")+'<br>'):"")+'</div>'+adds(x)+'</div>'}).join("")
+   return '<div class="row"><div class="nm" onclick="detail(\''+x.code+'\')">'+((x.riskN>=2)?"🔴":"")+x.name+'</div><div class="pct '+cls+'">'+(x.pct>=0?"+":"")+x.pct.toFixed(2)+'%</div><div class="pr">'+x.price+'</div>'+adds(x)+'</div>'}).join("")
   :'<div class="meta" style="padding:16px">暂无数据，点刷新</div>';return}
  $("#list").innerHTML='<div class="grid">'+(l.length?l.map(x=>{const cls=x.pct>0?"up":x.pct<0?"dn":"flat";
   return '<div class="card '+(x.risk[0]=="极高"?"hi":"")+'">'
@@ -158,7 +173,6 @@ function render(){$("#hn").textContent=holds.length;$("#wn").textContent=watch.l
   +'<div class="pct '+cls+'">'+(x.pct>=0?"+":"")+x.pct.toFixed(2)+'%</div>'
   +'<div class="meta">现价 '+x.price+' · 成交 '+fmtAmt(x.amount)+'<br>'
   +(x.stockName?('正股 '+x.stockName+' '+(x.stockPct!=null?(x.stockPct>=0?"+":"")+x.stockPct.toFixed(2)+"%":"")+'<br>溢价率 '+(x.premium!=null?x.premium.toFixed(2)+"%":"-")+'<br>'):"")
-  +pred(x)
   +(board=="fast"?('<b>买入点 '+x.price+'</b> · 卖出点 '+(x.price*1.03).toFixed(3)+'<br>止损 '+(x.price*0.98).toFixed(3)+' · 15分钟不涨卖<br>'):"")
   +'</div>'+adds(x)+'</div>'}).join("")
  :'<div class="meta" style="padding:16px">'+(board=="hold"?"持仓默认0，点「加入持仓」自己添加":board=="watch"?"自选默认0，点「加入自选」自己添加":"暂无数据，点刷新")+'</div>')+'</div>'}
@@ -179,7 +193,8 @@ $("#modal").onclick=e=>{if(e.target.id=="modal")e.target.style.display="none"};
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;board="all";query="";$("#q").value="";
  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x==b));
  $("#etfsub").style.display=tab=="etf"?"grid":"none";$("#goldsub").style.display=tab=="gold"?"grid":"none";render()});
-document.querySelectorAll("#boards button").forEach(b=>b.onclick=()=>{board=(board==b.dataset.b)?"all":b.dataset.b;render()});
+$("#classbtn").onclick=()=>{const c=$("#classboards");c.style.display=c.style.display=="none"?"grid":"none"};
+document.querySelectorAll("#boards button, #classboards button").forEach(b=>b.onclick=()=>{board=(board==b.dataset.b)?"all":b.dataset.b;render()});
 document.querySelectorAll("#etfsub button").forEach(b=>b.onclick=()=>{etf=b.dataset.e;
  document.querySelectorAll("#etfsub button").forEach(x=>x.classList.toggle("on",x==b));render()});
 document.querySelectorAll("#goldsub button").forEach(b=>b.onclick=()=>{gold=b.dataset.g;
