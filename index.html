@@ -160,6 +160,22 @@ h1{color:#ffd700;background:transparent;text-shadow:2px 2px 0 #000,-1px -1px 0 #
 #reviewGo{background:#ffc400;color:#1a1200;font-weight:900;border:2px solid #ffd60a}
 #reviewBody{display:none;margin-top:10px;font-size:13.5px;line-height:1.75;color:#f5ecd0}
 #reviewBody.open{display:block}
+
+/* 类别颜色：不同类别不同文字颜色，方便区分 */
+.cat-bond{color:#22d3ee}.cat-stock{color:#c084fc}.cat-etf{color:#60a5fa}.cat-gold{color:#fbbf24}.cat-watch{color:#f472b6}.cat-hold{color:#fb923c}
+#tabs button[data-t="bond"] .tabName{color:#22d3ee}#tabs button[data-t="stock"] .tabName{color:#c084fc}
+#tabs button[data-t="etf"] .tabName{color:#60a5fa}#tabs button[data-t="gold"] .tabName{color:#fbbf24}
+#tabs button[data-t="watch"] .tabName{color:#f472b6}#tabs button[data-t="hold"] .tabName{color:#fb923c}
+#tabs button.on .tabName{color:#00131a}
+.rv-bond{color:#22d3ee}.rv-stock{color:#c084fc}.rv-etf{color:#60a5fa}.rv-gold{color:#fbbf24}
+#aiAskBtn{display:block;width:calc(100% - 16px);margin:8px;padding:14px;font-size:17px;font-weight:900;color:#00131a;background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);border:2px solid #fff3;box-shadow:0 0 16px #a78bfa66}
+#aiPanel{display:none;margin:8px;border:2px solid #a78bfa99;border-radius:16px;background:linear-gradient(180deg,#1b1233,#0d0a1f);padding:12px}
+#aiPanel.open{display:block}
+#aiPanel .aiRow{display:flex;gap:6px}#aiQ{flex:1;min-width:0;border-radius:12px;border:1px solid #7c6bb3;background:#120e24;color:#fff;padding:11px;font-size:15px}
+#aiGo{background:#a78bfa;color:#160b2e;font-weight:900;padding:0 16px}
+.aiChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.aiChips button{font-size:13px;padding:7px 10px;background:#2a1f4d;color:#e9e2ff}
+#aiAns{margin-top:10px;font-size:14.5px;line-height:1.75;color:#f3efff}
+#aiAns .aiItem{display:block;width:100%;text-align:left;background:#ffffff10;margin:6px 0;padding:9px 11px;font-size:14px;line-height:1.6}
 </style></head><body>
 <div class="banner" id="banner"><canvas id="fire"></canvas><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
 <svg class="bolt top" viewBox="0 0 1000 14" preserveAspectRatio="none"><polyline points="0,7 120,2 180,11 320,3 390,12 540,2 610,11 760,3 830,12 1000,5" fill="none" stroke="#ffe600" stroke-width="3"/><polyline points="0,9 150,5 260,12 430,4 560,12 720,5 880,12 1000,7" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
@@ -169,7 +185,7 @@ h1{color:#ffd700;background:transparent;text-shadow:2px 2px 0 #000,-1px -1px 0 #
 <div class="search"><input id="q" placeholder="搜全市场:可转债/股票/ETF/黄金 名称/代码/拼音首字母"><button id="qs">确认搜索</button></div>
 <div class="searchHint">🔍 可搜索股市全部：可转债 / 股票 / ETF / 黄金，支持名称、代码、拼音首字母模糊搜索，点结果直接进入详情</div>
 <div class="chips" id="hotChips"></div><div class="chips" id="histChips"></div><div id="searchTip"></div>
-<div id="authBox"><h2>🔐 授权模块</h2><div class="meta">搜索以下全部功能已收进授权模块<br>输入正确授权码才能打开 · 没授权码联系斌哥🌎4552277微信</div><div style="margin-top:12px"><input id="authCode" inputmode="numeric" placeholder="请输入授权码"><button onclick="unlockAuth()">打开</button></div><div id="authErr"></div></div><div id="lockedArea" style="display:none"><div class="pullTip">👇 往下拉查看全部票 · 点大分组默认显示对应全部票</div><div id="reviewBox"><div class="rvHead"><span class="rvTitle">📋 收盘复盘（<span id="reviewDate">2026-12-29</span>）已更新到全部预测</span><span class="rvBtns"><button id="reviewToggle" class="expandFlash" onclick="toggleReview()">展开 ∨</button><button id="reviewGo" onclick="clickReview(this)">点击复盘更新最新预测结果</button></span></div><div id="reviewBody"></div></div><div class="panel" id="panel"><div class="panelHead"><button class="panelToggle" id="panelToggle" onclick="togglePanel()">收起 ∧</button></div><div class="bar"><div class="tabs" id="tabs">
+<div id="authBox"><h2>🔐 授权模块</h2><div class="meta">搜索以下全部功能已收进授权模块<br>输入正确授权码才能打开 · 没授权码联系斌哥🌎4552277微信</div><div style="margin-top:12px"><input id="authCode" inputmode="numeric" placeholder="请输入授权码"><button onclick="unlockAuth()">打开</button></div><div id="authErr"></div></div><div id="lockedArea" style="display:none"><button id="aiAskBtn" onclick="toggleAi()">🤖 股票智能问答 AI助手 · 点我问股</button><div id="aiPanel"><div class="aiRow"><input id="aiQ" placeholder="问我：如 惠城转债怎么样 / 明天高开前5 / 低溢价转债"><button id="aiGo" onclick="aiAsk()">问AI</button></div><div class="aiChips"><button onclick="aiAsk('明天高开前5')">🌄明天高开前5</button><button onclick="aiAsk('今天涨最多')">📈今天涨最多</button><button onclick="aiAsk('低溢价转债')">💎低溢价转债</button><button onclick="aiAsk('资金抢筹')">⚡资金抢筹</button><button onclick="aiAsk('风险最高避开')">🔴风险最高避开</button><button onclick="aiAsk('我的持仓怎么样')">💰我的持仓</button></div><div id="aiAns">我是斌哥的AI助手，只用本页真实行情和同一套预测结果回答，缺数据就说暂无、不乱猜。输入股票/转债名称或代码问我，也可以点上面快捷问题。</div></div><div class="pullTip">👇 往下拉查看全部票 · 点大分组默认显示对应全部票</div><div id="reviewBox"><div class="rvHead"><span class="rvTitle">📋 收盘复盘（<span id="reviewDate">2026-12-29</span>）已更新到全部预测</span><span class="rvBtns"><button id="reviewToggle" class="expandFlash" onclick="toggleReview()">展开 ∨</button><button id="reviewGo" onclick="clickReview(this)">点击复盘更新最新预测结果</button></span></div><div id="reviewBody"></div></div><div class="panel" id="panel"><div class="panelHead"><button class="panelToggle" id="panelToggle" onclick="togglePanel()">收起 ∧</button></div><div class="bar"><div class="tabs" id="tabs">
 <button data-t="bond"><span class="tabName">💎可转债</span><span class="cnt" id="cnt-bond">提取中…</span></button><button data-t="stock"><span class="tabName">📈股票</span><span class="cnt" id="cnt-stock">提取中…</span></button><button data-t="etf" data-e="t0"><span class="tabName">🔄ETF T+0</span><span class="cnt" id="cnt-etf-t0">提取中…</span></button><button data-t="etf" data-e="t1"><span class="tabName">🔄ETF T+1</span><span class="cnt" id="cnt-etf-t1">提取中…</span></button><button data-t="gold"><span class="tabName">🥇黄金股+ETF</span><span class="cnt" id="cnt-gold">提取中…</span></button><button data-t="watch"><span class="tabName">⭐自选分组</span><span class="cnt" id="cnt-watch">共0只</span></button><button data-t="hold"><span class="tabName">💰持仓分组</span><span class="cnt" id="cnt-hold">共0只</span></button></div>
 <button id="subToggle" onclick="toggleSub()">点击查看股票预测分类结果 ∨</button><div class="sub" id="goldsub" style="display:none"><button data-g="all" class="on">全部黄金<span class="cnt" id="cnt-gold-all">-</span></button><button data-g="stock">黄金股<span class="cnt" id="cnt-gold-stock">-</span></button><button data-g="etf">黄金ETF<span class="cnt" id="cnt-gold-etf">-</span></button></div>
 <div class="sub" id="boards">
@@ -241,12 +257,13 @@ async function clickReview(btn){const old=btn?btn.textContent:"";if(btn)btn.text
 function renderReview(){const el=document.getElementById("reviewBody");if(!el)return;
  const dEl=document.getElementById("reviewDate");if(dEl)dEl.textContent=REVIEW.date;
  const cats=[["bond","💎可转债"],["stock","📈股票"],["etf","🔄ETF"],["gold","🥇黄金股+ETF"]];
+ const rvCls={bond:"rv-bond",stock:"rv-stock",etf:"rv-etf",gold:"rv-gold"};
  const lines=cats.map(([t,label])=>{const l=(data[t]||[]).filter(x=>x.price>0&&x.prev>0);
-  if(!l.length)return label+"：暂无真实数据，不复盘、不预测";
+  if(!l.length)return '<span class="'+rvCls[t]+'">'+label+"：暂无真实数据，不复盘、不预测</span>";
   const up=l.filter(x=>x.pct>0).length,dn=l.filter(x=>x.pct<0).length;
   const avg=l.reduce((a,x)=>a+x.pct,0)/l.length;
   const strong=l.filter(x=>!x.noData&&x.openPct>=60).length;
-  return label+" "+l.length+"只，涨"+up+"/跌"+dn+"，平均"+(avg>=0?"+":"")+avg.toFixed(2)+"%，隔天高开≥60%有"+strong+"只"}).join("<br>");
+  return '<span class="'+rvCls[t]+'">'+label+" "+l.length+"只，涨"+up+"/跌"+dn+"，平均"+(avg>=0?"+":"")+avg.toFixed(2)+"%，隔天高开≥60%有"+strong+"只</span>"}).join("<br>");
  const cand=[].concat(...cats.map(([t])=>data[t]||[])).filter(x=>!x.noData&&x.amount>=3e7)
   .sort((a,b)=>b.openPct-a.openPct).slice(0,5)
   .map(x=>x.name+" "+x.code+"（高开"+x.openPct+"%/下跌"+x.downPct+"%）").join("、");
@@ -716,4 +733,59 @@ function drawMinute(code){const st=chartState[code],box=document.getElementById(
   st.sel=v0+Math.max(0,Math.min(rows.length-1,Math.round(f*W/(W-padL-padR)*(rows.length-1))));drawMinute(code)};
  c.onpointerdown=c.onpointermove=e=>{if(e.type=="pointermove"&&!e.buttons)return;e.preventDefault();pick(e)};attachZoom(c,code);
 }
-</script></body></html>
+</script>
+<script>
+/* ===== 股票智能问答AI助手：只用本页真实数据+同一套预测，缺数据暂无不乱猜 ===== */
+function toggleAi(){const p=document.getElementById("aiPanel");if(p)p.classList.toggle("open")}
+const AI_CAT={bond:["💎可转债","cat-bond"],stock:["📈股票","cat-stock"],etf:["🔄ETF","cat-etf"],gold:["🥇黄金","cat-gold"]};
+function aiEsc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function aiAll(){const out=[];for(const t of["bond","stock","etf","gold"])(data[t]||[]).forEach(x=>out.push({x,t}));return out}
+function aiLine(o,extra){const x=o.x,c=AI_CAT[o.t];
+ return '<button class="aiItem" onclick="detail(\''+x.code+'\')"><span class="'+c[1]+'">'+c[0]+"</span> <b>"+aiEsc(x.name)+"</b> "+x.code
+ +" · 现价 "+x.price+" · <span style=\"color:"+(x.pct>=0?"#ff453a":"#30d158")+"\">"+(x.pct>=0?"+":"")+x.pct.toFixed(2)+"%</span>"
+ +(extra?"<br>"+extra:"")+"</button>"}
+function aiPred(x){if(x.noData)return "预测暂无·数据不全，不给信号";
+ return "买入信号 "+x.buy+"% / 卖出信号 "+x.sell+"% · 拉升 "+x.pull+"% · 🌄隔天高开 "+x.openPct+"% / 下跌 "+x.downPct+"% · 风险"+x.risk[0]}
+function aiTop(list,extraFn){return list.length?list.map(o=>aiLine(o,extraFn(o.x))).join(""):"暂无真实数据，不预测、不乱猜。"}
+function aiAsk(qIn){const inp=document.getElementById("aiQ"),ans=document.getElementById("aiAns");if(!ans)return;
+ const q=String(qIn||(inp?inp.value:"")||"").trim();if(inp&&qIn)inp.value=qIn;
+ if(!q){ans.innerHTML="先输入问题，如：惠城转债怎么样、明天高开前5、低溢价转债。";return}
+ const all=aiAll(),ok=all.filter(o=>!o.x.noData&&o.x.amount>=3e7);
+ const tail='<br><span style="color:#ff9f0a">%是模型评分，不构成买卖建议，不是保证拉升/高开，买卖前再确认。点任意一只看完整详情。</span>';
+ let html="";
+ const codeM=q.match(/\d{6}/);
+ let hit=codeM?all.find(o=>o.x.code===codeM[0]):null;
+ if(!hit){const clean=q.replace(/怎么样|怎么看|能买吗|可以买吗|买不买|卖不卖|分析一下|看看|？|\?/g,"").trim();
+  if(clean.length>=2)hit=all.filter(o=>o.x.name.includes(clean)||clean.includes(o.x.name))
+   .sort((a,b)=>b.x.amount-a.x.amount)[0]}
+ if(hit){const x=hit.x;
+  html=aiLine(hit,"成交额 "+fmtAmt(x.amount)
+   +(x.isBond?" · 溢价率 "+(+x.premium).toFixed(2)+"% · 正股 "+aiEsc(x.stockName||"")+" "+((x.stockPct??0)>=0?"+":"")+(+x.stockPct||0).toFixed(2)+"%":"")
+   +"<br>"+aiPred(x)
+   +(x.noData?"":"<br>参考买入点 "+x.price+" · 卖出点+3% "+(x.price*1.03).toFixed(3)+" · 止损-2% "+(x.price*0.98).toFixed(3)))}
+ else if(/高开|隔夜|明天/.test(q)){html="<b>🌄 明天高开概率最高前5</b>（成交≥3000万、真实数据）"
+  +aiTop([...ok].sort((a,b)=>b.x.openPct-a.x.openPct).slice(0,5),x=>"高开 "+x.openPct+"% / 下跌 "+x.downPct+"% · 风险"+x.risk[0])}
+ else if(/低溢价|负溢价|便宜/.test(q)){html="<b>💎 低溢价转债前5</b>"
+  +aiTop(ok.filter(o=>o.t==="bond").sort((a,b)=>a.x.premium-b.x.premium).slice(0,5),x=>"溢价率 "+(+x.premium).toFixed(2)+"% · "+aiPred(x))}
+ else if(/抢筹|资金|主力/.test(q)){html="<b>⚡ 资金抢筹分最高前5</b>（5分钟涨速+成交突增估算，非主力真身）"
+  +aiTop([...ok].sort((a,b)=>b.x.flow-a.x.flow).slice(0,5),x=>"抢筹分 "+Math.max(0,x.flow).toFixed(0)+" · "+aiPred(x))}
+ else if(/风险|避开|危险|下跌/.test(q)){html="<b>🔴 下跌风险最高前5，先避开</b>"
+  +aiTop([...ok].sort((a,b)=>b.x.downPct-a.x.downPct).slice(0,5),x=>"下跌 "+x.downPct+"% / 高开 "+x.openPct+"% · 风险"+x.risk[0])}
+ else if(/跌最多|跌幅/.test(q)){html="<b>📉 今天跌最多前5</b>（成交≥3000万）"
+  +aiTop([...ok].sort((a,b)=>a.x.pct-b.x.pct).slice(0,5),x=>aiPred(x))}
+ else if(/涨最多|涨幅|最强/.test(q)){html="<b>📈 今天涨最多前5</b>（成交≥3000万，已大涨别追高）"
+  +aiTop([...ok].sort((a,b)=>b.x.pct-a.x.pct).slice(0,5),x=>aiPred(x))}
+ else if(/持仓/.test(q)){const hs=(typeof holds!=="undefined"?holds:[]).map(c=>all.find(o=>o.x.code===c)).filter(Boolean);
+  html="<b>💰 我的持仓</b>"+(hs.length?hs.map(o=>aiLine(o,aiPred(o.x))).join(""):"<br>持仓默认0，还没加入。点任意一只的「加入持仓」后再问我。")}
+ else if(/自选/.test(q)){const ws=(typeof watch!=="undefined"?watch:[]).map(c=>all.find(o=>o.x.code===c)).filter(Boolean);
+  html="<b>⭐ 我的自选</b>"+(ws.length?ws.map(o=>aiLine(o,aiPred(o.x))).join(""):"<br>自选还是空的，点「加入自选」后再问我。")}
+ else if(/大盘|复盘|市场/.test(q)){html="<b>📊 收盘复盘（"+aiEsc(REVIEW.date)+"）</b><br>"
+  +["bond","stock","etf","gold"].map(t=>{const l=(data[t]||[]).filter(x=>x.price>0&&x.prev>0);
+    if(!l.length)return '<span class="'+AI_CAT[t][1]+'">'+AI_CAT[t][0]+"：暂无真实数据</span>";
+    const up=l.filter(x=>x.pct>0).length,dn=l.filter(x=>x.pct<0).length;
+    return '<span class="'+AI_CAT[t][1]+'">'+AI_CAT[t][0]+" "+l.length+"只，涨"+up+"/跌"+dn+"</span>"}).join("<br>")}
+ else html="这个问题我先不乱答。你可以这样问我：<br>· 某只怎么样（如：惠城转债怎么样，或输6位代码）<br>· 明天高开前5 / 今天涨最多 / 低溢价转债<br>· 资金抢筹 / 风险最高避开 / 我的持仓怎么样";
+ ans.innerHTML=html+tail}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&document.activeElement&&document.activeElement.id==="aiQ")aiAsk()});
+</script>
+</body></html>
