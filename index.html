@@ -142,6 +142,9 @@ h1{color:#ffd700;background:transparent;text-shadow:2px 2px 0 #000,-1px -1px 0 #
 @keyframes expandFlash{0%,100%{background:#8a6500;color:#fff3b0;box-shadow:0 0 4px #ffd60a66;text-shadow:0 0 4px #ffd60a}50%{background:#ffd60a;color:#1a1200;box-shadow:0 0 20px #ffd60a,0 0 34px #ff9500aa;text-shadow:none}}
 .expandFlash{display:inline-block;padding:5px 14px;border:2px solid #ffd60a;border-radius:999px;font-weight:900;animation:expandFlash 1s ease-in-out infinite}
 .secHead b{flex:0 0 auto;margin-left:8px}
+/* 查看详情按钮全局闪光灯 */
+@keyframes detailFlash{0%,100%{background:#8a6500;color:#fff3b0;box-shadow:0 0 4px #ffd60a66,inset 0 0 0 1px #ffd60a;text-shadow:0 0 4px #ffd60a}50%{background:#ffd60a;color:#1a1200;box-shadow:0 0 20px #ffd60a,0 0 34px #ff9500aa,inset 0 0 0 2px #fff3b0;text-shadow:none}}
+.adds button.detailBtn{border:2px solid #ffd60a!important;font-weight:900;animation:detailFlash 1s ease-in-out infinite}
 </style></head><body>
 <div class="banner" id="banner"><canvas id="fire"></canvas><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
 <svg class="bolt top" viewBox="0 0 1000 14" preserveAspectRatio="none"><polyline points="0,7 120,2 180,11 320,3 390,12 540,2 610,11 760,3 830,12 1000,5" fill="none" stroke="#ffe600" stroke-width="3"/><polyline points="0,9 150,5 260,12 430,4 560,12 720,5 880,12 1000,7" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
