@@ -132,6 +132,16 @@ h1{color:#ffd700;background:transparent;text-shadow:2px 2px 0 #000,-1px -1px 0 #
 #detailPage .detailBox{margin-top:8px}
 .backBtn{position:sticky;top:0;z-index:5;width:100%;padding:14px;background:#ffc400;color:#1a1200;font-size:17px;font-weight:900;border-radius:14px}
 .predFull{background:#101a33;border:1px solid #ffd60a66;border-radius:12px;padding:9px;margin:6px 0;line-height:1.65;text-align:left}
+
+/* 每票一个框框隔开 */
+.grid{gap:12px!important;padding:10px!important}
+.card{border:2px solid #ffd60a99!important;border-radius:16px!important;padding:12px!important;background:linear-gradient(180deg,#182242,#121a33)!important;box-shadow:0 0 0 1px #000,0 5px 16px #000a,inset 0 0 0 1px #ffffff14!important}
+.card.hi{border-color:#ff3b30!important;box-shadow:0 0 14px #ff3b3088,0 5px 16px #000a!important}
+.row{border:2px solid #ffd60a99!important;border-radius:16px!important;padding:12px!important;margin:0 10px 12px!important;background:linear-gradient(180deg,#182242,#121a33)!important;box-shadow:0 0 0 1px #000,0 5px 16px #000a,inset 0 0 0 1px #ffffff14!important}
+/* 展开两字全局闪光灯 */
+@keyframes expandFlash{0%,100%{background:#8a6500;color:#fff3b0;box-shadow:0 0 4px #ffd60a66;text-shadow:0 0 4px #ffd60a}50%{background:#ffd60a;color:#1a1200;box-shadow:0 0 20px #ffd60a,0 0 34px #ff9500aa;text-shadow:none}}
+.expandFlash{display:inline-block;padding:5px 14px;border:2px solid #ffd60a;border-radius:999px;font-weight:900;animation:expandFlash 1s ease-in-out infinite}
+.secHead b{flex:0 0 auto;margin-left:8px}
 </style></head><body>
 <div class="banner" id="banner"><canvas id="fire"></canvas><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
 <svg class="bolt top" viewBox="0 0 1000 14" preserveAspectRatio="none"><polyline points="0,7 120,2 180,11 320,3 390,12 540,2 610,11 760,3 830,12 1000,5" fill="none" stroke="#ffe600" stroke-width="3"/><polyline points="0,9 150,5 260,12 430,4 560,12 720,5 880,12 1000,7" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
@@ -290,7 +300,7 @@ function closeWx(){const m=document.getElementById("wxModal");if(m)m.style.displ
 function togW(c){watch=watch.includes(c)?watch.filter(x=>x!=c):watch.concat([c]);localStorage.setItem("binge_watch",JSON.stringify(watch));render();refreshDetail()}
 function togH(c){holds=holds.includes(c)?holds.filter(x=>x!=c):holds.concat([c]);localStorage.setItem("binge_holds",JSON.stringify(holds));render();refreshDetail()}
 let histCache={},secOpen={};
-function toggleSec(code,sec,btn){const el=document.getElementById("sec-"+sec+"-"+code);if(!el)return;const open=el.classList.toggle("open");secOpen[code+sec]=open;if(btn)btn.querySelector("b").textContent=open?"收起 ∧":"展开 ∨";if(open&&sec=="hist")loadHist(code);if(open&&sec=="chart")loadChart(code,"day")}
+function toggleSec(code,sec,btn){const el=document.getElementById("sec-"+sec+"-"+code);if(!el)return;const open=el.classList.toggle("open");secOpen[code+sec]=open;if(btn){const _b=btn.querySelector("b");_b.textContent=open?"收起 ∧":"展开 ∨";_b.classList.toggle("expandFlash",!open)}if(open&&sec=="hist")loadHist(code);if(open&&sec=="chart")loadChart(code,"day")}
 async function loadHist(code){const el=document.getElementById("hist-"+code);if(!el||el.dataset.done)return;el.innerHTML='<div class="redTip">正在努力加载历史记录中请稍等……🤘</div>';
  try{const r=await fetch("https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param="+sym(code)+",day,,,60");const j=await r.json();const d=j.data[sym(code)];const rows=(d.day||d.qfqday||[]).map(a=>({day:a[0],open:+a[1],close:+a[2],high:+a[3],low:+a[4],vol:+a[5]}));
   if(!rows.length)throw 0;histCache[code]=rows;el.dataset.done="1";
@@ -322,11 +332,11 @@ function detailHtml(x){const f=(v,d)=>v==null||isNaN(v)?"暂无":(+v).toFixed(d=
  +'<div class="thsHead"><div><div class="thsPrice '+(x.pct>=0?"up":"dn")+'">'+f(x.price)+'</div><div class="'+(x.pct>=0?"up":"dn")+'" style="font-weight:900">'+(chg>=0?"+":"")+f(chg)+' '+sg(x.pct)+'</div></div>'
  +'<div class="thsGrid"><span>高 <b class="up">'+f(x.high)+'</b></span><span>开 <b>'+f(x.open)+'</b></span><span>量 <b>'+vol+'</b></span><span>低 <b class="dn">'+f(x.low)+'</b></span><span>昨收 <b>'+f(x.prev)+'</b></span><span>额 <b>'+fmtAmt(x.amount)+'</b></span><span>振幅 <b>'+f(amp,2)+'%</b></span><span>换手 <b>'+(x.turnover?f(x.turnover,2)+"%":"暂无")+'</b></span><span>时间 <b>'+(x.time||"")+'</b></span></div></div>'
  +(isBond?'<div class="meta">正股 '+x.stockName+' '+(x.stockCode||"")+' 现价 '+f(x.stockPrice)+' 涨幅 '+(x.stockPct!=null?sg(x.stockPct):"暂无")+' · 溢价率 '+f(x.premium,2)+'%</div>':"")
- +'<button class="secHead" onclick="event.stopPropagation();toggleSec(\''+x.code+'\',\'chart\',this)"><span>📈 分时图 / K线图 · 分时·五日·日K·周K·月K</span><b>展开 ∨</b></button>'
+ +'<button class="secHead" onclick="event.stopPropagation();toggleSec(\''+x.code+'\',\'chart\',this)"><span>📈 分时图 / K线图 · 分时·五日·日K·周K·月K</span><b class="expandFlash">展开 ∨</b></button>'
  +'<div class="secBody" id="sec-chart-'+x.code+'"><div id="chart-'+x.code+'"></div><div id="five-'+x.code+'">'+fiveHtml(x)+'</div></div>'
- +'<button class="secHead" onclick="event.stopPropagation();toggleSec(\''+x.code+'\',\'hist\',this)"><span>📜 历史记录 · 近60个交易日日K · 👆点击查看</span><b>展开 ∨</b></button>'
+ +'<button class="secHead" onclick="event.stopPropagation();toggleSec(\''+x.code+'\',\'hist\',this)"><span>📜 历史记录 · 近60个交易日日K · 👆点击查看</span><b class="expandFlash">展开 ∨</b></button>'
  +'<div class="secBody" id="sec-hist-'+x.code+'"><div id="hist-'+x.code+'"></div></div>'
- +'<button class="secHead" onclick="event.stopPropagation();toggleSec(\''+x.code+'\',\'pred\',this)"><span>📊 预测监控（全部）</span><b>展开 ∨</b></button>'
+ +'<button class="secHead" onclick="event.stopPropagation();toggleSec(\''+x.code+'\',\'pred\',this)"><span>📊 预测监控（全部）</span><b class="expandFlash">展开 ∨</b></button>'
  +'<div class="secBody" id="sec-pred-'+x.code+'">'
  +'开盘跳空 '+sg(gap)+' · 5分钟涨速 '+sg(x.speed)+(isBond?' · 溢价率 '+f(x.premium,2)+'%':'')+'<br>'
  +'<div class="six">'
@@ -396,8 +406,8 @@ function fabUp(){if(!drag)return;const vx=drag.vx,vy=drag.vy;drag=null;
   else setTimeout(fabSnapHide,250)})();
  fabResetIdle()}
 fab.addEventListener("pointerup",fabUp);fab.addEventListener("pointercancel",fabUp);fabResetIdle();
-function togglePanel(){const p=document.getElementById("panel"),b=document.getElementById("panelToggle");p.classList.toggle("collapsed");const c=p.classList.contains("collapsed");b.textContent=c?"展开 ∨":"收起 ∧";try{localStorage.setItem("panelCollapsed",c?"1":"0")}catch(e){}}
-try{if(localStorage.getItem("panelCollapsed")!="0"){document.getElementById("panel").classList.add("collapsed");document.getElementById("panelToggle").textContent="展开 ∨"}}catch(e){}
+function togglePanel(){const p=document.getElementById("panel"),b=document.getElementById("panelToggle");p.classList.toggle("collapsed");const c=p.classList.contains("collapsed");b.textContent=c?"展开 ∨":"收起 ∧";b.classList.toggle("expandFlash",c);try{localStorage.setItem("panelCollapsed",c?"1":"0")}catch(e){}}
+try{if(localStorage.getItem("panelCollapsed")!="0"){document.getElementById("panel").classList.add("collapsed");const _pt=document.getElementById("panelToggle");_pt.textContent="展开 ∨";_pt.classList.add("expandFlash")}}catch(e){}
 addEventListener("scroll",()=>{if(board=="all"&&innerHeight+scrollY>document.body.scrollHeight-800){const tot=cur().length;if(showN<tot){showN+=200;render()}}},{passive:true});
 function marketOpen(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),day=d.getDay();return day>0&&day<6&&((m>=555&&m<=690)||(m>=780&&m<=900))}
 function saveLocalDB(){try{const slim=l=>l.map(x=>[x.code,x.name,x.open||0,x.prev||0,x.price||0,x.high||0,x.low||0,x.amount||0,x.time||"",x.stockCode||"",x.stockName||""]);
