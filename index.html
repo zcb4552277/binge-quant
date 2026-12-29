@@ -965,6 +965,21 @@ body.musicOn #musicPanel{animation:none;box-shadow:0 0 calc(8px + var(--beat)*30
 body.musicOn #musicBanner{animation:none;box-shadow:0 0 calc(6px + var(--beat)*24px) #ec4899}
 body.musicOn #prog{animation:none;box-shadow:0 0 calc(4px + var(--beat)*16px) #ff3b30}
 </style>
+<style id="syncV71">
+/* sync v71 local->public: 20fps breathing/collapse-off/marquee/2px/name-top/refresh-tip */
+#prog{height:2px!important}
+#prog::-webkit-slider-thumb{width:10px;height:10px}
+#prog::-moz-range-thumb{width:10px;height:10px}
+#refreshTip{position:relative!important;top:auto!important;left:auto!important;right:auto!important;margin:5px 6px 2px;height:16px;line-height:16px}
+.row .nm{flex:1 1 100%!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:break-all;line-height:1.35}
+.card .nm{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:break-all;line-height:1.35}
+#nowSong{overflow:hidden;white-space:nowrap}
+.songMarquee{display:inline-block;white-space:nowrap;will-change:transform}
+.songMarquee.scrolling{animation:songMarquee var(--mqd,8s) linear infinite alternate}
+@keyframes songMarquee{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(var(--mqw,-120px))}}
+body.musicOn #musicPanel:not(.open){animation:none!important;box-shadow:none!important}
+body.musicOn #musicPanel:not(.open) .flashBtn,body.musicOn #musicPanel:not(.open) #musicBanner{animation:none!important;filter:none!important;box-shadow:none!important}
+</style>
 <div id="musicFab" class="flashBtn" role="button" aria-label="展开播放器">🎵 展开</div>
 <div id="musicPanel">
 <div id="musicBanner"></div><div class="mRow"><button id="mCollapse" class="flashBtn" aria-label="收起播放器，音乐继续播放">收起 ▼（音乐继续播）</button></div>
@@ -988,7 +1003,7 @@ function splitChars(el){if(!el||el.dataset.split)return;el.dataset.split=1;var t
 var h1=document.querySelector('.banner h1');splitChars(h1);
 var mb=$('#musicBanner');mb.textContent='斌哥专属音乐播放器';splitChars(mb);
 /* 刷新提示横幅顶部 */
-var banner=$('#banner'),rt=document.createElement('div');rt.id='refreshTip';rt.textContent='重 新 拉 取 数 据 中 请 稍 等';if(banner)banner.appendChild(rt);
+var banner=$('#banner'),rt=document.createElement('div');rt.id='refreshTip';rt.textContent='重 新 拉 取 数 据 中 请 稍 等';if(banner){var _ct=banner.querySelector('.contact');if(_ct&&_ct.parentNode)_ct.parentNode.insertBefore(rt,_ct.nextSibling);else banner.appendChild(rt);}
 function showTip(on){rt.style.opacity=on?1:0}
 /* ---------- 自动刷新整排 ---------- */
 var bar=document.createElement('div');bar.id='autoRefreshBar';
@@ -1009,7 +1024,8 @@ var fb=$('#findBingeBtn');if(fb)fb.textContent='👉 点这里找斌哥 👈';
 var panel=$('#bingeMsgPanel');
 if(panel){
  var meta=panel.querySelector('.meta');
- if(meta)meta.innerHTML='备注：斌哥联系方式 微信 4552277 <button class="jumpWx flashBtn" id="jumpWxBtn">点击跳转添加</button><br><span style="color:#fde68a">网页版说明：静态页无法直连微信机器人自动送达，发送会复制留言并打开微信，请粘贴发给斌哥；表情可直接加，图片/视频可本地选择预览（网页版不能随留言自动传到微信，需在微信里手动发）。</span>';
+ if(meta)meta.innerHTML='备注：斌哥联系方式 微信 4552277 <button class="jumpWx flashBtn" id="jumpWxBtn">点击跳转添加</button><br><span style="color:#fde68a">网页版说明：静态页无法直连微信机器人自动送达，发送会复制留言并打开微信，请粘贴发给斌哥；微信没有按微信号直达添加页的公开接口，跳转会复制微信号4552277并拉起微信，请在微信搜索框粘贴后点添加；表情可直接加，图片/视频可本地选择预览（网页版不能随留言自动传到微信，需在微信里手动发）。</span>';
+ panel.querySelectorAll('div,input,button,label').forEach(function(el){var t=(el.textContent||'')+(el.placeholder||'');if(/手机版加斌哥微信|你的称呼/.test(t)&&el.id!=='bingeMsgPanel')el.remove();});
  var hist=document.createElement('div');hist.id='msgHistory';panel.insertBefore(hist,panel.querySelector('textarea'));
  function loadHist(){try{return JSON.parse(localStorage.getItem('bingeMsgHist')||'[]')}catch(e){return[]}}
  function renderHist(){var h=loadHist();hist.innerHTML=h.length?h.map(function(x){return '<div>'+x.replace(/</g,'&lt;')+'</div>'}).join(''):'<div>暂无历史留言</div>';}
@@ -1021,7 +1037,7 @@ if(panel){
  er.parentNode.insertBefore(fr,er.nextSibling);
  fr.querySelector('#msgFile').addEventListener('change',function(){var f=this.files[0];if(!f)return;var url=URL.createObjectURL(f);$('#msgFilePrev').innerHTML=/video/.test(f.type)?'<video src="'+url+'" controls style="width:100%;border-radius:10px"></video>':'<img src="'+url+'" style="width:100%;border-radius:10px">';});
  var jb=$('#jumpWxBtn');
- if(jb)jb.onclick=function(){jb.classList.add('flashDim');var done=function(){var tip=$('#bingeMsgTip');if(tip)tip.textContent='微信号4552277已复制，正在打开微信，粘贴搜索添加斌哥';setTimeout(function(){location.href='weixin://'},500)};
+ if(jb)jb.onclick=function(){jb.classList.add('flashDim');var done=function(){var tip=$('#bingeMsgTip');if(tip)tip.textContent='微信号4552277已复制，正在打开微信，请在微信搜索框粘贴4552277点添加（微信无按号直达接口）';setTimeout(function(){location.href='weixin://'},500)};
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('4552277').then(done).catch(done);else done();};
  var _send=window.sendBingeMsg;
  window.sendBingeMsg=function(b){var msg=(ta.value||'').trim();if(msg){var h=loadHist();h.unshift(new Date().toLocaleString()+' '+msg);localStorage.setItem('bingeMsgHist',JSON.stringify(h.slice(0,50)));renderHist();}
@@ -1055,10 +1071,10 @@ fab.addEventListener('pointerup',function(e){if(!fabDrag)return;fab.style.transi
  if(left>innerWidth-w-24){fab.style.left='auto';fab.style.right='10px';tuckFab();}
  else if(left<24){fab.style.left=(-w*0.8)+'px';}
  fabDrag=null;if(fabMoved){fab.dataset.suppress='1';setTimeout(function(){delete fab.dataset.suppress},60);}});
-fab.onclick=function(){if(fab.dataset.suppress)return;fab.classList.remove('tucked');mp.classList.add('open');fab.classList.add('flashDim');
+fab.onclick=function(){if(fab.dataset.suppress)return;fab.classList.remove('tucked');mp.classList.add('open');charCacheAt=0;fab.classList.add('flashDim');
  if(!playerOpened){playerOpened=true;if(!songs.length)loadDefaultDJ();}
  else if(audio.paused&&songs.length&&playingIdx>=0){audio.play().catch(function(){});}};
-var mc=$('#mCollapse');if(mc)mc.onclick=function(){mp.classList.remove('open');tuckFab();};
+var mc=$('#mCollapse');if(mc)mc.onclick=function(){mp.classList.remove('open');charCacheAt=0;document.querySelectorAll('#musicBanner .jumpChar').forEach(function(sp){sp.style.transform=''});tuckFab();};
 var songs=[],page=0,playingIdx=-1,lyrics=[],mode=0;
 var APP='BINGE_QUANT',API='https://discoveryprovider.audius.co/v1';
 function esc(s){return String(s||'').replace(/</g,'&lt;')}
@@ -1129,13 +1145,16 @@ function setupMonitor(s){try{
  mon.src=s.local?s.url:(API+'/tracks/'+s.id+'/stream?app_name='+APP);
  mon.play().then(function(){analyserOk=true}).catch(function(){analyserOk=false});
 }catch(e){analyserOk=false;}}
-audio.addEventListener('error',function(){if(playingIdx>=0&&songs[playingIdx]&&!songs[playingIdx].local)skipBroken();});
+var _retrySame=0;
+function syncPlayBtn(){var b=$('#mPlay');if(b)b.textContent=audio.paused?'▶ 播放':'⏸ 暂停';}
+audio.setAttribute('playsinline','');
+audio.addEventListener('error',function(){if(playingIdx>=0&&songs[playingIdx]&&!songs[playingIdx].local){if(_retrySame<1){_retrySame++;var _t=audio.currentTime||0;audio.load();audio.currentTime=_t;audio.play().catch(function(){skipBroken()});return;}skipBroken();}});
 function playSong(i){var s=songs[i];if(!s)return;playingIdx=i;renderSongs();
  $('#nowSong').textContent='▶ '+s.title+' - '+s.artist;
  audio.removeAttribute('crossorigin');
  audio.src=s.local?s.url:(API+'/tracks/'+s.id+'/stream?app_name='+APP);
  audio.volume=1;setupMonitor(s);
- audio.play().then(function(){failCount=0;recordHist(s);}).catch(function(){skipBroken()});
+ _retrySame=0;syncPlayBtn();audio.play().then(function(){failCount=0;recordHist(s);syncPlayBtn();}).catch(function(){syncPlayBtn();skipBroken()});
  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:s.artist||'斌哥专属音乐播放器',album:'斌哥专属A股量化指标系统'});
   navigator.mediaSession.playbackState='playing';
   navigator.mediaSession.setActionHandler('play',function(){audio.play()});
@@ -1150,17 +1169,17 @@ function playSong(i){var s=songs[i];if(!s)return;playingIdx=i;renderSongs();
 var failCount=0;
 function skipBroken(){failCount++;if(songs.length>1&&failCount<=songs.length){$('#nowSong').textContent='这首播不了，已自动跳到下一首';playSong((playingIdx+1)%songs.length);}
  else $('#nowSong').textContent='这批歌都播不了，点换一批或搜别的歌试试';}
-$('#mPlay').onclick=function(){this.classList.add('flashDim');audio.volume=1;if(audio.paused){if(!audio.src&&songs.length)playSong(0);else audio.play().catch(function(){});}else audio.pause();};
+$('#mPlay').onclick=function(){this.classList.add('flashDim');audio.volume=1;this.textContent=audio.paused?'⏸ 暂停':'▶ 播放';if(audio.paused){if(!audio.src&&songs.length)playSong(0);else audio.play().then(syncPlayBtn).catch(syncPlayBtn);}else{audio.pause();syncPlayBtn();}};syncPlayBtn();
 var prog=$('#prog');
 var lastPosSync=0;
 audio.addEventListener('timeupdate',function(){if(audio.duration){var pc=audio.currentTime/audio.duration*1000;prog.value=Math.round(pc);prog.style.setProperty('--p',(pc/10)+'%');}showLyric();
  var now=Date.now();if(now-lastPosSync>1000){lastPosSync=now;
   if(!document.hidden&&mon.src&&Math.abs(mon.currentTime-audio.currentTime)>2){try{mon.currentTime=audio.currentTime}catch(e){}}
   if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&audio.duration&&isFinite(audio.duration)){try{navigator.mediaSession.setPositionState({duration:audio.duration,playbackRate:audio.playbackRate||1,position:Math.min(audio.currentTime,audio.duration)})}catch(e){}}}});
-audio.addEventListener('play',function(){if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';if(mon.src)mon.play().catch(function(){});});
-audio.addEventListener('pause',function(){if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused';mon.pause();});
+audio.addEventListener('play',function(){syncPlayBtn();if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';if(mon.src)mon.play().catch(function(){});});
+audio.addEventListener('pause',function(){syncPlayBtn();if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused';mon.pause();});
 prog.addEventListener('input',function(){if(audio.duration)audio.currentTime=prog.value/1000*audio.duration;});
-audio.addEventListener('ended',function(){mon.pause();if(playingIdx+1<songs.length)playSong(playingIdx+1);});
+audio.addEventListener('ended',function(){mon.pause();syncPlayBtn();if(playingIdx+1<songs.length)playSong(playingIdx+1);});
 function cleanSong(raw){var s=String(raw||'').replace(/\s*·\s*[^·]*$/,'').replace(/^\d{1,2}[.\s、]+/,'').trim();var artist='';
  var parts=s.split(/\s*[-–—]\s*/).filter(Boolean);
  if(parts.length>=2){artist=parts[0];s=parts.slice(1).join('-');}
@@ -1195,6 +1214,15 @@ function loadLyrics(s){lyrics=[];$('#lyricBox').textContent='歌词加载中…'
  tryLrclib();}
 function showLyric(){if(!lyrics.length)return;var cur=lyrics[0].txt;for(var i=0;i<lyrics.length;i++){if(audio.currentTime>=lyrics[i].t)cur=lyrics[i].txt;}var lb=$('#lyricBox');if(lb.textContent!==cur)lb.textContent=cur;}
 mp.querySelectorAll('button,label').forEach(function(b){b.classList.add('flashBtn')});
+/* 长歌名跑马灯（短歌名不滚，歌名不闪） */
+(function(){var el=$('#nowSong');if(!el)return;var wrapping=false;
+ function wrap(){if(wrapping)return;var sp=el.querySelector('.songMarquee');
+  if(!sp){wrapping=true;var t=el.textContent;el.textContent='';sp=document.createElement('span');sp.className='songMarquee';sp.textContent=t;el.appendChild(sp);wrapping=false;}
+  requestAnimationFrame(function(){var over=sp.scrollWidth-el.clientWidth;
+   if(over>4){sp.style.setProperty('--mqw',(-(over+16))+'px');sp.style.setProperty('--mqd',Math.max(4,over/28)+'s');sp.classList.add('scrolling');}
+   else sp.classList.remove('scrolling');});}
+ new MutationObserver(function(){if(!el.querySelector('.songMarquee'))wrap();}).observe(el,{childList:true,characterData:true,subtree:true});
+ wrap();})();
 /* 横幅全部文字逐字（风险字+找斌哥按钮；时钟整块动） */
 splitChars(document.querySelector('.risk span:not(.riskBang)'));
 splitChars($('#findBingeBtn'));
@@ -1209,7 +1237,7 @@ function freqData(){
  return freqArr;}
 function draw(ts){requestAnimationFrame(draw);
  if(document.hidden)return; /* 后台只播声音，不画画面省性能 */
- if(ts&&ts-lastFrame<33)return;lastFrame=ts||0; /* 约30帧，防卡 */
+ if(ts&&ts-lastFrame<50)return;lastFrame=ts||0; /* 约20帧，深度防卡 */
  var ring=document.getElementById('strongRing');var alertOn=ring&&!ring.paused;
  var playing=!audio.paused||alertOn;
  if(!playing){if(wasPlaying){wasPlaying=false;document.body.classList.remove('musicOn');document.documentElement.style.setProperty('--beat','0');
@@ -1217,8 +1245,8 @@ function draw(ts){requestAnimationFrame(draw);
   if(!mp.classList.contains('open'))return;}
  var d=freqData();var level=0;for(var i=0;i<64;i++)level+=d[i];level/=64;
  if(alertOn)level=Math.max(level,140+80*Math.sin(Date.now()/90));
- var beat=playing?Math.min(1,level/200):0;beatSmooth=beatSmooth*.55+beat*.45;
- if(playing){wasPlaying=true;document.body.classList.add('musicOn');document.documentElement.style.setProperty('--beat',beatSmooth.toFixed(3));}
+ var beat=playing?Math.min(1,level/200):0;beatSmooth=beatSmooth*.72+beat*.28;var breath=beatSmooth*beatSmooth*(3-2*beatSmooth);breath=Math.round(breath*20)/20;
+ if(playing){wasPlaying=true;document.body.classList.add('musicOn');document.documentElement.style.setProperty('--beat',breath.toFixed(2));}
  if(mp.classList.contains('open')){
   var W=cv.width,H=cv.height,base=mode%10,pal=Math.floor(mode/10),hue=(pal*36+320)%360;
   ctx.clearRect(0,0,W,H);ctx.save();
@@ -1238,8 +1266,8 @@ function draw(ts){requestAnimationFrame(draw);
   ctx.restore();}
  if(playing){
   var now2=Date.now();
-  if(now2-charCacheAt>3000){charCacheAt=now2;charCache=[].slice.call(document.querySelectorAll('.banner h1 .jumpChar,#musicBanner .jumpChar,.risk .jumpChar,#findBingeBtn .jumpChar'));}
-  for(var idx=0;idx<charCache.length;idx++){var v=d[(idx*7)%64]/255;charCache[idx].style.transform='translateY('+(-v*10).toFixed(1)+'px) scale('+(1+v*.12).toFixed(3)+')';}
+  if(now2-charCacheAt>10000){charCacheAt=now2;var _sel=mp.classList.contains('open')?'.banner h1 .jumpChar,#musicBanner .jumpChar,.risk .jumpChar,#findBingeBtn .jumpChar':'.banner h1 .jumpChar,.risk .jumpChar,#findBingeBtn .jumpChar';charCache=[].slice.call(document.querySelectorAll(_sel));}
+  for(var idx=0;idx<charCache.length;idx++){var v=d[(idx*7)%64]/255;charCache[idx].style.transform='translateY('+(-v*7).toFixed(1)+'px) scale('+(1+v*.08).toFixed(3)+')';}
   var clock=document.querySelector('.clock');if(clock)clock.style.transform='translateY('+(-beatSmooth*4).toFixed(1)+'px) scale('+(1+beatSmooth*.04).toFixed(3)+')';
  }
 }
