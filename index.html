@@ -145,6 +145,21 @@ h1{color:#ffd700;background:transparent;text-shadow:2px 2px 0 #000,-1px -1px 0 #
 /* 查看详情按钮全局闪光灯 */
 @keyframes detailFlash{0%,100%{background:#8a6500;color:#fff3b0;box-shadow:0 0 4px #ffd60a66,inset 0 0 0 1px #ffd60a;text-shadow:0 0 4px #ffd60a}50%{background:#ffd60a;color:#1a1200;box-shadow:0 0 20px #ffd60a,0 0 34px #ff9500aa,inset 0 0 0 2px #fff3b0;text-shadow:none}}
 .adds button.detailBtn{border:2px solid #ffd60a!important;font-weight:900;animation:detailFlash 1s ease-in-out infinite}
+/* 当前涨跌幅高亮呼吸灯 */
+@keyframes pctBreathUp{0%,100%{text-shadow:0 0 3px #ff453a66;box-shadow:0 0 3px #ff453a44,inset 0 0 4px #ff453a22;transform:scale(1)}50%{text-shadow:0 0 14px #ff453a,0 0 24px #ff9500aa;box-shadow:0 0 16px #ff453a99,inset 0 0 10px #ff453a55;transform:scale(1.05)}}
+@keyframes pctBreathDn{0%,100%{text-shadow:0 0 3px #30d15866;box-shadow:0 0 3px #30d15844,inset 0 0 4px #30d15822;transform:scale(1)}50%{text-shadow:0 0 14px #30d158,0 0 24px #30d158aa;box-shadow:0 0 16px #30d15899,inset 0 0 10px #30d15855;transform:scale(1.05)}}
+.pct{display:inline-block;padding:1px 9px;border-radius:999px}
+.pct.up,.pctBreath.up{background:#ff453a22;animation:pctBreathUp 1.6s ease-in-out infinite}
+.pct.dn,.pctBreath.dn{background:#30d15822;animation:pctBreathDn 1.6s ease-in-out infinite}
+.pctBreath{display:inline-block;padding:1px 9px;border-radius:999px;font-weight:900}
+/* 收盘复盘（全部品类统一） */
+#reviewBox{margin:8px;border:2px solid #ffd60a99;border-radius:16px;background:linear-gradient(180deg,#2a2100,#171200);padding:12px;box-shadow:0 0 16px #ffd60a33}
+#reviewBox .rvHead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#reviewBox .rvTitle{color:#ffd60a;font-weight:900;font-size:16px}
+#reviewBox .rvBtns{display:flex;gap:8px;flex-wrap:wrap}
+#reviewGo{background:#ffc400;color:#1a1200;font-weight:900;border:2px solid #ffd60a}
+#reviewBody{display:none;margin-top:10px;font-size:13.5px;line-height:1.75;color:#f5ecd0}
+#reviewBody.open{display:block}
 </style></head><body>
 <div class="banner" id="banner"><canvas id="fire"></canvas><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
 <svg class="bolt top" viewBox="0 0 1000 14" preserveAspectRatio="none"><polyline points="0,7 120,2 180,11 320,3 390,12 540,2 610,11 760,3 830,12 1000,5" fill="none" stroke="#ffe600" stroke-width="3"/><polyline points="0,9 150,5 260,12 430,4 560,12 720,5 880,12 1000,7" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
@@ -154,7 +169,7 @@ h1{color:#ffd700;background:transparent;text-shadow:2px 2px 0 #000,-1px -1px 0 #
 <div class="search"><input id="q" placeholder="搜全市场:可转债/股票/ETF/黄金 名称/代码/拼音首字母"><button id="qs">确认搜索</button></div>
 <div class="searchHint">🔍 可搜索股市全部：可转债 / 股票 / ETF / 黄金，支持名称、代码、拼音首字母模糊搜索，点结果直接进入详情</div>
 <div class="chips" id="hotChips"></div><div class="chips" id="histChips"></div><div id="searchTip"></div>
-<div id="authBox"><h2>🔐 授权模块</h2><div class="meta">搜索以下全部功能已收进授权模块<br>输入正确授权码才能打开 · 没授权码联系斌哥🌎4552277微信</div><div style="margin-top:12px"><input id="authCode" inputmode="numeric" placeholder="请输入授权码"><button onclick="unlockAuth()">打开</button></div><div id="authErr"></div></div><div id="lockedArea" style="display:none"><div class="pullTip">👇 往下拉查看全部票 · 点大分组默认显示对应全部票</div><div class="panel" id="panel"><div class="panelHead"><button class="panelToggle" id="panelToggle" onclick="togglePanel()">收起 ∧</button></div><div class="bar"><div class="tabs" id="tabs">
+<div id="authBox"><h2>🔐 授权模块</h2><div class="meta">搜索以下全部功能已收进授权模块<br>输入正确授权码才能打开 · 没授权码联系斌哥🌎4552277微信</div><div style="margin-top:12px"><input id="authCode" inputmode="numeric" placeholder="请输入授权码"><button onclick="unlockAuth()">打开</button></div><div id="authErr"></div></div><div id="lockedArea" style="display:none"><div class="pullTip">👇 往下拉查看全部票 · 点大分组默认显示对应全部票</div><div id="reviewBox"><div class="rvHead"><span class="rvTitle">📋 收盘复盘（<span id="reviewDate">2026-12-29</span>）已更新到全部预测</span><span class="rvBtns"><button id="reviewToggle" class="expandFlash" onclick="toggleReview()">展开 ∨</button><button id="reviewGo" onclick="clickReview(this)">点击复盘更新最新预测结果</button></span></div><div id="reviewBody"></div></div><div class="panel" id="panel"><div class="panelHead"><button class="panelToggle" id="panelToggle" onclick="togglePanel()">收起 ∧</button></div><div class="bar"><div class="tabs" id="tabs">
 <button data-t="bond"><span class="tabName">💎可转债</span><span class="cnt" id="cnt-bond">提取中…</span></button><button data-t="stock"><span class="tabName">📈股票</span><span class="cnt" id="cnt-stock">提取中…</span></button><button data-t="etf" data-e="t0"><span class="tabName">🔄ETF T+0</span><span class="cnt" id="cnt-etf-t0">提取中…</span></button><button data-t="etf" data-e="t1"><span class="tabName">🔄ETF T+1</span><span class="cnt" id="cnt-etf-t1">提取中…</span></button><button data-t="gold"><span class="tabName">🥇黄金股+ETF</span><span class="cnt" id="cnt-gold">提取中…</span></button><button data-t="watch"><span class="tabName">⭐自选分组</span><span class="cnt" id="cnt-watch">共0只</span></button><button data-t="hold"><span class="tabName">💰持仓分组</span><span class="cnt" id="cnt-hold">共0只</span></button></div>
 <button id="subToggle" onclick="toggleSub()">点击查看股票预测分类结果 ∨</button><div class="sub" id="goldsub" style="display:none"><button data-g="all" class="on">全部黄金<span class="cnt" id="cnt-gold-all">-</span></button><button data-g="stock">黄金股<span class="cnt" id="cnt-gold-stock">-</span></button><button data-g="etf">黄金ETF<span class="cnt" id="cnt-gold-etf">-</span></button></div>
 <div class="sub" id="boards">
@@ -202,20 +217,145 @@ async function fetchAllNode(n,label,onPart){let all=[],seen=new Set(),page=1;
   if(stop)break;page+=10}
  return all}
 function isT0(c,n){n=n||"";if(/^(511|513|518|520|526|551)/.test(c))return true;if(c=="510900"||c=="159588"||c=="159980"||c=="159981"||c=="159985"||c=="159615")return true;if(/黄金股|黄金产业|黄金股票|沪深港|现金流|标普A股/.test(n))return false;if(/沪港深|上海金|大宗商品|^信用/.test(n))return true;return /^(港|恒|互联港股|红利港股|医疗港股|医药港股|创新药港)/.test(n)||/恒生|港股|香港|H股|纳指|纳斯达克|纳100|标普|道琼斯|日经|德国|法国|韩国|中韩|越南|印度|沙特|巴西|中概|海外|亚太|美国50|欧洲|东南亚|全球|黄金|金ETF|豆粕|能源化工|科创债|信用债|国开债|地债|债券|货币|HK|HS生科|H科技|国开/.test(n)}
-function enrich(list){list.forEach(x=>{x.price=+x.price||0;x.prev=+x.prev||x.price;x.open=+x.open||x.prev;x.high=+x.high||Math.max(x.price,x.open);x.low=+x.low||Math.min(x.price||x.open,x.open);x.amount=+x.amount||0;x.volume=+x.volume||(x.price?x.amount/x.price:0);x.pct=x.prev?(x.price/x.prev-1)*100:0;
- const pv=prev[x.code];x.speed=pv&&pv.price?(x.price/pv.price-1)*100:0;x.amtChg=pv&&pv.amount?x.amount/pv.amount:1;
- let buy=50+x.pct*4+x.speed*30+(x.amount>3e8?8:x.amount>1e8?4:-6);
- if(x.premium!=null)buy+=(x.premium<0?16:x.premium<10?10:x.premium>50?-25:x.premium>30?-12:0);
- if(x.stockPct!=null)buy+=x.stockPct*2;
- x.buy=Math.max(1,Math.min(99,Math.round(buy)));x.sell=Math.max(1,Math.min(99,Math.round(100-buy+(x.pct>8?18:0))));
- x.openPct=Math.max(1,Math.min(95,Math.round(50+x.pct*3+(x.premium!=null&&x.premium<10?10:0)-(x.pct>10?20:0))));
- x.downPct=100-x.openPct;
- let risk=0;if(x.premium>50)risk+=3;else if(x.premium>30)risk+=2;else if(x.premium>15)risk+=1;
- if(x.pct>10)risk+=2;else if(x.pct>6)risk+=1;if(x.amount<3e7)risk+=2;else if(x.amount<1e8)risk+=1;
- x.riskN=risk;x.risk=risk>=4?["极高","rh"]:risk>=2?["高","rh"]:risk==1?["中","rm"]:["低","rl"];
- x.flow=x.speed*40+Math.min(30,(x.amtChg-1)*20)+Math.min(20,x.amount/1e8);
- x.pull=Math.max(1,Math.min(95,Math.round(x.buy*0.7+x.openPct*0.3)));
- prev[x.code]={price:x.price,amount:x.amount}});return list}
+// 预测算法与本地版（手机版）完全统一：同一套公式、同一份真实数据口径。
+// 缺关键数据（现价/昨收/成交额，转债再加溢价率/正股）一律暂无信号、不预测，
+// 绝不硬算。REVIEW 为收盘复盘校准（与本地每日复盘结果同步更新）。
+let REVIEW={bias:-1,riskBias:8,date:"2026-12-29"};
+// 每日收盘复盘后本地同步 review.json 到网页版同目录，网页版打开先读最新校准，
+// 与本地版持续统一；读不到才用上面内嵌的上一期值兜底。
+async function loadReview(){try{const r=await fetch("review.json?t="+Date.now());
+ if(!r.ok)return false;const j=await r.json();
+ if(j&&typeof j.bias==="number"&&typeof j.riskBias==="number"){
+  const changed=j.bias!==REVIEW.bias||j.riskBias!==REVIEW.riskBias||j.date!==REVIEW.date;
+  REVIEW={bias:j.bias,riskBias:j.riskBias,date:j.date||REVIEW.date};
+  if(changed){for(const t of["bond","stock","etf","gold"])if(data[t]&&data[t].length)enrich(data[t]);render()}
+  renderReview();return changed}}catch(e){}return false}
+function toggleReview(){const b=document.getElementById("reviewBody"),t=document.getElementById("reviewToggle");if(!b||!t)return;
+ const open=b.classList.toggle("open");t.textContent=open?"收起 ∧":"展开 ∨";t.classList.toggle("expandFlash",!open);if(open)renderReview()}
+async function clickReview(btn){const old=btn?btn.textContent:"";if(btn)btn.textContent="🔄 复盘更新中请稍等……";
+ try{await loadReview();await loadAll();renderReview();
+  const b=document.getElementById("reviewBody");
+  if(b&&!b.classList.contains("open"))toggleReview();
+  if(btn)btn.textContent="✅ 已更新最新预测结果";setTimeout(()=>{if(btn)btn.textContent=old||"点击复盘更新最新预测结果"},2500);
+ }catch(e){if(btn)btn.textContent="复盘更新失败，点这里重试"}}
+function renderReview(){const el=document.getElementById("reviewBody");if(!el)return;
+ const dEl=document.getElementById("reviewDate");if(dEl)dEl.textContent=REVIEW.date;
+ const cats=[["bond","💎可转债"],["stock","📈股票"],["etf","🔄ETF"],["gold","🥇黄金股+ETF"]];
+ const lines=cats.map(([t,label])=>{const l=(data[t]||[]).filter(x=>x.price>0&&x.prev>0);
+  if(!l.length)return label+"：暂无真实数据，不复盘、不预测";
+  const up=l.filter(x=>x.pct>0).length,dn=l.filter(x=>x.pct<0).length;
+  const avg=l.reduce((a,x)=>a+x.pct,0)/l.length;
+  const strong=l.filter(x=>!x.noData&&x.openPct>=60).length;
+  return label+" "+l.length+"只，涨"+up+"/跌"+dn+"，平均"+(avg>=0?"+":"")+avg.toFixed(2)+"%，隔天高开≥60%有"+strong+"只"}).join("<br>");
+ const cand=[].concat(...cats.map(([t])=>data[t]||[])).filter(x=>!x.noData&&x.amount>=3e7)
+  .sort((a,b)=>b.openPct-a.openPct).slice(0,5)
+  .map(x=>x.name+" "+x.code+"（高开"+x.openPct+"%/下跌"+x.downPct+"%）").join("、");
+ const biasTxt=REVIEW.bias<0?"下调"+Math.abs(REVIEW.bias):REVIEW.bias>0?"上调"+REVIEW.bias:"不调整";
+ const riskTxt=REVIEW.riskBias>0?"上调"+REVIEW.riskBias:REVIEW.riskBias<0?"下调"+Math.abs(REVIEW.riskBias):"不调整";
+ el.innerHTML=REVIEW.date+"收盘复盘（可转债/股票/ETF/黄金全部统一复盘，真实数据计算，缺数据不预测）：<br>"+lines
+ +"<br>全部预测已按复盘校准：上涨类概率"+biasTxt+"个百分点，下跌/风险"+riskTxt+"个百分点，四个品类同一套校准、同一套预测口径。"
+ +(cand?"<br>明日隔夜候选前5（全品类）："+cand:"")
+ +"<br><span style=\"color:#ff9f0a\">%是模型评分，不构成买卖建议，不是保证拉升/高开，买卖前再确认。</span>"}
+const liqOf=a=>!a||a<=0?0:Math.max(0,Math.min(1,(Math.log10(a)-7)/3));
+function qrPredict(p,closePos,amount){const liq=liqOf(amount);
+ const buy=Math.max(3,Math.min(95,Math.round(45+p*4+(closePos-50)*0.35+(liq-0.5)*18)+REVIEW.bias));
+ const pull=Math.max(3,Math.min(95,Math.round(40+p*3.5+(closePos-50)*0.4+(liq-0.5)*22)+REVIEW.bias));
+ const up=Math.max(3,Math.min(92,Math.round(42+p*3+(closePos-50)*0.38+(liq-0.5)*14-Math.max(0,p-6)*4)+REVIEW.bias));
+ const down=Math.max(3,Math.min(97-up,Math.round(100-up-18+Math.max(0,p-7)*3+(p<-3?10:0))+REVIEW.riskBias));
+ return{buy,sell:100-buy,pull,up,down}}
+function enrich(list){
+ // 先按原始数据判缺失（不许用默认值补出假数据再预测）
+ list.forEach(x=>{x._rawPrice=+x.price||0;x._rawPrev=+x.prev||0;x._rawAmount=+x.amount||0;
+  x.price=+x.price||0;x.prev=+x.prev||x.price;x.open=+x.open||x.prev;
+  x.high=+x.high||Math.max(x.price,x.open);x.low=+x.low||Math.min(x.price||x.open,x.open);
+  x.amount=+x.amount||0;x.volume=+x.volume||(x.price?x.amount/x.price:0);
+  x.pct=x.prev?(x.price/x.prev-1)*100:0;
+  const pv=prev[x.code];x.speed=pv&&pv.price?(x.price/pv.price-1)*100:0;
+  x.amtChg=pv&&pv.amount?x.amount/pv.amount:1;
+  x.isBond=!!(x.stockName||x.stockCode);
+  x.noData=!(x._rawPrice>0&&x._rawPrev>0&&x._rawAmount>0)||(x.isBond&&(x.premium==null||x.stockPrice==null||!(x.stockPrice>0)));
+ });
+ // 转债隔天高开/拉升：与本地 overnightProbs/pullProbScores 同权重百分位模型
+ const bonds=list.filter(x=>x.isBond&&!x.noData&&(x.premium??999)<=50&&!/ST/i.test(x.stockName||"")&&x.amount>=3e7);
+ const rank=(vals,v)=>vals.length?vals.filter(y=>y<v).length/vals.length:0;
+ const posOf=x=>x.high>x.low?(x.price-x.low)/(x.high-x.low):0.5;
+ const vwapOf=x=>{const vw=x.volume>0?x.amount/x.volume:null;return vw&&vw>0?(x.price/vw-1)*100:0};
+ const uStock=bonds.map(x=>x.stockPct??-99),uBond=bonds.map(x=>x.pct),uPos=bonds.map(posOf),
+  uVwap=bonds.map(vwapOf),uAmt=bonds.map(x=>Math.log10(x.amount+1)),
+  uLag=bonds.map(x=>Math.max(-3,Math.min(6,(x.stockPct??0)-x.pct))),
+  uLow=bonds.map(x=>-(x.premium??999)),uSpeed=bonds.map(x=>x.speed||0);
+ list.forEach(x=>{
+  const closePos=x.high>x.low?(x.price-x.low)/(x.high-x.low)*100:50;
+  if(x.noData){x.buy=-1;x.sell=-1;x.pull=-1;x.openPct=-1;x.downPct=-1;
+   x.riskN=0;x.risk=["暂无","rm"];x.flow=0;prev[x.code]={price:x.price,amount:x.amount};return}
+  if(x.isBond){
+   // 买卖信号分：与本地 computeSignal 同口径打分（溢价/正股联动/均价/回落/位置/量能/复盘校准）
+   let score=0;const prem=x.premium,sp=x.stockPct??0,gap=x.pct-sp,vw=vwapOf(x);
+   const highChg=x.prev?(x.high/x.prev-1)*100:null;
+   const dd=x.high>0?(x.price/x.high-1)*100:null;
+   if(prem<-0.5)score+=45;else if(prem<0)score+=35;else if(prem<5)score+=12;
+   else if(prem<20)score+=4;else if(prem>=80)score-=20;else if(prem>=50)score-=12;
+   if(sp>=2&&x.pct<0)score-=25;
+   else if(sp>=3&&gap<=-1.5&&prem<30)score+=20;
+   else if(sp>=2)score+=10;else if(sp<=-3)score-=15;
+   if(vw>=0.5)score+=12;else if(vw<=-2)score-=25;else if(vw<=-0.5)score-=15;
+   if(highChg!=null&&dd!=null&&highChg>=3&&dd<=-4)score-=40;
+   else if(dd!=null&&dd<=-2&&(highChg??0)>=2)score-=15;
+   const pos=posOf(x);
+   if(pos>=0.85&&x.pct>=2&&x.pct<10)score+=10;
+   if(pos<=0.15&&x.pct<=-2)score-=10;
+   if(x.pct>=15)score-=35;else if(x.pct>=10)score-=20;
+   if(x.pct<=-5)score-=20;else if(x.pct<=-3)score-=10;
+   if(x.amount>=3e8)score+=10;else if(x.amount>=1e8)score+=6;
+   else if(x.amount>=5e7)score+=2;else if(x.amount>=3e7)score-=12;
+   else if(x.amount>=1e7)score-=25;else score-=40;
+   if(/ST/i.test(x.stockName||""))score=Math.min(score,-20);
+   score+=REVIEW.bias*2;
+   score=Math.max(-100,Math.min(100,score));
+   x.buy=Math.round(100/(1+Math.exp(-score/25)));x.sell=100-x.buy;
+   // 隔天高开/下跌 + 拉升：百分位加权（资金流网页版无此源，与本地缺资金时同口径记0）
+   const parts=[[rank(uPos,pos),0.17],[rank(uStock,sp),0.16],[rank(uLow,-prem),0.15],
+    [0,0.14],[0,0.10],[rank(uVwap,vw),0.09],
+    [rank(uLag,Math.max(-3,Math.min(6,sp-x.pct))),0.07],
+    [rank(uAmt,Math.log10(x.amount+1)),0.07],[rank(uBond,x.pct),0.05]];
+   let os=parts.reduce((s,[r,w])=>s+r*w,0)*100,riskAdd=0;
+   if(highChg!=null&&highChg>=3&&dd!=null&&dd<=-4){os-=18;riskAdd+=10}
+   else if(dd!=null&&dd<=-2){os-=8;riskAdd+=5}
+   if(x.pct>=15){os-=15;riskAdd+=9}else if(x.pct>=10){os-=12;riskAdd+=7}
+   if(x.pct<=-3){os-=10;riskAdd+=8}
+   if(sp<=-3){os-=10;riskAdd+=8}
+   if(vw<=-1){os-=8;riskAdd+=6}
+   if(prem>=30)os-=5;
+   if(prem>=40){os-=18;riskAdd+=9}else if(prem>=30){os-=10;riskAdd+=6}
+   else if(prem>=20){os-=5;riskAdd+=3}
+   if(x.pct>=8){os-=8;riskAdd+=5}else if(x.pct>=5){os-=3;riskAdd+=3}
+   if(sp<=-1){os-=6;riskAdd+=4}
+   if(prem>50){os-=prem>=100?22:14;riskAdd+=prem>=100?14:10}
+   if(/ST/i.test(x.stockName||"")){os-=12;riskAdd+=10}
+   if(x.amount<3e7){os-=7;riskAdd+=5}
+   x.openPct=Math.max(3,Math.min(95,Math.round(100/(1+Math.exp(-(os-58)/14)))+REVIEW.bias));
+   x.downPct=Math.max(2,Math.min(94-x.openPct,
+    Math.round(100/(1+Math.exp(-(100-os+riskAdd-58)/14)))+REVIEW.riskBias-Math.round(REVIEW.bias/2)));
+   const pullParts=[[rank(uStock,sp),0.15],[rank(uBond,x.pct),0.13],[rank(uPos,pos),0.18],
+    [rank(uVwap,vw),0.10],[rank(uAmt,Math.log10(x.amount+1)),0.09],[0,0.13],[0,0.10],
+    [rank(uSpeed,x.speed||0),0.06],[rank(uLow,-prem),0.06]];
+   let ps=pullParts.reduce((s,[r,w])=>s+r*w,0)*100;
+   if(highChg!=null&&highChg>=3&&dd!=null&&dd<=-4)ps-=18;
+   else if(dd!=null&&dd<=-2)ps-=8;
+   if(x.pct>=15)ps-=15;else if(x.pct>=10)ps-=12;
+   if(x.pct<=-3)ps-=10;if(sp<=-3)ps-=10;if(vw<=-1)ps-=8;if(prem>=30)ps-=5;
+   x.pull=Math.max(3,Math.min(95,Math.round(100/(1+Math.exp(-(ps-58)/14)))+REVIEW.bias));
+  }else{
+   const pr=qrPredict(x.pct,closePos,x.amount);
+   x.buy=pr.buy;x.sell=pr.sell;x.pull=pr.pull;x.openPct=pr.up;x.downPct=pr.down;
+  }
+  let risk=0;if(x.premium>50)risk+=3;else if(x.premium>30)risk+=2;else if(x.premium>15)risk+=1;
+  if(Math.abs(x.pct)>10)risk+=2;else if(Math.abs(x.pct)>6)risk+=1;
+  if(x.amount<3e7)risk+=2;else if(x.amount<1e8)risk+=1;
+  x.riskN=risk;x.risk=risk>=4?["极高","rh"]:risk>=2?["高","rh"]:risk==1?["中","rm"]:["低","rl"];
+  x.flow=(x.speed||0)*40+Math.min(30,(x.amtChg-1)*20)+Math.min(20,x.amount/1e8);
+  prev[x.code]={price:x.price,amount:x.amount}});
+ return list}
 function qobj(a){return{name:a[0],open:a[1],prev:a[2],price:a[3],high:a[4],low:a[5],amount:a[6],time:a[7]}}
 function buildBonds(q,sq){return enrich(BONDS.filter(b=>q[b[0]]&&q[b[0]].price>0).map(b=>{const x=Object.assign({code:b[0],name:b[1]||q[b[0]].name,stockCode:b[2],stockName:b[3]},q[b[0]]);
  const s=sq[b[2]];if(s&&b[4]>0){x.stockPrice=s.price;x.stockPct=s.prev?(s.price/s.prev-1)*100:0;x.premium=(x.price/(100/b[4]*s.price)-1)*100}return x}))}
@@ -272,12 +412,14 @@ function cur(){let l;
    return (k=="premium"||k=="risk")?(sortDir=="desc"?va-vb:vb-va):(sortDir=="desc"?vb-va:va-vb)})}};
  l=(B[board]||B.all)();return board=="all"?l:l.slice(0,60)}
 function fmtAmt(a){return a>=1e8?(a/1e8).toFixed(2)+"亿":(a/1e4).toFixed(0)+"万"}
-function pred(x){return '<span class="sig" style="color:#ff453a">买入信号 '+x.buy+'%</span> <span class="sig" style="color:#30d158">卖出信号 '+x.sell+'%</span><br>'
+function pred(x){if(x.noData)return '<span class="sig" style="color:#8b94a5">🔴🟢信号暂无 · 数据不全，不预测</span><br>成交 '+fmtAmt(x.amount)+'<br>';
+ return '<span class="sig" style="color:#ff453a">买入信号 '+x.buy+'%</span> <span class="sig" style="color:#30d158">卖出信号 '+x.sell+'%</span><br>'
  +'🌄隔天高开 '+x.openPct+'% · 下跌 '+x.downPct+'%<br>🚀拉升概率 '+x.pull+'%（开盘/午盘/尾盘）· 5分钟涨速 '+x.speed.toFixed(2)+'%<br>'
  +'⚡资金异动抢筹分 '+x.flow.toFixed(0)+' · 成交 '+fmtAmt(x.amount)+'<br>'
  +(x.premium!=null?('溢价率 '+x.premium.toFixed(2)+'%'+(x.premium<0?'（负溢价）':x.premium<10?'（低溢价）':'')+'<br>'):"")
  +'风险 <span class="badge '+x.risk[1]+'">'+x.risk[0]+'</span>'+(x.riskN>=2?' 🔴高风险':'')+'<br>'}
-function predLine(x){return '<div class="predLine"><span style="color:#ff453a">🔴买入 '+x.buy+'%</span> <span style="color:#30d158">🟢卖出 '+x.sell+'%</span> <span style="color:#ffd60a">🚀拉升 '+x.pull+'%</span> <span style="color:#ff9500">🌄高开 '+x.openPct+'%</span> <span style="color:#30d158">下跌 '+x.downPct+'%</span> 风险'+x.risk[0]+(x.riskN>=2?"🔴":"")+'</div>'}
+function predLine(x){if(x.noData)return '<div class="predLine"><span style="color:#8b94a5">预测暂无 · 数据不全，不给信号</span></div>';
+ return '<div class="predLine"><span style="color:#ff453a">🔴买入 '+x.buy+'%</span> <span style="color:#30d158">🟢卖出 '+x.sell+'%</span> <span style="color:#ffd60a">🚀拉升 '+x.pull+'%</span> <span style="color:#ff9500">🌄高开 '+x.openPct+'%</span> <span style="color:#30d158">下跌 '+x.downPct+'%</span> 风险'+x.risk[0]+(x.riskN>=2?"🔴":"")+'</div>'}
 function adds(x){return '<div class="adds"><button class="detailBtn" onclick="event.stopPropagation();detail(\''+x.code+'\')">👁查看详情</button><button class="copyBtn" onclick="event.stopPropagation();cp(\''+x.code+'\',this)">📋'+x.code+'</button><button class="'+(watch.includes(x.code)?"on":"")+'" onclick="event.stopPropagation();togW(\''+x.code+'\')">'+(watch.includes(x.code)?"⭐已自选":"☆加入自选")+'</button><button class="'+(holds.includes(x.code)?"on":"")+'" onclick="event.stopPropagation();togH(\''+x.code+'\')">'+(holds.includes(x.code)?"💰已持仓":"💰加入持仓")+'</button></div>'}
 function render(){updateCounts();
 document.querySelectorAll("#boards button[data-b]").forEach(b=>{b.classList.toggle("on",b.dataset.b==board);if(b.dataset.b=="neg"||b.dataset.b=="low")b.style.display=tab=="bond"?"":"none"});const cb2=$("#calcbtn");if(cb2)cb2.style.display=tab=="bond"?"":"none";
@@ -327,12 +469,12 @@ function showK(code,sel){const rows=histCache[code],box=document.getElementById(
 function detailHtml(x){const f=(v,d)=>v==null||isNaN(v)?"暂无":(+v).toFixed(d==null?3:d);const sg=v=>(v>=0?"+":"")+f(v,2)+"%";
  const gap=x.prev?(x.open/x.prev-1)*100:0,amp=x.prev?(x.high-x.low)/x.prev*100:0,chg=x.price-x.prev;
  const pos=x.high>x.low?Math.round((x.price-x.low)/(x.high-x.low)*100):50;
- const trend=x.buy>=60?"偏强，可考虑隔夜":x.buy>=45?"中性，看明天竞价":"偏弱，谨慎隔夜";
+ const trend=x.noData?"暂无 · 数据不全，不预测":x.buy>=60?"偏强，可考虑隔夜":x.buy>=45?"中性，看明天竞价":"偏弱，谨慎隔夜";
  const strong=x.buy>=55?"🟡偏强":x.buy>=45?"🟡中性":"🔵偏弱";
  const vol=x.volume>=1e8?(x.volume/1e8).toFixed(2)+"亿":x.volume>=1e4?(x.volume/1e4).toFixed(1)+"万":Math.round(x.volume||0);
  const isBond=x.premium!=null||x.stockName;
  return '<div class="detailBox"><b style="font-size:18px">'+x.name+' '+x.code+(isBond?' · 溢价 '+f(x.premium,2)+'% · 正股 '+x.stockName:'')+'</b>'
- +'<div class="thsHead"><div><div class="thsPrice '+(x.pct>=0?"up":"dn")+'">'+f(x.price)+'</div><div class="'+(x.pct>=0?"up":"dn")+'" style="font-weight:900">'+(chg>=0?"+":"")+f(chg)+' '+sg(x.pct)+'</div></div>'
+ +'<div class="thsHead"><div><div class="thsPrice '+(x.pct>=0?"up":"dn")+'">'+f(x.price)+'</div><div class="pctBreath '+(x.pct>=0?"up":"dn")+'">'+(chg>=0?"+":"")+f(chg)+' '+sg(x.pct)+'</div></div>'
  +'<div class="thsGrid"><span>高 <b class="up">'+f(x.high)+'</b></span><span>开 <b>'+f(x.open)+'</b></span><span>量 <b>'+vol+'</b></span><span>低 <b class="dn">'+f(x.low)+'</b></span><span>昨收 <b>'+f(x.prev)+'</b></span><span>额 <b>'+fmtAmt(x.amount)+'</b></span><span>振幅 <b>'+f(amp,2)+'%</b></span><span>换手 <b>'+(x.turnover?f(x.turnover,2)+"%":"暂无")+'</b></span><span>时间 <b>'+(x.time||"")+'</b></span></div></div>'
  +(isBond?'<div class="meta">正股 '+x.stockName+' '+(x.stockCode||"")+' 现价 '+f(x.stockPrice)+' 涨幅 '+(x.stockPct!=null?sg(x.stockPct):"暂无")+' · 溢价率 '+f(x.premium,2)+'%</div>':"")
  +'<button class="secHead" onclick="event.stopPropagation();toggleSec(\''+x.code+'\',\'chart\',this)"><span>📈 分时图 / K线图 · 分时·五日·日K·周K·月K</span><b class="expandFlash">展开 ∨</b></button>'
@@ -343,9 +485,10 @@ function detailHtml(x){const f=(v,d)=>v==null||isNaN(v)?"暂无":(+v).toFixed(d=
  +'<div class="secBody" id="sec-pred-'+x.code+'">'
  +'开盘跳空 '+sg(gap)+' · 5分钟涨速 '+sg(x.speed)+(isBond?' · 溢价率 '+f(x.premium,2)+'%':'')+'<br>'
  +'<div class="six">'
- +'<div style="background:#4a1420"><span>🔴 买入信号</span><b style="color:#ff453a">'+x.buy+'%</b></div><div style="background:#0f3524"><span>🟢 卖出信号</span><b style="color:#30d158">'+x.sell+'%</b></div>'
+ +(x.noData?'<div style="background:#222a3d;grid-column:1/-1"><span>📊 预测监控</span><b style="color:#8b94a5">暂无 · 数据不全，不预测、不给信号</b></div>'
+ :'<div style="background:#4a1420"><span>🔴 买入信号</span><b style="color:#ff453a">'+x.buy+'%</b></div><div style="background:#0f3524"><span>🟢 卖出信号</span><b style="color:#30d158">'+x.sell+'%</b></div>'
  +'<div style="background:#4a1420"><span>🚀 拉升概率</span><b style="color:#ff453a">'+x.pull+'%</b></div><div><span>⚠️ 风险评估 · '+strong+'</span><b>风险'+x.risk[0]+(x.riskN>=2?" 🔴":"")+'</b></div>'
- +'<div style="background:#4a1420"><span>🌄 隔天高开</span><b style="color:#ff453a">'+x.openPct+'%</b></div><div style="background:#0f3524"><span>🌧️ 隔天下跌</span><b style="color:#30d158">'+x.downPct+'%</b></div></div>'
+ +'<div style="background:#4a1420"><span>🌄 隔天高开</span><b style="color:#ff453a">'+x.openPct+'%</b></div><div style="background:#0f3524"><span>🌧️ 隔天下跌</span><b style="color:#30d158">'+x.downPct+'%</b></div>')+'</div>'
  +'🔴买入点 '+f(x.price)+' · 🟢卖出点 '+f(x.price*1.03)+'（+3%）· ⛔止损点 '+f(x.price*0.98)+'（-2%）<br>'
  +'⚡资金抢筹分 '+f(x.flow,0)+' · 收盘位置 '+pos+'%（100=贴近日高）<br>明天走势：'+trend+'<br>'
  +'快买快卖：买入点买 · 涨到卖出点卖 · 跌2%或15分钟不涨马上卖</div>'
@@ -413,13 +556,13 @@ function togglePanel(){const p=document.getElementById("panel"),b=document.getEl
 try{if(localStorage.getItem("panelCollapsed")!="0"){document.getElementById("panel").classList.add("collapsed");const _pt=document.getElementById("panelToggle");_pt.textContent="展开 ∨";_pt.classList.add("expandFlash")}}catch(e){}
 addEventListener("scroll",()=>{if(board=="all"&&innerHeight+scrollY>document.body.scrollHeight-800){const tot=cur().length;if(showN<tot){showN+=200;render()}}},{passive:true});
 function marketOpen(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),day=d.getDay();return day>0&&day<6&&((m>=555&&m<=690)||(m>=780&&m<=900))}
-function saveLocalDB(){try{const slim=l=>l.map(x=>[x.code,x.name,x.open||0,x.prev||0,x.price||0,x.high||0,x.low||0,x.amount||0,x.time||"",x.stockCode||"",x.stockName||""]);
+function saveLocalDB(){try{const slim=l=>l.map(x=>[x.code,x.name,x.open||0,x.prev||0,x.price||0,x.high||0,x.low||0,x.amount||0,x.time||"",x.stockCode||"",x.stockName||"",x.premium==null?null:x.premium,x.stockPrice||0,x.stockPct==null?null:x.stockPct,x.volume||0,x.turnover||0]);
  localStorage.setItem("binge_localdb",JSON.stringify({t:Date.now(),bond:slim(data.bond),stock:slim(data.stock),etf:slim(data.etf),gold:slim(data.gold)}))}catch(e){}}
 function restoreLocalDB(){try{const db=JSON.parse(localStorage.getItem("binge_localdb")||"null");if(!db)return false;
- const un=l=>(l||[]).map(a=>({code:a[0],name:a[1],open:a[2],prev:a[3],price:a[4],high:a[5],low:a[6],amount:a[7],time:a[8],stockCode:a[9]||undefined,stockName:a[10]||undefined}));
- let used=false;for(const t of["bond","stock","etf","gold"]){const l=un(db[t]);if(l.length>data[t].length){data[t]=enrich(l);used=true}}
+ const un=l=>(l||[]).map(a=>({code:a[0],name:a[1],open:a[2],prev:a[3],price:a[4],high:a[5],low:a[6],amount:a[7],time:a[8],stockCode:a[9]||undefined,stockName:a[10]||undefined,premium:a[11]==null?undefined:a[11],stockPrice:a[12]||undefined,stockPct:a[13]==null?undefined:a[13],volume:a[14]||0,turnover:a[15]||0}));
+ let used=false;for(const t of["bond","stock","etf","gold"]){const l=un(db[t]);if(t=="bond"&&l.length&&!l.some(x=>x.premium!=null&&x.stockPrice>0))continue;if(l.length>data[t].length){data[t]=enrich(l);used=true}}
  if(used)window.__dbTime=db.t;return used}catch(e){return false}}
-fromSnap();const __fromDB=restoreLocalDB();try{render()}catch(e){$("#list").innerHTML='<div class="meta" style="padding:16px">列表加载中…</div>'}
+fromSnap();loadReview();const __fromDB=restoreLocalDB();try{render();renderReview()}catch(e){$("#list").innerHTML='<div class="meta" style="padding:16px">列表加载中…</div>'}
 if(marketOpen()){$("#status").textContent="开盘中，实时拉取新数据…";loadAll()}
 else{$("#status").textContent="未开盘，显示"+(__fromDB?"本地数据库旧数据":"收盘旧数据")+"，开盘后自动实时更新（点刷新可手动拉取）"}
 setInterval(()=>{if(marketOpen())loadAll()},15000);
