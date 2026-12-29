@@ -1,0 +1,18 @@
+name: BingeQuant
+options: { bundleIdPrefix: com.binge }
+targets:
+  BingeQuant:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources: [BingeQuant]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.binge.quant
+        PRODUCT_NAME: BingeQuant
+        INFOPLIST_FILE: BingeQuant/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
