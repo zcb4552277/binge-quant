@@ -64,17 +64,51 @@ html{scroll-padding-top:86px}#countbar,.panel{scroll-margin-top:86px}.panelHead{
 .histRow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;padding:9px 4px;border-bottom:1px solid #27335c;cursor:pointer;font-size:14px;text-align:right}
 .histRow span:first-child{text-align:left}.histRow.sel{background:#ffc40022;outline:1px solid #ffc400}
 .kwrap{background:#0b1020;border:1px solid #33406b;border-radius:12px;padding:8px;margin:8px 0}
+
+/* 2026-12-29 同步本地最新 */
+.banner{margin:8px}.banner.compact{padding:12px 4px 10px}.banner.compact .risk{display:block}.banner.compact h1{font-size:clamp(21px,6vw,32px)}.banner.compact .contact{font-size:13px}
+h1{color:#ffd700;background:transparent;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,0 0 12px #ffd700,0 0 26px #ff9500}
+.contact{color:#ffd700;background:transparent;text-shadow:1px 1px 0 #000,0 0 10px #ffd700}
+.risk span{animation:none}.risk{color:#fff;font-weight:700}
+.clock{display:inline-block;margin:4px 0 2px;padding:5px 16px;border:2px solid #ffd700;border-radius:999px;background:#00000055;color:#ffd700;font-size:clamp(16px,4.6vw,21px);font-weight:900;letter-spacing:1px;text-shadow:0 0 10px #ffd700;font-variant-numeric:tabular-nums}
+.search{position:static}
+@keyframes redflash{0%,100%{box-shadow:0 0 4px #ff3b30,inset 0 0 6px #ff3b3033;text-shadow:0 0 4px #ff3b30}50%{box-shadow:0 0 22px #ff3b30,inset 0 0 18px #ff3b3066;text-shadow:0 0 14px #ff3b30}}
+.redTip{animation:redflash 1.1s ease-in-out infinite;border-radius:12px}
+.pullTip{margin:8px;color:#ff3b30;font-weight:900;font-size:16px;text-align:center;padding:10px;border:1px solid #ff3b3088;border-radius:12px;background:#ff3b3012;animation:redflash 1.1s ease-in-out infinite}
+.disclaimer{display:flex;align-items:stretch;gap:6px;animation:redflash 1.1s ease-in-out infinite}
+.disclaimer .warn{font-size:52px;line-height:1;display:flex;align-items:center}
+.disclaimer .dtxt{flex:1;display:flex;align-items:center;justify-content:center}
+#authBox{margin:10px 8px;padding:20px 14px;border:2px solid #ffd700;border-radius:16px;background:#151e38;text-align:center;box-shadow:0 0 18px #ffd70044}
+#authBox h2{margin:4px 0;color:#ffd700;text-shadow:0 0 12px #ffd700}
+#authBox input{width:min(260px,70%);padding:13px;border-radius:12px;border:1px solid #ffd700;background:#0b1020;color:#fff;font-size:18px;text-align:center;letter-spacing:3px}
+#authBox button{background:#ffc400;color:#1a1200;padding:13px 20px;margin-left:6px}
+#authErr{color:#ff3b30;font-weight:900;min-height:24px;margin-top:8px}
+.thsHead{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:#0b1020;border:1px solid #27335c;border-radius:12px;padding:10px}
+.thsPrice{font-size:34px;font-weight:900;line-height:1.1}
+.thsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px;font-size:13px;color:#aebadd}
+.thsGrid b{color:#e8ecf8}
+.chartTabs{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+.chartTabs button{flex:1;padding:9px 2px;font-size:14px;background:#1b2440}
+.chartTabs button.on{background:transparent;color:#ffd60a;border-bottom:3px solid #ff3b30;border-radius:6px}
+.chartTabs button.ctl{flex:0 0 auto;background:#ffc400;color:#1a1200;padding:9px 12px}
+.crossInfo{min-height:44px;font-size:13px;line-height:1.6;color:#dbe4ff;background:#0b1020;border:1px solid #27335c;border-radius:10px;padding:7px 9px;font-variant-numeric:tabular-nums}
+.five{margin-top:8px;background:#0b1020;border:1px solid #27335c;border-radius:12px;padding:9px;font-size:14px}
+.fiveRow{display:grid;grid-template-columns:44px 1fr 90px;gap:8px;padding:3px 4px;border-radius:6px}
+.fiveRow .barBg{position:relative}.fiveRow .barFill{position:absolute;right:0;top:2px;bottom:2px;border-radius:4px;opacity:.35}
+.fiveRow span{position:relative;z-index:1}
+.reloadBtn{width:100%;background:#ffc400;color:#1a1200;padding:13px;margin-top:10px;font-size:16px}
+.kwrap:fullscreen{background:#0b1020;overflow:auto;padding:14px}
 </style></head><body>
 <div class="banner" id="banner"><canvas id="fire"></canvas><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
 <svg class="bolt top" viewBox="0 0 1000 14" preserveAspectRatio="none"><polyline points="0,7 120,2 180,11 320,3 390,12 540,2 610,11 760,3 830,12 1000,5" fill="none" stroke="#ffe600" stroke-width="3"/><polyline points="0,9 150,5 260,12 430,4 560,12 720,5 880,12 1000,7" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
 <svg class="bolt bot" viewBox="0 0 1000 14" preserveAspectRatio="none"><polyline points="0,7 120,2 180,11 320,3 390,12 540,2 610,11 760,3 830,12 1000,5" fill="none" stroke="#ffe600" stroke-width="3"/><polyline points="0,9 150,5 260,12 430,4 560,12 720,5 880,12 1000,7" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
-<div class="inner"><div class="risk"><span>辅助工具仅供参考 · 投资有风险 · 使用本工具一切后果自己承担 · 信号%是模型评分不是保证</span></div>
-<h1>❤️‍🔥斌哥专属A股量化指标系统❤️‍🔥</h1><div class="contact"><span>有问题联系斌哥🌎4552277微信</span><button class="copywx" onclick="cp('4552277',this)">📋复制</button></div></div></div>
+<div class="inner"><div class="risk"><span>辅助工具仅供参考 · 投资有风险 · 使用本工具一切后果自己承担</span></div>
+<h1>❤️‍🔥斌哥专属A股量化指标系统❤️‍🔥</h1><div class="clock">🕰️ <span id="clock">--年--月--日 周- --:--:--</span></div><div class="contact"><span>有问题联系斌哥🌎4552277微信</span><button class="copywx" onclick="cp('4552277',this)">📋复制</button></div></div></div>
 <div class="search"><input id="q" placeholder="搜全市场:可转债/股票/ETF/黄金 名称/代码/拼音首字母"><button id="qs">确认搜索</button></div>
 <div class="searchHint">🔍 可搜索股市全部：可转债 / 股票 / ETF / 黄金，支持名称、代码、拼音首字母模糊搜索，点结果直接进入详情</div>
 <div class="chips" id="hotChips"></div><div class="chips" id="histChips"></div><div id="searchTip"></div>
-<div class="panel" id="panel"><div class="panelHead"><button class="panelToggle" id="panelToggle" onclick="togglePanel()">收起 ∧</button></div><div class="bar"><div class="tabs" id="tabs">
-<button data-t="bond" class="on">💎可转债<span class="cnt" id="cnt-bond">提取中…</span></button><button data-t="stock">📈股票<span class="cnt" id="cnt-stock">提取中…</span></button><button data-t="etf" data-e="t0">🔄ETF<br>T+0<span class="cnt" id="cnt-etf-t0">提取中…</span></button><button data-t="etf" data-e="t1">🔄ETF<br>T+1<span class="cnt" id="cnt-etf-t1">提取中…</span></button><button data-t="gold">🥇黄金<br>股+ETF<span class="cnt" id="cnt-gold">提取中…</span></button></div>
+<div id="authBox"><h2>🔐 授权模块</h2><div class="meta">搜索以下全部功能已收进授权模块<br>输入正确授权码才能打开 · 没授权码联系斌哥🌎4552277微信</div><div style="margin-top:12px"><input id="authCode" inputmode="numeric" placeholder="请输入授权码"><button onclick="unlockAuth()">打开</button></div><div id="authErr"></div></div><div id="lockedArea" style="display:none"><div class="pullTip">👇 往下拉查看全部票 · 点大分组默认显示对应全部票</div><div class="panel" id="panel"><div class="panelHead"><button class="panelToggle" id="panelToggle" onclick="togglePanel()">收起 ∧</button></div><div class="bar"><div class="tabs" id="tabs">
+<button data-t="bond">💎可转债<span class="cnt" id="cnt-bond">提取中…</span></button><button data-t="stock">📈股票<span class="cnt" id="cnt-stock">提取中…</span></button><button data-t="etf" data-e="t0">🔄ETF<br>T+0<span class="cnt" id="cnt-etf-t0">提取中…</span></button><button data-t="etf" data-e="t1">🔄ETF<br>T+1<span class="cnt" id="cnt-etf-t1">提取中…</span></button><button data-t="gold">🥇黄金<br>股+ETF<span class="cnt" id="cnt-gold">提取中…</span></button></div>
 <div class="sub" id="goldsub" style="display:none"><button data-g="all" class="on">全部黄金<span class="cnt" id="cnt-gold-all">-</span></button><button data-g="stock">黄金股<span class="cnt" id="cnt-gold-stock">-</span></button><button data-g="etf">黄金ETF<span class="cnt" id="cnt-gold-etf">-</span></button></div>
 <div class="sub" id="boards">
 <button data-b="watch">⭐自选股 <span id="wn">0</span></button><button data-b="hold">💰我的持仓 <span id="hn">0</span></button><button data-b="flow">⚡资金异动抢筹</button>
@@ -84,11 +118,11 @@ html{scroll-padding-top:86px}#countbar,.panel{scroll-margin-top:86px}.panelHead{
 <button data-b="fast">快买快卖</button><button data-b="signal">买卖信号</button><button data-b="neg">负溢价</button>
 <button data-b="low">低溢价</button><button data-b="yao">妖榜</button><button data-b="prob">上涨概率</button>
 <button data-b="speed">5分钟涨速</button><button data-b="vol">成交量/人气</button><button data-b="auction">集合竞价</button>
-<button data-b="all">全部</button><button id="calcbtn" style="grid-column:span 2;color:#ffd60a">套利计算器</button></div>
+<button id="calcbtn" style="grid-column:span 3;color:#ffd60a">套利计算器</button></div>
 </div></div><div class="sortbar" id="sortbar"><button data-s="desc" class="on">涨跌 高→低</button><button data-s="asc">涨跌 低→高</button>
 <select id="filter"><option value="pct">筛选:涨跌幅</option><option value="amount">成交额</option><option value="premium">溢价率低</option><option value="buy">买入信号</option><option value="flow">资金异动</option><option value="openPct">隔天高开</option><option value="risk">风险低</option></select></div>
 <div id="status">加载中…</div><div class="countbar" id="countbar">可转债：提取中…</div><div id="list"><div class="meta" style="padding:16px">列表加载中…</div></div>
-<div id="fab">↻ 刷新</div><div id="modal"><div class="box" id="mbox"></div></div>
+</div><div id="fab">↻ 刷新</div><div id="modal"><div class="box" id="mbox"></div></div>
 <script>
 const BONDS=[["118007", "山石转债", "688030", "山石网科", 16.5], ["111012", "福新转债", "605488", "福莱新材", 11.11], ["118027", "宏图转债", "688066", "*ST航图", 5.26], ["123261", "普联转债", "300996", "普联软件", 12.97], ["127080", "声迅转债", "003004", "声迅股份", 28.94], ["113712", "圣晖转债", "603163", "圣晖集成", 66.46], ["123273", "三江转债", "301059", "金三江", 14.43], ["123118", "惠城转债", "300779", "惠城环保", 10.33], ["123176", "精测转2", "300567", "精测电子", 64.51], ["113706", "金帝转债", "603270", "金帝股份", 30.52], ["123260", "卓镁转债", "301398", "星源卓镁", 45.0], ["113703", "翔26转债", "603112", "华翔股份", 21.75], ["118058", "微导转债", "688147", "微导纳米", 33.29], ["127037", "银轮转债", "", "", 0], ["123255", "鼎龙转债", "300054", "鼎龙股份", 28.38], ["123241", "欧通转债", "300870", "欧陆通", 30.8], ["127096", "泰坦转债", "003036", "泰坦股份", 13.17], ["113052", "兴业转债", "601166", "兴业银行", 20.13], ["111024", "澳弘转债", "605058", "澳弘电子", 33.35], ["118064", "联瑞转债", "688300", "联瑞新材", 48.5], ["123157", "科蓝转债", "300663", "ST科蓝", 8.8], ["118061", "茂莱转债", "688502", "茂莱光学", 364.15], ["110092", "三房转债", "600370", "*ST三房", 2.7], ["127115", "炬申转债", "001202", "炬申股份", 13.56], ["118034", "晶能转债", "688223", "晶科能源", 4.34], ["118030", "睿创转债", "688002", "睿创微纳", 38.16], ["123247", "万凯转债", "301216", "万凯新材", 11.15], ["123245", "集智转债", "300553", "集智股份", 18.06], ["113691", "和邦转债", "603077", "和邦生物", 2.0], ["118051", "皓元转债", "688131", "皓元医药", 40.13], ["118052", "浩瀚转债", "688292", "浩瀚深度", 24.2], ["123282", "震裕转02", "300953", "震裕科技", 94.63], ["123131", "奥飞转债", "300738", "奥飞数据", 10.03], ["123283", "丰茂转债", "301459", "丰茂股份", 35.59], ["127118", "华纬转债", "001380", "华纬科技", 18.48], ["113677", "华懋转债", "603306", "华懋科技", 33.66], ["123243", "严牌转债", "301081", "严牌股份", 7.22], ["123158", "宙邦转债", "300037", "新宙邦", 40.19], ["123275", "肇民转债", "301000", "肇民科技", 33.76], ["123216", "科顺转债", "300737", "科顺股份", 6.61], ["127092", "运机转债", "001288", "运机集团", 11.91], ["110085", "通22转债", "600438", "通威股份", 34.6], ["113705", "豪26转债", "603809", "豪能股份", 10.74], ["118056", "路维转债", "688401", "路维光电", 35.29], ["113673", "岱美转债", "603730", "岱美股份", 7.12], ["113708", "曙26转债", "603019", "中科曙光", 80.99], ["127089", "晶澳转债", "002459", "晶澳科技", 8.9], ["123270", "盛德转债", "300881", "盛德鑫泰", 53.43], ["123267", "珂玛转债", "301611", "珂玛科技", 97.47], ["113059", "福莱转债", "601865", "福莱特", 41.56], ["127055", "精装转债", "002989", "中天精装", 18.5], ["127070", "大中转债", "001203", "大中矿业", 10.56], ["113056", "重银转债", "601963", "重庆银行", 9.22], ["118075", "奥普转债", "688686", "奥普特", 149.83], ["113062", "常银转债", "601128", "常熟银行", 5.12], ["127053", "豪美转债", "002988", "豪美新材", 17.23], ["127045", "牧原转债", "002714", "牧原股份", 43.32], ["127061", "美锦转债", "000723", "美锦能源", 3.08], ["113643", "风语转债", "603466", "风语筑", 11.8], ["118071", "华峰转债", "688200", "华峰测控", 335.33], ["113051", "节能转债", "601016", "节能风电", 3.32], ["118031", "天23转债", "688599", "天合光能", 16.0], ["113053", "隆22转债", "601012", "隆基绿能", 11.0], ["123286", "国科转债", "301571", "国科天成", 74.5], ["123287", "满坤转债", "301132", "满坤科技", 66.97], ["118050", "航宇转债", "688239", "航宇科技", 24.81], ["118069", "爱科转债", "688092", "爱科科技", 28.61], ["111025", "圣泉转债", "605589", "圣泉集团", 42.38], ["123269", "金杨转债", "301210", "金杨精密", 28.09], ["123107", "温氏转债", "", "", 0], ["127103", "东南转债", "002135", "东南网架", 5.59], ["127117", "奥士转债", "002913", "奥士康", 83.96], ["123268", "本川转债", "300964", "本川智能", 54.13], ["123276", "久吾转02", "300631", "久吾高科", 23.78], ["118059", "颀中转债", "688352", "颀中科技", 13.7], ["127049", "希望转2", "000876", "新希望", 10.13], ["123215", "铭利转债", "301268", "铭利达", 12.0], ["113704", "春风转债", "603129", "春风动力", 241.4], ["123263", "鼎捷转债", "300378", "鼎捷数智", 43.42], ["110099", "福能转债", "600483", "福能股份", 9.42], ["127084", "柳工转2", "000528", "柳工", 6.93], ["110102", "江农转债", "600389", "江山股份", 20.44], ["118062", "天准转债", "688003", "天准科技", 55.13], ["110081", "闻泰转债", "600745", "*ST闻泰", 18.0], ["113042", "上银转债", "", "", 0], ["110090", "爱迪转债", "600933", "爱柯迪", 17.15], ["123213", "天源转债", "301127", "武汉天源", 7.1], ["127112", "尚太转债", "001301", "尚太科技", 60.02], ["123290", "申菱转债", "301018", "申菱环境", 95.45], ["110101", "宝钛转债", "600456", "宝钛股份", 30.98], ["118065", "艾为转债", "688798", "艾为电子", 79.4], ["113647", "禾丰转债", "603609", "禾丰股份", 10.09], ["110093", "神马转债", "600810", "神马股份", 8.08], ["118076", "先锋转债", "688605", "先锋精科", 86.4], ["113661", "福22转债", "603806", "福斯特", 11.22], ["123291", "佐力转债", "300181", "佐力药业", 13.13], ["127030", "盛虹转债", "", "", 0], ["118070", "南芯转债", "688484", "南芯科技", 43.71], ["123178", "花园转债", "300401", "花园生物", 13.34], ["110087", "天业转债", "600075", "新疆天业", 5.6], ["127085", "韵达转债", "002120", "韵达股份", 11.53], ["123257", "安克转债", "300866", "安克创新", 105.96], ["123235", "亿田转债", "300911", "亿田智能", 21.31], ["123279", "天脉转债", "301626", "苏州天脉", 267.33], ["113655", "欧22转债", "603833", "欧派家居", 51.29], ["113049", "长汽转债", "601633", "长城汽车", 38.74], ["110084", "贵燃转债", "600903", "贵州燃气", 6.41], ["113699", "金25转债", "603979", "金诚信", 62.8], ["113709", "振26转债", "603067", "振华股份", 40.33], ["118024", "冠宇转债", "688772", "珠海冠宇", 22.51], ["118022", "锂科转债", "688779", "五矿新能", 15.49], ["111027", "百龙转债", "605016", "百龙创园", 19.32], ["113696", "伯25转债", "603596", "伯特利", 24.76], ["111026", "派克转债", "605123", "派克新材", 81.3], ["111000", "起帆转债", "", "", 0], ["113067", "燃23转债", "601139", "深圳燃气", 7.24], ["118013", "道通转债", "688208", "道通科技", 20.99], ["123274", "维科转债", "301499", "维科精密", 35.57], ["110095", "双良转债", "600481", "双良节能", 4.02], ["113659", "莱克转债", "603355", "莱克电气", 31.72], ["110100", "龙建转债", "600853", "龙建股份", 4.59], ["127050", "麒麟转债", "002984", "森麒麟", 13.32], ["111002", "特纸转债", "605007", "五洲特纸", 13.51], ["118078", "航亚转债", "688510", "航亚科技", 23.93], ["113666", "爱玛转债", "603529", "爱玛科技", 36.7], ["123281", "中仑转债", "301565", "中仑新材", 20.28], ["127056", "中特转债", "000708", "中信特钢", 13.69], ["123259", "锦浪转02", "300763", "锦浪科技", 55.47], ["127068", "顺博转债", "002996", "顺博合金", 10.0], ["113707", "科博转债", "603786", "科博达", 45.56], ["113054", "绿动转债", "601330", "绿色动力", 8.56], ["113058", "友发转债", "601686", "友发集团", 4.48], ["127120", "千红转债", "002550", "千红制药", 6.42], ["113682", "益丰转债", "603939", "益丰药房", 31.14], ["113702", "斯达转债", "603290", "斯达半导", 104.79], ["118060", "瑞可转债", "688800", "瑞可达", 52.53], ["127119", "中鼎转03", "000887", "中鼎股份", 18.15], ["118077", "莱特转债", "688150", "莱特光电", 44.62], ["110086", "精工转债", "600496", "精工钢构", 4.57], ["113066", "平煤转债", "601666", "平煤股份", 7.46], ["127104", "姚记转债", "002605", "姚记科技", 19.38], ["118044", "赛特转债", "688398", "赛特新材", 18.85], ["118035", "国力转债", "688103", "国力电子", 62.31], ["127040", "国泰转债", "002091", "江苏国泰", 7.15], ["123277", "玉禾转债", "300815", "玉禾田", 16.15], ["113070", "渝水转债", "601158", "重庆水务", 4.72], ["127108", "太能转债", "000591", "太阳能", 5.54], ["127109", "电化转债", "002125", "湘潭电化", 9.99], ["127114", "宜化转债", "000422", "湖北宜化", 14.04], ["118063", "金05转债", "688676", "金盘科技", 88.38], ["113648", "巨星转债", "603477", "巨星农牧", 24.84], ["123172", "漱玉转债", "301017", "漱玉平民", 12.04], ["110103", "申能转债", "600642", "申能股份", 8.74], ["127102", "浙建转债", "002761", "浙江建投", 10.17], ["113698", "凯众转债", "603037", "凯众股份", 12.55], ["127113", "长高转债", "002452", "长高电气", 10.92], ["127083", "山路转债", "000498", "山东路桥", 7.39], ["113692", "保隆转债", "603197", "保隆科技", 38.78], ["127095", "广泰转债", "002111", "威海广泰", 8.68], ["113678", "中贝转债", "603220", "中贝通信", 20.47], ["113048", "晶科转债", "", "", 0], ["123124", "晶瑞转2", "300655", "晶瑞电材", 12.0], ["113636", "甬金转债", "603995", "甬金股份", 25.92], ["123284", "强达转债", "301628", "强达电路", 84.04], ["118012", "微芯转债", "688321", "微芯生物", 25.34], ["113695", "华辰转债", "603097", "江苏华辰", 16.69], ["113686", "泰瑞转债", "603289", "泰瑞机器", 8.0], ["113652", "伟22转债", "603568", "伟明环保", 16.0], ["123104", "卫宁转债", "", "", 0], ["123149", "通裕转债", "300185", "通裕重工", 2.71], ["127038", "国微转债", "002049", "紫光国微", 97.01], ["127105", "龙星转债", "002442", "龙星科技", 5.8], ["127078", "优彩转债", "002998", "优彩资源", 6.11], ["110097", "天润转债", "600419", "天润乳业", 8.19], ["118074", "特宝转债", "688278", "特宝生物", 58.47], ["127098", "欧晶转债", "001269", "欧晶科技", 42.0], ["123278", "合金转债", "300697", "电工合金", 13.98], ["110098", "南药转债", "600713", "南京医药", 4.86], ["113701", "祥和转债", "603500", "祥和实业", 13.37], ["127088", "赫达转债", "002810", "山东赫达", 16.41], ["123194", "百洋转债", "301015", "百洋制药", 24.79], ["127064", "杭氧转债", "002430", "杭氧股份", 25.47], ["113670", "金23转债", "603180", "金牌家居", 37.54], ["118066", "统联转债", "688210", "统联精密", 55.96], ["113634", "珀莱转债", "603605", "珀莱雅", 93.1], ["123122", "富瀚转债", "300613", "富瀚微", 91.5], ["123150", "九强转债", "300406", "九强生物", 11.45], ["123280", "三鑫转债", "300453", "三鑫医疗", 9.62], ["123187", "超达转债", "301186", "超达装备", 21.73], ["113640", "苏利转债", "603585", "苏利股份", 10.84], ["123225", "翔丰转债", "300890", "翔丰华", 27.34], ["123237", "佳禾转债", "300793", "佳禾智能", 13.46], ["123109", "昌红转债", "", "", 0], ["118072", "鼎通转债", "688668", "鼎通科技", 245.12], ["118042", "奥维转债", "688516", "奥特维", 83.39], ["123193", "海能转债", "300787", "海能实业", 14.5], ["123271", "通合转债", "300491", "通合科技", 33.18], ["127082", "亚科转债", "002540", "亚太科技", 5.18], ["123119", "康泰转2", "300601", "康泰生物", 15.66], ["118005", "天奈转债", "688116", "天奈科技", 36.0], ["113638", "XD台21转", "603055", "台华新材", 16.01], ["123289", "中科转债", "301175", "中科环保", 5.63], ["123211", "阳谷转债", "300121", "阳谷华泰", 9.16], ["123183", "海顺转债", "300501", "海顺新材", 11.63], ["123114", "三角转债", "", "", 0], ["113688", "国检转债", "603060", "国检集团", 6.45], ["113710", "四方转债", "603339", "四方科技", 14.87], ["111017", "蓝天转债", "605368", "蓝天燃气", 6.72], ["113633", "科沃转债", "603486", "科沃斯", 172.39], ["127069", "小熊转债", "002959", "小熊电器", 43.71], ["113627", "太平转债", "603877", "太平鸟", 20.61], ["127034", "绿茵转债", "", "", 0], ["113656", "嘉诚转债", "603535", "嘉诚国际", 10.33], ["123195", "蓝晓转02", "300487", "蓝晓科技", 59.09], ["127046", "百润转债", "002568", "百润股份", 20.33], ["113631", "皖天转债", "603689", "皖天然气", 6.46], ["113649", "丰山转债", "603810", "丰山集团", 13.5], ["127111", "金威转债", "002626", "金达威", 19.19], ["123272", "中汽转债", "301215", "中汽股份", 5.94], ["111015", "东亚转债", "605177", "东亚药业", 20.28], ["123288", "隆新转债", "301149", "隆华新材", 9.09], ["127060", "湘佳转债", "002982", "湘佳股份", 13.8], ["127054", "双箭转债", "002381", "双箭股份", 6.96], ["123117", "健帆转债", "300529", "健帆生物", 38.15], ["111018", "华康转债", "605077", "华康股份", 15.97], ["127059", "永东转2", "002753", "永东股份", 8.11], ["123222", "博俊转债", "300926", "博俊科技", 16.46], ["123160", "泰福转债", "300992", "泰福泵业", 19.7], ["118032", "建龙转债", "688357", "建龙微纳", 71.41], ["127047", "帝欧转债", "002798", "帝欧水华", 5.1], ["123229", "艾录转债", "301062", "上海艾录", 9.95], ["123165", "回天转债", "300041", "回天新材", 11.8], ["123262", "神宇转债", "300563", "神宇股份", 38.62], ["123253", "永贵转债", "300351", "永贵智能", 18.19], ["113674", "华设转债", "603018", "华设集团", 6.91], ["111021", "奥锐转债", "605116", "奥锐特", 24.6], ["123207", "冠中转债", "300948", "冠中生态", 10.44], ["111009", "盛泰转债", "605138", "盛泰集团", 10.51], ["123266", "博士转债", "300622", "博士眼镜", 21.3], ["123252", "银邦转债", "300337", "银邦股份", 12.5], ["111004", "明新转债", "605068", "明新旭腾", 16.96], ["123113", "仙乐转债", "", "", 0], ["113711", "常青转债", "603125", "常青科技", 24.01], ["118073", "赛斯转债", "688480", "赛恩斯", 86.9], ["127044", "蒙娜转债", "002918", "蒙娜丽莎", 19.76], ["127116", "瑞鹄转02", "002997", "瑞鹄模具", 29.18], ["123133", "佩蒂转债", "300673", "佩蒂股份", 15.0], ["118036", "力合转债", "688589", "力合微", 18.5], ["123209", "聚隆转债", "300644", "南京聚隆", 17.51], ["123151", "康医转债", "300869", "康泰医学", 9.41], ["111014", "李子转债", "605337", "李子园", 18.08], ["123264", "双乐转债", "301036", "双乐股份", 36.4], ["127031", "洋丰转债", "", "", 0], ["123189", "晓鸣转债", "300967", "晓鸣股份", 15.18], ["118016", "京源转债", "688096", "京源环保", 6.91], ["111020", "合顺转债", "605166", "聚合顺", 10.53], ["123168", "惠云转债", "300891", "惠云钛业", 7.0], ["113694", "清源转债", "603628", "清源股份", 12.85], ["123214", "东宝转债", "300239", "东宝生物", 6.62], ["123196", "正元转02", "300645", "正元智慧", 21.91], ["113679", "芯能转债", "603105", "芯能科技", 12.55], ["118037", "上声转债", "688533", "上声电子", 28.64], ["118015", "芯海转债", "688595", "芯海科技", 54.83], ["118010", "洁特转债", "688026", "洁特生物", 47.88], ["113700", "海天转债", "603759", "海天股份", 12.41], ["123250", "嘉益转债", "301004", "嘉益股份", 78.88], ["123154", "火星转债", "300894", "火星人", 9.35], ["111003", "聚合转债", "605166", "聚合顺", 8.85], ["123199", "山河转债", "300452", "山河药辅", 13.0], ["123171", "共同转债", "300966", "共同药业", 27.08], ["123220", "易瑞转债", "300942", "易瑞生物", 7.58], ["113693", "志邦转债", "603801", "志邦家居", 11.13], ["111022", "锡振转债", "605319", "无锡振华", 22.19], ["123192", "科思转债", "300856", "科思股份", 17.32], ["127099", "盛航转债", "001205", "盛航股份", 15.33], ["113671", "武进转债", "603878", "武进不锈", 7.88], ["118067", "上26转债", "688533", "上声电子", 32.25], ["123173", "恒锋转债", "300605", "恒锋信息", 10.0], ["123285", "润禾转02", "300727", "润禾材料", 30.98], ["123179", "立高转债", "300973", "立高食品", 94.44], ["123144", "裕兴转债", "300305", "裕兴股份", 7.0], ["123142", "申昊转债", "300853", "申昊科技", 33.71], ["113680", "丽岛转债", "603937", "丽岛新材", 12.91], ["113646", "永吉转债", "603058", "永吉股份", 8.05], ["123223", "九典转02", "300705", "九典制药", 14.55], ["118068", "迪威转债", "688377", "迪威尔", 32.49], ["123224", "宇邦转债", "301266", "宇邦新材", 28.09], ["113665", "汇通转债", "603176", "汇通集团", 6.31], ["123155", "中陆转债", "301040", "中环海陆", 31.76], ["113650", "博22转债", "603916", "苏博特", 23.27], ["127072", "博实转债", "002698", "博实股份", 14.81], ["123138", "丝路转债", "300556", "丝路视觉", 26.53], ["118020", "芳源转债", "688148", "芳源股份", 5.6], ["123175", "百畅转债", "300614", "百川畅银", 13.0], ["113625", "江山转债", "603208", "江山欧派", 19.84], ["127062", "垒知转债", "002398", "垒知集团", 7.56], ["118039", "煜邦转债", "688597", "煜邦电力", 7.3], ["123265", "耐普转02", "300818", "耐普矿机", 29.42], ["113660", "寿22转债", "603896", "寿仙谷", 36.84], ["123180", "浙矿转债", "300837", "浙矿股份", 47.59], ["127093", "章鼓转债", "002598", "ST章鼓", 8.3], ["810011", "优机定转", "", "", 0], ["810013", "万通定转", "", "", 0], ["810014", "莱特定转", "", "", 0], ["110072", "广汇转债", "", "", 0], ["110805", "中闽定01", "", "", 0], ["110807", "动力定01", "", "", 0], ["110809", "天业定01", "", "", 0], ["110811", "神马定01", "", "", 0], ["110815", "九丰定01", "", "", 0], ["110817", "保利定转", "", "", 0], ["110818", "华发定转", "", "", 0], ["113575", "东时转债", "", "", 0], ["113681", "XD镇洋转", "603213", "镇洋发展", 10.95], ["118500", "思瑞定转", "", "", 0], ["118501", "华海定转", "", "", 0], ["127033", "中装转2", "", "", 0], ["128044", "岭南转债", "", "", 0]];
 const GOLD=[["600547","山东黄金"],["600988","赤峰黄金"],["601899","紫金矿业"],["002155","湖南黄金"],["600489","中金黄金"],["000975","银泰黄金"],["601069","西部黄金"],["002237","恒邦股份"],["518880","黄金ETF华安"],["159934","黄金ETF易方达"],["518800","黄金ETF国泰"],["159937","黄金ETF博时"],["518660","黄金ETF工银"],["159562","黄金股ETF"],["517520","黄金股ETF"],["000426","兴业银锡"],["601212","白银有色"],["002716","湖南白银"],["300139","晓程科技"],["002731","萃华珠宝"],["600766","园城黄金"],["000688","国城矿业"],["603993","洛阳钼业"],["601168","西部矿业"],["000603","盛达资源"],["600531","豫光金铅"],["600595","中孚实业"],["517400","黄金股ETF国泰"],["159321","黄金产业ETF"],["159322","黄金股ETF平安"],["159315","黄金股票ETF"],["159830","上海金ETF"],["518850","黄金ETF"],["600111","北方稀土"],["000831","中国稀土"],["002378","章源钨业"],["600549","厦门钨业"],["000657","中钨高新"],["002842","翔鹭钨业"],["600392","盛和资源"],["000960","锡业股份"],["601958","金钼股份"],["600362","江西铜业"],["000630","铜陵有色"]];
@@ -148,7 +182,7 @@ function hqT(codes){return new Promise(res=>{let out={},done=0;const chunks=[];
  for(let k=0;k<codes.length;k+=50)chunks.push(codes.slice(k,k+50));if(!chunks.length)return res(out);
  chunks.forEach(ch=>{const s=document.createElement("script");s.charset="gbk";let fin=false;
   const end=()=>{if(fin)return;fin=true;ch.forEach(c=>{const v=window["v_"+sym(c)];
-   if(v){const p=v.split("~");if(+p[3]>0)out[c]={name:p[1],price:+p[3],prev:+p[4],open:+p[5],high:+p[33],low:+p[34],amount:(+p[37]||0)*1e4,volume:+p[6]||0,time:p[30]}}});
+   if(v){const p=v.split("~");if(+p[3]>0)out[c]={name:p[1],price:+p[3],prev:+p[4],open:+p[5],high:+p[33],low:+p[34],amount:(+p[37]||0)*1e4,volume:+p[6]||0,time:p[30],turnover:+p[38]||0,bids:[[+p[9],+p[10]],[+p[11],+p[12]],[+p[13],+p[14]],[+p[15],+p[16]],[+p[17],+p[18]]],asks:[[+p[19],+p[20]],[+p[21],+p[22]],[+p[23],+p[24]],[+p[25],+p[26]],[+p[27],+p[28]]]}}});
    s.remove();if(++done==chunks.length)res(out)};
   s.onload=s.onerror=end;setTimeout(end,8000);s.src="https://qt.gtimg.cn/q="+ch.map(sym).join(",")+"&_="+Date.now();document.head.appendChild(s)})})}
 async function loadAll(){if(loading)return;loading=true;
@@ -197,7 +231,7 @@ function pred(x){return '<span class="sig" style="color:#ff453a">买入信号 '+
  +'风险 <span class="badge '+x.risk[1]+'">'+x.risk[0]+'</span>'+(x.riskN>=2?' 🔴高风险':'')+'<br>'}
 function adds(x){return '<div class="adds"><button class="detailBtn" onclick="event.stopPropagation();detail(\''+x.code+'\')">'+(openCode==x.code?"👁收起详情":"👁查看详情")+'</button><button class="'+(watch.includes(x.code)?"on":"")+'" onclick="event.stopPropagation();togW(\''+x.code+'\')">'+(watch.includes(x.code)?"⭐已自选":"☆加入自选")+'</button><button class="'+(holds.includes(x.code)?"on":"")+'" onclick="event.stopPropagation();togH(\''+x.code+'\')">'+(holds.includes(x.code)?"💰已持仓":"💰加入持仓")+'</button></div>'}
 function render(){updateCounts();$("#hn").textContent=holds.length;$("#wn").textContent=watch.length;
-document.querySelectorAll("#boards button[data-b]").forEach(b=>b.classList.toggle("on",b.dataset.b==board));
+document.querySelectorAll("#boards button[data-b]").forEach(b=>{b.classList.toggle("on",b.dataset.b==board);if(b.dataset.b=="neg"||b.dataset.b=="low")b.style.display=tab=="bond"?"":"none"});const cb2=$("#calcbtn");if(cb2)cb2.style.display=tab=="bond"?"":"none";
  if(board=="market"){$("#list").innerHTML='<div class="grid">'+["bond","stock","etf","gold"].map(t=>{const l=data[t],up=l.filter(x=>x.pct>0).length,dn=l.filter(x=>x.pct<0).length;
   const lead=l.slice().sort((a,b)=>b.pct-a.pct)[0];return '<div class="card"><div class="nm">'+({bond:"可转债",stock:"股票",etf:"ETF",gold:"黄金"})[t]+'</div><div class="meta">涨 '+up+' · 跌 '+dn+'<br>领涨 '+(lead?lead.name+" "+lead.pct.toFixed(2)+"%":"-")+'<br>成交 '+fmtAmt(l.reduce((s,x)=>s+x.amount,0))+'<br>资金异动最强 '+(l.slice().sort((a,b)=>b.flow-a.flow)[0]?.name||"-")+'</div>'+(lead?adds(lead):"")+'</div>'}).join("")+'</div>';return}
  let l=cur();
@@ -219,16 +253,16 @@ function cp(c,el){if(navigator.clipboard)navigator.clipboard.writeText(c);if(el)
 function togW(c){watch=watch.includes(c)?watch.filter(x=>x!=c):watch.concat([c]);localStorage.setItem("binge_watch",JSON.stringify(watch));render()}
 function togH(c){holds=holds.includes(c)?holds.filter(x=>x!=c):holds.concat([c]);localStorage.setItem("binge_holds",JSON.stringify(holds));render()}
 let histCache={},secOpen={};
-function toggleSec(code,sec,btn){const el=document.getElementById("sec-"+sec+"-"+code);if(!el)return;const open=el.classList.toggle("open");secOpen[code+sec]=open;if(btn)btn.querySelector("b").textContent=open?"收起 ∧":"展开 ∨";if(open&&sec=="hist")loadHist(code)}
+function toggleSec(code,sec,btn){const el=document.getElementById("sec-"+sec+"-"+code);if(!el)return;const open=el.classList.toggle("open");secOpen[code+sec]=open;if(btn)btn.querySelector("b").textContent=open?"收起 ∧":"展开 ∨";if(open&&sec=="hist")loadHist(code);if(open&&sec=="chart")loadChart(code,"day")}
 async function loadHist(code){const el=document.getElementById("hist-"+code);if(!el||el.dataset.done)return;el.innerHTML='<div class="redTip">正在努力加载历史记录中请稍等……🤘</div>';
  try{const r=await fetch("https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param="+sym(code)+",day,,,60");const j=await r.json();const d=j.data[sym(code)];const rows=(d.day||d.qfqday||[]).map(a=>({day:a[0],open:+a[1],close:+a[2],high:+a[3],low:+a[4],vol:+a[5]}));
   if(!rows.length)throw 0;histCache[code]=rows;el.dataset.done="1";
   el.innerHTML='<div style="color:#ffd60a;font-weight:900;padding:6px 0">👆 点击任意一天查看相对应的K线图</div><div id="k-'+code+'"></div>'
   +'<div class="histRow" style="color:#9fb0d8;font-weight:800;cursor:default"><span>日期</span><span>收盘</span><span>涨跌幅</span><span>成交量(手)</span></div>'
   +rows.slice().reverse().map((a,ri)=>{const i=rows.length-1-ri,prev=i>0?rows[i-1].close:a.open,pct=prev?(a.close/prev-1)*100:0;
-   return '<div class="histRow" id="hr-'+code+'-'+i+'" onclick="showK(\''+code+'\','+i+')"><span>'+a.day.slice(5)+'</span><span>'+a.close.toFixed(3)+'</span><span class="'+(pct>=0?"up":"dn")+'">'+(pct>=0?"+":"")+pct.toFixed(2)+'%</span><span>'+Math.round(a.vol)+'</span></div>'}).join("");
+   return '<div class="histRow" id="hr-'+code+'-'+i+'" onclick="showK(\''+code+'\','+i+');openChartDay(\''+code+'\','+i+')"><span>'+a.day.slice(5)+'</span><span>'+a.close.toFixed(3)+'</span><span class="'+(pct>=0?"up":"dn")+'">'+(pct>=0?"+":"")+pct.toFixed(2)+'%</span><span>'+Math.round(a.vol)+'</span></div>'}).join("");
   showK(code,rows.length-1);
- }catch(e){el.innerHTML='<div class="redTip">历史记录加载失败，点刷新再试</div>'}}
+ }catch(e){el.innerHTML='<div class="redTip">历史记录加载失败</div><button class="reloadBtn" onclick="event.stopPropagation();reloadHist(\''+code+'\')">↻ 重新提取数据</button>'}}
 function showK(code,sel){const rows=histCache[code],box=document.getElementById("k-"+code);if(!rows||!box)return;
  document.querySelectorAll('[id^="hr-'+code+'-"]').forEach(e=>e.classList.remove("sel"));const hr=document.getElementById("hr-"+code+"-"+sel);if(hr)hr.classList.add("sel");
  const a=rows[sel],prev=sel>0?rows[sel-1].close:a.open,pct=prev?(a.close/prev-1)*100:0;
@@ -246,15 +280,18 @@ function detailHtml(x){const f=(v,d)=>v==null||isNaN(v)?"暂无":(+v).toFixed(d=
  const trend=x.buy>=60?"偏强，可考虑隔夜":x.buy>=45?"中性，看明天竞价":"偏弱，谨慎隔夜";
  const strong=x.buy>=55?"🟡偏强":x.buy>=45?"🟡中性":"🔵偏弱";
  const vol=x.volume>=1e8?(x.volume/1e8).toFixed(2)+"亿":x.volume>=1e4?(x.volume/1e4).toFixed(1)+"万":Math.round(x.volume||0);
- return '<div class="detailBox"><b style="font-size:18px">📊 全部详情 + 预测监控</b><br>'
- +'<b style="font-size:17px">'+x.name+'</b> 代码 '+x.code+' · 现价 '+f(x.price)+' · 昨收 '+f(x.prev)+'<br>当天涨跌 '+sg(x.pct)+' · 涨跌额 '+(chg>=0?"+":"")+f(chg)+'<br>'
+ const isBond=x.premium!=null||x.stockName;
+ return '<div class="detailBox"><b style="font-size:18px">'+x.name+' '+x.code+(isBond?' · 溢价 '+f(x.premium,2)+'% · 正股 '+x.stockName:'')+'</b>'
+ +'<div class="thsHead"><div><div class="thsPrice '+(x.pct>=0?"up":"dn")+'">'+f(x.price)+'</div><div class="'+(x.pct>=0?"up":"dn")+'" style="font-weight:900">'+(chg>=0?"+":"")+f(chg)+' '+sg(x.pct)+'</div></div>'
+ +'<div class="thsGrid"><span>高 <b class="up">'+f(x.high)+'</b></span><span>开 <b>'+f(x.open)+'</b></span><span>量 <b>'+vol+'</b></span><span>低 <b class="dn">'+f(x.low)+'</b></span><span>昨收 <b>'+f(x.prev)+'</b></span><span>额 <b>'+fmtAmt(x.amount)+'</b></span><span>振幅 <b>'+f(amp,2)+'%</b></span><span>换手 <b>'+(x.turnover?f(x.turnover,2)+"%":"暂无")+'</b></span><span>时间 <b>'+(x.time||"")+'</b></span></div></div>'
+ +(isBond?'<div class="meta">正股 '+x.stockName+' '+(x.stockCode||"")+' 现价 '+f(x.stockPrice)+' 涨幅 '+(x.stockPct!=null?sg(x.stockPct):"暂无")+' · 溢价率 '+f(x.premium,2)+'%</div>':"")
+ +'<button class="secHead" onclick="event.stopPropagation();toggleSec(\''+x.code+'\',\'chart\',this)"><span>📈 分时图 / K线图 · 分时·五日·日K·周K·月K</span><b>展开 ∨</b></button>'
+ +'<div class="secBody" id="sec-chart-'+x.code+'"><div id="chart-'+x.code+'"></div><div id="five-'+x.code+'">'+fiveHtml(x)+'</div></div>'
  +'<button class="secHead" onclick="event.stopPropagation();toggleSec(\''+x.code+'\',\'hist\',this)"><span>📜 历史记录 · 近60个交易日日K · 👆点击查看</span><b>展开 ∨</b></button>'
  +'<div class="secBody" id="sec-hist-'+x.code+'"><div id="hist-'+x.code+'"></div></div>'
  +'<button class="secHead" onclick="event.stopPropagation();toggleSec(\''+x.code+'\',\'pred\',this)"><span>📊 预测监控（全部）</span><b>展开 ∨</b></button>'
  +'<div class="secBody" id="sec-pred-'+x.code+'">'
- +'最高 '+f(x.high)+' · 最低 '+f(x.low)+' · 开盘 '+f(x.open)+' · 开盘跳空 '+sg(gap)+' · 振幅 '+f(amp,2)+'%<br>'
- +'成交额 '+fmtAmt(x.amount)+' · 成交量 '+vol+' · 5分钟涨速 '+sg(x.speed)+'<br>'
- +'正股 '+(x.stockName?x.stockName+' '+(x.stockCode||"")+' 现价 '+f(x.stockPrice)+' 涨幅 '+(x.stockPct!=null?sg(x.stockPct):"暂无"):"暂无（非可转债）")+' · 溢价率 '+(x.premium!=null?f(x.premium,2)+"%":"暂无（非可转债）")+'<br>'
+ +'开盘跳空 '+sg(gap)+' · 5分钟涨速 '+sg(x.speed)+(isBond?' · 溢价率 '+f(x.premium,2)+'%':'')+'<br>'
  +'<div class="six">'
  +'<div style="background:#4a1420"><span>🔴 买入信号</span><b style="color:#ff453a">'+x.buy+'%</b></div><div style="background:#0f3524"><span>🟢 卖出信号</span><b style="color:#30d158">'+x.sell+'%</b></div>'
  +'<div style="background:#4a1420"><span>🚀 拉升概率</span><b style="color:#ff453a">'+x.pull+'%</b></div><div><span>⚠️ 风险评估 · '+strong+'</span><b>风险'+x.risk[0]+(x.riskN>=2?" 🔴":"")+'</b></div>'
@@ -262,7 +299,7 @@ function detailHtml(x){const f=(v,d)=>v==null||isNaN(v)?"暂无":(+v).toFixed(d=
  +'🔴买入点 '+f(x.price)+' · 🟢卖出点 '+f(x.price*1.03)+'（+3%）· ⛔止损点 '+f(x.price*0.98)+'（-2%）<br>'
  +'⚡资金抢筹分 '+f(x.flow,0)+' · 收盘位置 '+pos+'%（100=贴近日高）<br>明天走势：'+trend+'<br>'
  +'快买快卖：买入点买 · 涨到卖出点卖 · 跌2%或15分钟不涨马上卖</div>'
- +'<div class="disclaimer">⚠️ %是模型评分，不构成买卖建议，<br>不是保证拉升/高开，买卖前再确认。<br>只是辅助工具，一切后果自己承担。</div>'
+ +'<div class="disclaimer"><span class="warn">⚠️</span><span class="dtxt">%是模型评分，不构成买卖建议，<br>不是保证拉升/高开，买卖前再确认。<br>只是辅助工具，一切后果自己承担。</span><span class="warn">⚠️</span></div>'
  +'<button style="width:100%;margin-top:6px" onclick="event.stopPropagation();cp(\''+x.code+'\',this)">📋复制代码 '+x.code+'</button>'+adds(x)+'</div>'}
 function detail(c){openCode=openCode==c?"":c;render();if(openCode){const el=document.getElementById("r-"+c);if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"})}}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;if(b.dataset.e)etf=b.dataset.e;board="all";query="";showN=120;$("#q").value="";
@@ -316,7 +353,7 @@ function fabUp(){if(!drag)return;const vx=drag.vx,vy=drag.vy;drag=null;
 fab.addEventListener("pointerup",fabUp);fab.addEventListener("pointercancel",fabUp);fabResetIdle();
 function togglePanel(){const p=document.getElementById("panel"),b=document.getElementById("panelToggle");p.classList.toggle("collapsed");const c=p.classList.contains("collapsed");b.textContent=c?"展开 ∨":"收起 ∧";try{localStorage.setItem("panelCollapsed",c?"1":"0")}catch(e){}}
 try{if(localStorage.getItem("panelCollapsed")!="0"){document.getElementById("panel").classList.add("collapsed");document.getElementById("panelToggle").textContent="展开 ∨"}}catch(e){}
-addEventListener("scroll",()=>{document.getElementById("banner").classList.toggle("compact",scrollY>30);if(board=="all"&&innerHeight+scrollY>document.body.scrollHeight-800){const tot=cur().length;if(showN<tot){showN+=200;render()}}},{passive:true});
+addEventListener("scroll",()=>{if(board=="all"&&innerHeight+scrollY>document.body.scrollHeight-800){const tot=cur().length;if(showN<tot){showN+=200;render()}}},{passive:true});
 fromSnap();try{render()}catch(e){$("#list").innerHTML='<div class="meta" style="padding:16px">列表加载中…</div>'}$("#status").textContent="显示"+SNAP.time+"数据，后台自动提取全部…";loadAll();
 setInterval(()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes(),day=d.getDay();
  if(day>0&&day<6&&((m>=555&&m<=690)||(m>=780&&m<=900)))loadAll()},15000);
@@ -334,4 +371,122 @@ g.addColorStop(.5,"hsla("+(p.hue-8)+",100%,50%,"+(.45*p.life)+")");
 g.addColorStop(1,"hsla(0,100%,40%,0)");
 x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*3,0,7);x.fill()});
 requestAnimationFrame(loop)})()})();
+
+/* ===== 同步本地最新：时钟/授权/同花顺分时K线 ===== */
+(function(){const el=document.getElementById("clock");const wk=["日","一","二","三","四","五","六"];const p2=n=>String(n).padStart(2,"0");
+function tick(){const d=new Date();if(el)el.textContent=d.getFullYear()+"年"+p2(d.getMonth()+1)+"月"+p2(d.getDate())+"日 周"+wk[d.getDay()]+" "+p2(d.getHours())+":"+p2(d.getMinutes())+":"+p2(d.getSeconds())}
+tick();setInterval(tick,1000)})();
+const AUTH_CODE="4552277";let authed=false;
+function applyAuth(){authed=true;const a=document.getElementById("authBox"),l=document.getElementById("lockedArea");if(a)a.style.display="none";if(l)l.style.display="";try{render()}catch(e){}}
+function unlockAuth(){const v=(document.getElementById("authCode").value||"").trim();
+ if(v===AUTH_CODE){try{localStorage.setItem("binge_auth",v)}catch(e){}applyAuth()}
+ else document.getElementById("authErr").innerHTML='<span class="redTip" style="padding:4px">授权码不对，再确认一下</span>'}
+try{if(localStorage.getItem("binge_auth")===AUTH_CODE)applyAuth()}catch(e){}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&document.activeElement&&document.activeElement.id==="authCode")unlockAuth()});
+function findX(code){for(const t of["bond","stock","etf","gold"]){const x=data[t].find(y=>y.code==code);if(x)return x}return null}
+function fiveHtml(x){if(!x||!x.bids||!x.asks)return '<div class="five"><b>五档盘口</b><div class="meta">暂无五档数据（收盘快照/行情源未返回）</div><button class="reloadBtn" onclick="event.stopPropagation();reloadFive(\''+(x?x.code:"")+'\')">↻ 重新提取数据</button></div>';
+ const all=x.asks.concat(x.bids),mx=Math.max(1,...all.map(a=>a[1]||0));
+ const row=(lab,a,cls)=>'<div class="fiveRow"><span class="'+cls+'">'+lab+'</span><span class="barBg"><i class="barFill" style="width:'+Math.round((a[1]||0)/mx*100)+'%;background:'+(cls=="up"?"#ff453a":"#30d158")+'"></i><span class="'+cls+'">'+(+a[0]).toFixed(3)+'</span></span><span style="text-align:right">'+Math.round(a[1]||0)+'手</span></div>';
+ const bidV=x.bids.reduce((s,a)=>s+(a[1]||0),0),askV=x.asks.reduce((s,a)=>s+(a[1]||0),0),wb=(bidV+askV)?((bidV-askV)/(bidV+askV)*100):0;
+ return '<div class="five"><b>五档盘口</b> <span class="meta">委比 '+(wb>=0?"+":"")+wb.toFixed(2)+'% · 委差 '+(bidV-askV)+'手 · '+(x.time||"")+'</span>'
+ +x.asks.slice().reverse().map((a,i)=>row("卖"+(5-i),a,"dn")).join("")+'<hr style="border-color:#27335c">'
+ +x.bids.map((a,i)=>row("买"+(i+1),a,"up")).join("")+'</div>'}
+async function reloadFive(code){await loadAll();const x=findX(code),el=document.getElementById("five-"+code);if(el)el.innerHTML=fiveHtml(x)}
+function reloadHist(code){const el=document.getElementById("hist-"+code);if(el){delete el.dataset.done;el.innerHTML=""}loadHist(code)}
+let chartState={};
+function chartTabs(code,mode){const T=[["minute","分时"],["fiveday","五日"],["day","日K"],["week","周K"],["month","月K"]];
+ return '<div class="chartTabs">'+T.map(t=>'<button class="'+(mode==t[0]?"on":"")+'" onclick="event.stopPropagation();loadChart(\''+code+'\',\''+t[0]+'\')">'+t[1]+'</button>').join("")
+ +'<button class="ctl" onclick="event.stopPropagation();goLandscape(\''+code+'\')">🔄 横屏</button></div>'}
+function goLandscape(code){const w=document.getElementById("kwrap-"+code);if(!w)return;
+ try{const p=w.requestFullscreen&&w.requestFullscreen();if(p&&p.then)p.then(()=>{try{screen.orientation.lock("landscape")}catch(e){}}).catch(()=>{})}catch(e){}}
+function openChartDay(code,i){const sec=document.getElementById("sec-chart-"+code);
+ if(sec&&!sec.classList.contains("open")){sec.classList.add("open");const h=sec.previousElementSibling;if(h)h.querySelector("b").textContent="收起 ∧"}
+ loadChart(code,"day",i);if(sec)sec.scrollIntoView({behavior:"smooth",block:"nearest"})}
+async function loadChart(code,mode,selDay){const box=document.getElementById("chart-"+code);if(!box)return;
+ const x=findX(code),prev=x?x.prev:0;
+ box.innerHTML='<div class="kwrap" id="kwrap-'+code+'">'+chartTabs(code,mode)+'<div class="redTip">正在努力提取'+(mode=="minute"?"分时":mode=="fiveday"?"五日":"K线")+'数据中请稍等……🤘</div></div>';
+ try{
+  if(mode=="minute"||mode=="fiveday"){
+   const url=mode=="minute"?("https://web.ifzq.gtimg.cn/appstock/app/minute/query?code="+sym(code))
+                           :("https://web.ifzq.gtimg.cn/appstock/app/day/query?code="+sym(code));
+   const r=await fetch(url);const j=await r.json();const d=j.data&&j.data[sym(code)];
+   let raw=[];
+   if(mode=="minute")raw=(d&&d.data&&d.data.data)||[];
+   else{const days=(d&&d.data)||[];days.forEach(day=>{(day.data||[]).forEach(a=>raw.push(a))})}
+   const rows=raw.map(a=>{const p=String(a).split(" ");return{t:p[0],price:+p[1],vol:+p[2]||0,amt:+p[3]||0}}).filter(a=>a.price>0);
+   if(!rows.length)throw 0;
+   let cv=0,ca=0;rows.forEach(a=>{cv+=a.vol;ca+=a.amt;a.avg=(ca&&cv)?ca/(cv*100):a.price;if(a.avg<prev*0.5||a.avg>prev*1.5)a.avg=a.price});
+   chartState[code]={mode,rows,prev,sel:rows.length-1};drawMinute(code);
+  }else{
+   const per=mode,n=250;
+   const r=await fetch("https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param="+sym(code)+","+per+",,,"+n);
+   const j=await r.json();const d=j.data[sym(code)];const arr=d[per]||d["qfq"+per]||[];
+   const rows=arr.map(a=>({day:a[0],open:+a[1],close:+a[2],high:+a[3],low:+a[4],vol:+a[5]})).filter(a=>a.close>0);
+   if(!rows.length)throw 0;
+   chartState[code]={mode,rows,prev,sel:(selDay!=null&&mode=="day")?Math.min(selDay,rows.length-1):rows.length-1,show:60};
+   drawK(code);
+  }
+ }catch(e){
+  box.innerHTML='<div class="kwrap" id="kwrap-'+code+'">'+chartTabs(code,mode)
+  +'<div class="redTip">暂无'+(mode=="minute"?"分时":mode=="fiveday"?"五日":"K线")+'数据（非交易时段或行情源未返回）<br><span style="font-size:13px">下方五档盘口和其它页签可继续看</span></div>'
+  +'<button class="reloadBtn" onclick="event.stopPropagation();loadChart(\''+code+'\',\''+mode+'\')">↻ 重新提取数据</button></div>';
+ }}
+function maArr(rows,n){return rows.map((r,i)=>i<n-1?null:rows.slice(i-n+1,i+1).reduce((s,a)=>s+a.close,0)/n)}
+function drawK(code){const st=chartState[code],box=document.getElementById("chart-"+code);if(!st||!box)return;
+ const rows=st.rows,show=st.show||60,view=rows.slice(-show),off=rows.length-view.length;
+ const sel=Math.max(off,Math.min(st.sel,rows.length-1));st.sel=sel;const a=rows[sel];
+ const pv=sel>0?rows[sel-1].close:a.open,pct=pv?(a.close/pv-1)*100:0;
+ const mas={5:maArr(rows,5),10:maArr(rows,10),20:maArr(rows,20),60:maArr(rows,60)};
+ // MACD
+ let e12=rows[0].close,e26=rows[0].close,dea=0,dif=0,macd=0;
+ rows.forEach((r,i)=>{e12=e12*11/13+r.close*2/13;e26=e26*25/27+r.close*2/27;dif=e12-e26;dea=dea*8/10+dif*2/10;if(i==sel)macd=(dif-dea)*2});
+ const counts=[20,60,120,250].map(n=>'<button class="'+(show==n?"on":"")+'" onclick="event.stopPropagation();chartState[\''+code+'\'].show='+n+';drawK(\''+code+'\')">'+n+'根</button>').join("");
+ box.innerHTML='<div class="kwrap" id="kwrap-'+code+'">'+chartTabs(code,st.mode)
+ +'<div class="chartTabs">'+counts+'<button class="ctl" onclick="event.stopPropagation();chartState[\''+code+'\'].sel=Math.max(0,chartState[\''+code+'\'].sel-1);drawK(\''+code+'\')">‹上一根</button><button class="ctl" onclick="event.stopPropagation();chartState[\''+code+'\'].sel=Math.min('+(rows.length-1)+',chartState[\''+code+'\'].sel+1);drawK(\''+code+'\')">下一根›</button></div>'
+ +'<div class="crossInfo" id="ci-'+code+'">日期 '+a.day+' · 开 '+a.open+' · 高 <span class="up">'+a.high+'</span> · 低 <span class="dn">'+a.low+'</span> · 收 '+a.close+' <span class="'+(pct>=0?"up":"dn")+'">'+(pct>=0?"+":"")+pct.toFixed(2)+'%</span><br>MA5 '+(mas[5][sel]?.toFixed(3)||"-")+' MA10 '+(mas[10][sel]?.toFixed(3)||"-")+' MA20 '+(mas[20][sel]?.toFixed(3)||"-")+' MA60 '+(mas[60][sel]?.toFixed(3)||"-")+' · 量 '+Math.round(a.vol)+'手 · MACD '+macd.toFixed(3)+'<br><span class="meta">👆 手指拖动十字光标看每根详细数据</span></div>'
+ +'<canvas id="kc2-'+code+'" width="720" height="460" style="width:100%;height:280px;display:block;touch-action:none"></canvas></div>';
+ const c=document.getElementById("kc2-"+code),g=c.getContext("2d"),W=c.width,H=c.height,padL=8,padR=86,padT=16,volH=64,plotH=H-padT-volH-24;
+ const hi=Math.max(...view.map(r=>r.high)),lo=Math.min(...view.map(r=>r.low)),rg=(hi-lo)||1,bw=(W-padL-padR)/view.length;
+ const Y=v=>padT+(hi-v)/rg*plotH;
+ g.strokeStyle="#27335c";g.fillStyle="#9fb0d8";g.font="20px sans-serif";
+ for(let i=0;i<=4;i++){const v=hi-rg*i/4,y=Y(v);g.beginPath();g.moveTo(padL,y);g.lineTo(W-padR,y);g.stroke();g.fillText(v.toFixed(2),W-padR+6,y+6)}
+ const vmax=Math.max(...view.map(r=>r.vol),1);
+ view.forEach((r,i)=>{const cx=padL+bw*i+bw/2,up=r.close>=r.open,col=up?"#ff453a":"#30d158";
+  g.strokeStyle=col;g.fillStyle=col;g.beginPath();g.moveTo(cx,Y(r.high));g.lineTo(cx,Y(r.low));g.stroke();
+  const y1=Y(Math.max(r.open,r.close)),y2=Y(Math.min(r.open,r.close));
+  g.fillRect(cx-bw*0.32,y1,Math.max(2,bw*0.64),Math.max(2,y2-y1));
+  const vh=r.vol/vmax*(volH-8);g.globalAlpha=.75;g.fillRect(cx-bw*0.32,H-24-vh,Math.max(2,bw*0.64),vh);g.globalAlpha=1});
+ [[5,"#ffd60a"],[10,"#00c8f0"],[20,"#ff5af1"],[60,"#ffffff"]].forEach(([n,col])=>{g.strokeStyle=col;g.lineWidth=2;g.beginPath();let started=false;
+  view.forEach((r,i)=>{const v=mas[n][off+i];if(v==null)return;const cx=padL+bw*i+bw/2;if(!started){g.moveTo(cx,Y(v));started=true}else g.lineTo(cx,Y(v))});g.stroke();g.lineWidth=1});
+ const sx=padL+bw*(sel-off)+bw/2;g.strokeStyle="#ffd60a";g.setLineDash([6,5]);g.beginPath();g.moveTo(sx,padT);g.lineTo(sx,H-24);g.stroke();g.setLineDash([]);
+ g.fillStyle="#9fb0d8";g.fillText(view[0].day,padL,H-4);const ld=view[view.length-1].day;g.fillText(ld,W-padR-g.measureText(ld).width,H-4);
+ const pick=e=>{const r=c.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+  const i=Math.max(0,Math.min(view.length-1,Math.floor(cx/r.width*W/bw)));st.sel=off+i;drawK(code)};
+ c.onpointerdown=c.onpointermove=e=>{if(e.type=="pointermove"&&!e.buttons)return;e.preventDefault();pick(e)};
+}
+function drawMinute(code){const st=chartState[code],box=document.getElementById("chart-"+code);if(!st||!box)return;
+ const rows=st.rows,prev=st.prev||rows[0].price,sel=Math.max(0,Math.min(st.sel,rows.length-1));st.sel=sel;const a=rows[sel];
+ const pct=prev?(a.price/prev-1)*100:0,tt=a.t.length>=4?a.t.slice(0,2)+":"+a.t.slice(2,4):a.t;
+ box.innerHTML='<div class="kwrap" id="kwrap-'+code+'">'+chartTabs(code,st.mode)
+ +'<div class="crossInfo" id="ci-'+code+'">时间 '+tt+' · 价格 '+a.price+' <span class="'+(pct>=0?"up":"dn")+'">'+(pct>=0?"+":"")+pct.toFixed(2)+'%</span> · 均价 '+a.avg.toFixed(3)+' · 量 '+Math.round(a.vol)+'手<br><span class="meta">白线价格 · 黄线均价 · 👆 手指拖动十字光标看每分钟详细数据</span></div>'
+ +'<canvas id="mc-'+code+'" width="720" height="420" style="width:100%;height:260px;display:block;touch-action:none"></canvas></div>';
+ const c=document.getElementById("mc-"+code),g=c.getContext("2d"),W=c.width,H=c.height,padL=8,padR=110,padT=16,volH=56,plotH=H-padT-volH-24;
+ let hi=Math.max(prev,...rows.map(r=>r.price)),lo=Math.min(prev,...rows.map(r=>r.price));
+ const ext=Math.max(hi-prev,prev-lo)*1.08||1;hi=prev+ext;lo=prev-ext;const rg=hi-lo;
+ const X=i=>padL+(W-padL-padR)*i/Math.max(1,rows.length-1),Y=v=>padT+(hi-v)/rg*plotH;
+ g.strokeStyle="#27335c";g.fillStyle="#9fb0d8";g.font="20px sans-serif";
+ for(let i=0;i<=4;i++){const v=hi-rg*i/4,y=Y(v);g.beginPath();g.moveTo(padL,y);g.lineTo(W-padR,y);g.stroke();
+  g.fillStyle=v>=prev?"#ff453a":"#30d158";g.fillText(v.toFixed(2)+" "+((v/prev-1)*100>=0?"+":"")+((v/prev-1)*100).toFixed(2)+"%",W-padR+6,y+6);g.fillStyle="#9fb0d8"}
+ const vmax=Math.max(...rows.map(r=>r.vol),1);
+ rows.forEach((r,i)=>{const vh=r.vol/vmax*(volH-6);g.fillStyle=r.price>=prev?"#ff453a":"#30d158";g.globalAlpha=.7;
+  g.fillRect(X(i)-1,H-24-vh,2,vh);g.globalAlpha=1});
+ const line=(key,col)=>{g.strokeStyle=col;g.lineWidth=2.4;g.beginPath();rows.forEach((r,i)=>i?g.lineTo(X(i),Y(r[key])):g.moveTo(X(i),Y(r[key])));g.stroke();g.lineWidth=1};
+ line("avg","#ffd60a");line("price","#ffffff");
+ const sx=X(sel);g.strokeStyle="#ffd60a";g.setLineDash([6,5]);g.beginPath();g.moveTo(sx,padT);g.lineTo(sx,H-24);g.stroke();
+ g.beginPath();g.moveTo(padL,Y(a.price));g.lineTo(W-padR,Y(a.price));g.stroke();g.setLineDash([]);
+ g.fillStyle="#9fb0d8";["09:30","10:30","11:30/13:00","14:00","15:00"].forEach((t,i)=>g.fillText(t,padL+(W-padL-padR)*i/4-24,H-4));
+ const pick=e=>{const r=c.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+  st.sel=Math.max(0,Math.min(rows.length-1,Math.round(cx/r.width*W/(W-padL-padR)*(rows.length-1))));drawMinute(code)};
+ c.onpointerdown=c.onpointermove=e=>{if(e.type=="pointermove"&&!e.buttons)return;e.preventDefault();pick(e)};
+}
 </script></body></html>
