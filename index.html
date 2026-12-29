@@ -980,17 +980,46 @@ body.musicOn #prog{animation:none;box-shadow:0 0 calc(4px + var(--beat)*16px) #f
 body.musicOn #musicPanel:not(.open){animation:none!important;box-shadow:none!important}
 body.musicOn #musicPanel:not(.open) .flashBtn,body.musicOn #musicPanel:not(.open) #musicBanner{animation:none!important;filter:none!important;box-shadow:none!important}
 </style>
+<style id="syncV72">
+/* sync v72 local->public: real particle spectrum 10 styles / play buttons under search above song list / banner text only no background */
+#musicBanner{background:transparent!important;box-shadow:none!important;animation:none!important;border-radius:0!important}
+body.musicOn #musicBanner{box-shadow:none!important;background:transparent!important}
+#specCanvas{background:#07051a}
+</style>
+<style id="syncV75">
+/* sync v73+v75 local->public: AE dissolve+WMP 13 modes/layout row/icon row/favorites/war song autoplay/banner */
+.banner{padding:10px 6px 8px!important}.banner .inner>*{margin-top:5px;margin-bottom:5px}
+.banner h1{font-size:clamp(19px,5.4vw,29px)!important;color:#ffd60a!important}
+.banner h1 .jumpChar{color:#ffd60a!important}.banner h1 .jumpChar.emoji{font-size:.62em;vertical-align:.18em;margin:0 2px}
+.banner .risk,.banner .risk span,.banner .clock,.banner .clock span{color:#ffe9a8!important;background:transparent!important;text-align:center}
+.banner .clock{font-size:13px;line-height:1.5}
+#musicPanel{transition:transform .38s ease,opacity .38s ease;transform-origin:bottom right}
+#musicPanel:not(.open){transform:scale(.92) translateY(14px);opacity:0;pointer-events:none}
+#musicPanel.open{transform:none;opacity:1}
+.specRow{align-items:stretch}.specRow button,.specRow label{flex:0 0 auto!important;padding:8px 7px!important;font-size:12.5px!important;border-radius:10px;text-align:center;background:#2a1f4d;color:#fff;font-weight:800;cursor:pointer}
+.specRow input{flex:1 1 70px!important;padding:8px 6px!important;font-size:12.5px!important;height:auto}
+.iconRow button{flex:1!important;font-size:19px!important;padding:9px 0!important}
+#progWrap{position:relative;margin:8px 0 2px}#prog{width:100%}
+#songTime{position:absolute;left:50%;top:50%;transform:translate(-50%,-130%);font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:999px;pointer-events:none;white-space:nowrap}
+#lyricBox{background:transparent!important;overflow:hidden;white-space:nowrap;text-align:left}
+#lyricBox .lyrMarquee{display:inline-block;white-space:nowrap;will-change:transform}
+#favToggle{width:100%;padding:8px;font-size:13px}
+#favList div{padding:8px;border-bottom:1px solid #2a2150;font-size:13px;color:#fbcfe8;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+#favList .favDel{color:#f87171;flex:0 0 auto}
+#musicFab.tucked,#aiAskBtn.tucked{transform:translateX(calc(80% + 10px))}
+#aiAskBtn{transition:transform .5s}
+</style>
 <div id="musicFab" class="flashBtn" role="button" aria-label="展开播放器">🎵 展开</div>
 <div id="musicPanel">
-<div id="musicBanner"></div><div class="mRow"><button id="mCollapse" class="flashBtn" aria-label="收起播放器，音乐继续播放">收起 ▼（音乐继续播）</button></div>
+<div id="musicBanner"></div>
 <canvas id="specCanvas" width="640" height="148"></canvas>
-<div id="specHint">👆 点上面频谱切换效果（共100种）</div><div id="musicNote">免费源 Audius 整首播放 · 汽水音乐未接入</div>
-<div class="mRow"><input type="text" id="songQ" placeholder="搜歌：歌名/歌手"><button id="songSearch" class="flashBtn">搜歌</button><button id="songRandom" class="flashBtn">随机播放</button></div>
+<div class="mRow specRow"><button id="specBtn" class="flashBtn">换频谱</button><input type="text" id="songQ" placeholder="搜索歌曲名"><button id="songSearch" class="flashBtn">自动搜寻</button><label id="localLabel" class="flashBtn">选本地歌<input type="file" id="localSongs" accept="audio/*" multiple style="display:none"></label><button id="mCollapse" class="flashBtn" aria-label="收起播放器，音乐继续播放">收起</button></div>
 <div id="nowSong" style="font-weight:900;color:#fff">未播放</div>
-<input type="range" id="prog" min="0" max="1000" value="0">
+<div id="progWrap"><input type="range" id="prog" min="0" max="1000" value="0"><span id="songTime">0:00 / 0:00</span></div>
+<div class="mRow iconRow"><button id="mPrevSong" class="flashBtn" aria-label="上一首">⏮</button><button id="mPlay" class="flashBtn" aria-label="播放暂停">▶</button><button id="mNextSong" class="flashBtn" aria-label="下一首">⏭</button><button id="mShuffle" class="flashBtn" aria-label="随机播放">🔀</button><button id="mMode" class="flashBtn" aria-label="顺序随机单曲循环切换">🔁</button><button id="mFav" class="flashBtn" aria-label="收藏喜欢">🤍</button></div>
+<div id="favBox"><button id="favToggle" class="flashBtn">❤️ 我的收藏 ▸</button><div id="favList" style="display:none"></div></div>
 <div id="lyricBox">歌词显示在这里</div>
-<div class="mRow"><button id="mPlay" class="flashBtn">▶ 播放/暂停</button><button id="mPrev" class="flashBtn">上一页</button><button id="mNext" class="flashBtn">下一页</button><button id="mBatch" class="flashBtn">换一批</button></div>
-<div class="mRow"><label style="flex:1;text-align:center;background:#1b2440;border-radius:12px;padding:10px;font-weight:700">📁 本地歌<input type="file" id="localSongs" accept="audio/*" multiple style="display:none"></label></div>
+<div class="mRow"><button id="mPrev" class="flashBtn">上一页</button><button id="mNext" class="flashBtn">下一页</button><button id="mBatch" class="flashBtn">换一批</button><button id="songRandom" class="flashBtn">随机一批</button></div>
 <div id="playHistoryTitle">🕘 播放历史</div><div id="playHistory"></div><div id="songList"></div>
 <audio id="mAudio" preload="auto"></audio>
 </div>
@@ -1063,7 +1092,7 @@ document.querySelectorAll('.risk').forEach(function(el){el.innerHTML='<span clas
 /* ---------- 音乐播放器 Audius 整首 ---------- */
 var fab=$('#musicFab'),mp=$('#musicPanel'),audio=$('#mAudio');audio.volume=1;
 var tuckTimer=null;
-function tuckFab(){clearTimeout(tuckTimer);tuckTimer=setTimeout(function(){if(!mp.classList.contains('open'))fab.classList.add('tucked')},2500);}
+function tuckFab(){clearTimeout(tuckTimer);tuckTimer=setTimeout(function(){if(!mp.classList.contains('open'))fab.classList.add('tucked')},5000);}
 var fabDrag=null,fabMoved=false,playerOpened=false;
 fab.addEventListener('pointerdown',function(e){fabDrag={x:e.clientX,y:e.clientY,l:fab.offsetLeft,t:fab.offsetTop};fabMoved=false;fab.classList.remove('tucked');fab.style.transition='none';try{fab.setPointerCapture(e.pointerId)}catch(_){}});
 fab.addEventListener('pointermove',function(e){if(!fabDrag)return;var dx=e.clientX-fabDrag.x,dy=e.clientY-fabDrag.y;if(Math.abs(dx)+Math.abs(dy)>6)fabMoved=true;fab.style.left=Math.max(0,Math.min(innerWidth-fab.offsetWidth,fabDrag.l+dx))+'px';fab.style.top=Math.max(0,Math.min(innerHeight-fab.offsetHeight,fabDrag.t+dy))+'px';fab.style.right='auto';fab.style.bottom='auto';});
@@ -1079,7 +1108,7 @@ var songs=[],page=0,playingIdx=-1,lyrics=[],mode=0;
 var APP='BINGE_QUANT',API='https://discoveryprovider.audius.co/v1';
 function esc(s){return String(s||'').replace(/</g,'&lt;')}
 function renderSongs(){var list=$('#songList');var slice=songs.slice(page*10,page*10+10);
- list.innerHTML=slice.length?slice.map(function(s,i){var idx=page*10+i;return '<div data-i="'+idx+'" class="'+(idx===playingIdx?'playing':'')+'">'+(idx+1)+'. '+esc(s.title)+' - '+esc(s.artist)+(s.local?'（本地）':'')+'</div>'}).join(''):'<div>暂无歌曲，点随机播放或搜歌</div>';}
+ list.innerHTML=slice.length?slice.map(function(s,i){var idx=page*10+i;return '<div data-i="'+idx+'" class="'+(idx===playingIdx?'playing':'')+'">'+(idx+1)+'. '+esc(s.war?'斌哥专用战歌':s.title)+' - '+esc(s.war?'斌哥':s.artist)+(s.local?'（本地）':'')+'</div>'}).join(''):'<div>暂无歌曲，点随机播放或搜歌</div>';}
 $('#songList').addEventListener('click',function(e){var d=e.target.closest('div[data-i]');if(d)playSong(+d.dataset.i);});
 function mapTrack(t){return{id:t.id,title:t.title,artist:(t.user&&t.user.name)||'',duration:t.duration};}
 function probeAlive(list){return Promise.all(list.map(function(s){if(s.local)return Promise.resolve(true);
@@ -1087,7 +1116,7 @@ function probeAlive(list){return Promise.all(list.map(function(s){if(s.local)ret
  .then(function(ok){return list.filter(function(_,i){return ok[i]})});}
 function cleanList(data){var seen={},out=[];(data||[]).forEach(function(t){if(!t.id||!t.title||t.duration<60||t.duration>900)return;var k=t.title.replace(/\s+/g,'').toLowerCase();if(seen[k])return;seen[k]=1;out.push(mapTrack(t));});return out.slice(0,50);}
 function fetchSearch(q,retry){return fetch(API+'/tracks/search?query='+encodeURIComponent(q)+'&app_name='+APP+'&limit=50').then(function(r){return r.json()}).then(function(j){var l=cleanList(j.data);if(!l.length&&!retry)return new Promise(function(res){setTimeout(function(){res(fetchSearch(q,1))},700)});return l;}).catch(function(){return retry?[]:fetchSearch(q,1)});}
-function loadDefaultDJ(){$('#nowSong').textContent='正在加载默认50首DJ，第一首若心《夕阳之歌》…';
+function loadDefaultDJ(){$('#nowSong').textContent='正在加载斌哥专用战歌…';
  fetchSearch('夕阳之歌 若心 DJ').then(function(firstList){
   var exact=firstList.find(function(x){return x.title.indexOf('若心')>=0&&(x.title.indexOf('夕阳之歌')>=0||x.title.indexOf('夕陽之歌')>=0)})||firstList[0]||null;
   var queries=['粤语DJ','Electro Mix','粤语','DJ','中文DJ','车载DJ','DJ舞曲','夜店DJ','DJ Remix','Remix','慢摇DJ','中文舞曲'];
@@ -1099,7 +1128,7 @@ function loadDefaultDJ(){$('#nowSong').textContent='正在加载默认50首DJ，
        pool.forEach(function(x){if(rest.length<49&&!have[x.id])rest.push(x);});} /* 验活不够时补满50首，播不了自动跳下一首 */
      var finish=function(list){songs=list;page=0;renderSongs();
        if(songs.length)playSong(0);else $('#nowSong').textContent='默认DJ加载失败，点换一批或搜歌试试';};
-     if(exact)return probeAlive([exact]).then(function(ok){finish((ok.length?[exact]:[]).concat(rest).slice(0,50));});
+     if(exact){exact.war=1;return probeAlive([exact]).then(function(ok){finish((ok.length?[exact]:[]).concat(rest).slice(0,50));});}
      finish(rest.slice(0,50));return;}
    return probeAlive(pool.slice(i,i+40)).then(function(a){return probeBatches(i+40,alive.concat(a));});
   }
@@ -1140,17 +1169,17 @@ renderHist();
 var actx=null,analyser=null,analyserOk=false;
 var mon=document.createElement('audio');mon.muted=true;mon.volume=0;mon.crossOrigin='anonymous';mon.preload='auto';mon.setAttribute('playsinline','');
 function setupMonitor(s){try{
- if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();var src=actx.createMediaElementSource(mon);analyser=actx.createAnalyser();analyser.fftSize=256;var g=actx.createGain();g.gain.value=0;src.connect(analyser);analyser.connect(g);g.connect(actx.destination);}
+ if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();var src=actx.createMediaElementSource(mon);analyser=actx.createAnalyser();analyser.fftSize=512;analyser.smoothingTimeConstant=.55;var g=actx.createGain();g.gain.value=0;src.connect(analyser);analyser.connect(g);g.connect(actx.destination);}
  if(actx.state==='suspended')actx.resume();
  mon.src=s.local?s.url:(API+'/tracks/'+s.id+'/stream?app_name='+APP);
  mon.play().then(function(){analyserOk=true}).catch(function(){analyserOk=false});
 }catch(e){analyserOk=false;}}
 var _retrySame=0;
-function syncPlayBtn(){var b=$('#mPlay');if(b)b.textContent=audio.paused?'▶ 播放':'⏸ 暂停';}
+function syncPlayBtn(){var b=$('#mPlay');if(b)b.textContent=audio.paused?'▶':'⏸';}
 audio.setAttribute('playsinline','');
 audio.addEventListener('error',function(){if(playingIdx>=0&&songs[playingIdx]&&!songs[playingIdx].local){if(_retrySame<1){_retrySame++;var _t=audio.currentTime||0;audio.load();audio.currentTime=_t;audio.play().catch(function(){skipBroken()});return;}skipBroken();}});
 function playSong(i){var s=songs[i];if(!s)return;playingIdx=i;renderSongs();
- $('#nowSong').textContent='▶ '+s.title+' - '+s.artist;
+ $('#nowSong').textContent='▶ '+(s.war?'斌哥专用战歌':s.title+' - '+s.artist);
  audio.removeAttribute('crossorigin');
  audio.src=s.local?s.url:(API+'/tracks/'+s.id+'/stream?app_name='+APP);
  audio.volume=1;setupMonitor(s);
@@ -1169,17 +1198,17 @@ function playSong(i){var s=songs[i];if(!s)return;playingIdx=i;renderSongs();
 var failCount=0;
 function skipBroken(){failCount++;if(songs.length>1&&failCount<=songs.length){$('#nowSong').textContent='这首播不了，已自动跳到下一首';playSong((playingIdx+1)%songs.length);}
  else $('#nowSong').textContent='这批歌都播不了，点换一批或搜别的歌试试';}
-$('#mPlay').onclick=function(){this.classList.add('flashDim');audio.volume=1;this.textContent=audio.paused?'⏸ 暂停':'▶ 播放';if(audio.paused){if(!audio.src&&songs.length)playSong(0);else audio.play().then(syncPlayBtn).catch(syncPlayBtn);}else{audio.pause();syncPlayBtn();}};syncPlayBtn();
+$('#mPlay').onclick=function(){this.classList.add('flashDim');audio.volume=1;this.textContent=audio.paused?'⏸':'▶';if(audio.paused){if(!audio.src&&songs.length)playSong(0);else audio.play().then(syncPlayBtn).catch(syncPlayBtn);}else{audio.pause();syncPlayBtn();}};syncPlayBtn();
 var prog=$('#prog');
 var lastPosSync=0;
-audio.addEventListener('timeupdate',function(){if(audio.duration){var pc=audio.currentTime/audio.duration*1000;prog.value=Math.round(pc);prog.style.setProperty('--p',(pc/10)+'%');}showLyric();
+audio.addEventListener('timeupdate',function(){if(audio.duration){var pc=audio.currentTime/audio.duration*1000;prog.value=Math.round(pc);prog.style.setProperty('--p',(pc/10)+'%');var _st=$('#songTime');if(_st){var fmt=function(x){x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+('0'+x%60).slice(-2)};_st.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);}}showLyric();
  var now=Date.now();if(now-lastPosSync>1000){lastPosSync=now;
   if(!document.hidden&&mon.src&&Math.abs(mon.currentTime-audio.currentTime)>2){try{mon.currentTime=audio.currentTime}catch(e){}}
   if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&audio.duration&&isFinite(audio.duration)){try{navigator.mediaSession.setPositionState({duration:audio.duration,playbackRate:audio.playbackRate||1,position:Math.min(audio.currentTime,audio.duration)})}catch(e){}}}});
 audio.addEventListener('play',function(){syncPlayBtn();if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';if(mon.src)mon.play().catch(function(){});});
 audio.addEventListener('pause',function(){syncPlayBtn();if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused';mon.pause();});
 prog.addEventListener('input',function(){if(audio.duration)audio.currentTime=prog.value/1000*audio.duration;});
-audio.addEventListener('ended',function(){mon.pause();syncPlayBtn();if(playingIdx+1<songs.length)playSong(playingIdx+1);});
+audio.addEventListener('ended',function(){mon.pause();syncPlayBtn();var pm=window.__playMode||0;if(pm===2&&playingIdx>=0)playSong(playingIdx);else if(pm===1&&songs.length)playSong(Math.floor(Math.random()*songs.length));else if(playingIdx+1<songs.length)playSong(playingIdx+1);else if(songs.length)playSong(0);});
 function cleanSong(raw){var s=String(raw||'').replace(/\s*·\s*[^·]*$/,'').replace(/^\d{1,2}[.\s、]+/,'').trim();var artist='';
  var parts=s.split(/\s*[-–—]\s*/).filter(Boolean);
  if(parts.length>=2){artist=parts[0];s=parts.slice(1).join('-');}
@@ -1212,7 +1241,7 @@ function loadLyrics(s){lyrics=[];$('#lyricBox').textContent='歌词加载中…'
     $('#lyricBox').textContent='暂无歌词 · '+s.title;})
   .catch(function(){$('#lyricBox').textContent='暂无歌词 · '+s.title});}
  tryLrclib();}
-function showLyric(){if(!lyrics.length)return;var cur=lyrics[0].txt;for(var i=0;i<lyrics.length;i++){if(audio.currentTime>=lyrics[i].t)cur=lyrics[i].txt;}var lb=$('#lyricBox');if(lb.textContent!==cur)lb.textContent=cur;}
+function showLyric(){if(!lyrics.length)return;var cur=lyrics[0].txt;for(var i=0;i<lyrics.length;i++){if(audio.currentTime>=lyrics[i].t)cur=lyrics[i].txt;}var lb=$('#lyricBox');if(lb.dataset.cur!==cur){lb.dataset.cur=cur;lb.innerHTML='<span class="lyrMarquee">'+esc(cur)+'</span>';var sp=lb.firstChild;requestAnimationFrame(function(){var over=sp.scrollWidth-lb.clientWidth;if(over>4){sp.style.transition='transform '+Math.max(3,over/36)+'s linear';sp.style.transform='translateX('+(-over-8)+'px)';}});}}
 mp.querySelectorAll('button,label').forEach(function(b){b.classList.add('flashBtn')});
 /* 长歌名跑马灯（短歌名不滚，歌名不闪） */
 (function(){var el=$('#nowSong');if(!el)return;var wrapping=false;
@@ -1226,18 +1255,23 @@ mp.querySelectorAll('button,label').forEach(function(b){b.classList.add('flashBt
 /* 横幅全部文字逐字（风险字+找斌哥按钮；时钟整块动） */
 splitChars(document.querySelector('.risk span:not(.riskBang)'));
 splitChars($('#findBingeBtn'));
-/* 频谱100种（位置不变）+ 横幅/闪光跟节奏 */
+/* 真实频谱粒子精选10种（位置不变）+ 横幅/闪光跟节奏 */
 var cv=$('#specCanvas'),ctx=cv.getContext('2d');
-cv.onclick=function(){mode=(mode+1)%100;var hint=$('#specHint');hint.textContent='👆 点上面频谱切换效果（共100种）· 当前第'+(mode+1)+'种';hint.style.display='none';};
+function cycleSpec(){mode=(mode+1)%13;var b=$('#specBtn');if(b)b.textContent='换频谱 '+(mode+1)+'/13';}cv.onclick=cycleSpec;var _sb=$('#specBtn');if(_sb)_sb.onclick=function(){this.classList.add('flashDim');cycleSpec();};
 var freqArr=new Uint8Array(64),rawFreq=null,beatSmooth=0,wasPlaying=false,lastFrame=0,charCache=[],charCacheAt=0;
 function freqData(){
- if(analyserOk&&analyser&&!audio.paused){if(!rawFreq)rawFreq=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(rawFreq);for(var i=0;i<64;i++)freqArr[i]=rawFreq[Math.floor(i*rawFreq.length/64)];}
- else if(!audio.paused){var t=Date.now()/180;for(var j=0;j<64;j++)freqArr[j]=90+70*Math.abs(Math.sin(t+j*.55));}
+ /* 真实频谱：只用旁路监听的 Analyser 真实频率数据，不用假正弦冒充节奏 */
+ if(analyserOk&&analyser&&!audio.paused){if(!rawFreq||rawFreq.length!==analyser.frequencyBinCount)rawFreq=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(rawFreq);
+  var maxBin=Math.min(rawFreq.length-1,180);
+  for(var i=0;i<64;i++){var a=Math.floor(Math.pow(i/64,1.6)*maxBin),b=Math.max(a+1,Math.floor(Math.pow((i+1)/64,1.6)*maxBin)),mx=0;
+   for(var k=a;k<b;k++)if(rawFreq[k]>mx)mx=rawFreq[k];
+   freqArr[i]=Math.min(255,mx*(1+i/90));}}
  else freqArr.fill(0);
  return freqArr;}
+var specPeaks=new Float32Array(64);
 function draw(ts){requestAnimationFrame(draw);
  if(document.hidden)return; /* 后台只播声音，不画画面省性能 */
- if(ts&&ts-lastFrame<50)return;lastFrame=ts||0; /* 约20帧，深度防卡 */
+ var _fi=mp.classList.contains('open')?16:50;if(ts&&ts-lastFrame<_fi)return;lastFrame=ts||0; /* 展开60帧AE粒子，收起降频防卡 */
  var ring=document.getElementById('strongRing');var alertOn=ring&&!ring.paused;
  var playing=!audio.paused||alertOn;
  if(!playing){if(wasPlaying){wasPlaying=false;document.body.classList.remove('musicOn');document.documentElement.style.setProperty('--beat','0');
@@ -1248,21 +1282,54 @@ function draw(ts){requestAnimationFrame(draw);
  var beat=playing?Math.min(1,level/200):0;beatSmooth=beatSmooth*.72+beat*.28;var breath=beatSmooth*beatSmooth*(3-2*beatSmooth);breath=Math.round(breath*20)/20;
  if(playing){wasPlaying=true;document.body.classList.add('musicOn');document.documentElement.style.setProperty('--beat',breath.toFixed(2));}
  if(mp.classList.contains('open')){
-  var W=cv.width,H=cv.height,base=mode%10,pal=Math.floor(mode/10),hue=(pal*36+320)%360;
+  var W=cv.width,H=cv.height;
   ctx.clearRect(0,0,W,H);ctx.save();
-  if(pal%2){ctx.translate(W,0);ctx.scale(-1,1);}
-  ctx.fillStyle='hsl('+hue+',90%,62%)';ctx.strokeStyle='hsl('+((hue+50)%360)+',95%,65%)';ctx.lineWidth=2+pal%3;
-  var bw=7-(pal%3);
-  if(base===0){for(var a=0;a<64;a++){var h=d[a]/255*H;ctx.fillRect(a*10,H-h,bw,h);}}
-  else if(base===1){ctx.beginPath();for(var b=0;b<64;b++){var y=H-d[b]/255*H;b?ctx.lineTo(b*10,y):ctx.moveTo(0,y);}ctx.stroke();}
-  else if(base===2){for(var c=0;c<32;c++){var r2=6+d[c*2]/255*52;ctx.beginPath();ctx.arc(20+c*20,H/2,r2/2,0,7);ctx.fill();}}
-  else if(base===3){for(var e=0;e<64;e++){var h3=d[e]/255*H/2;ctx.fillRect(e*10,H/2-h3,bw,h3*2);}}
-  else if(base===4){ctx.beginPath();ctx.arc(W/2,H/2,20+level/255*46,0,7);ctx.stroke();ctx.beginPath();ctx.arc(W/2,H/2,10+level/255*26,0,7);ctx.fill();}
-  else if(base===5){for(var f2=0;f2<64;f2++){ctx.fillRect(f2*10,H/2-d[f2]/255*H/2,bw,4);}}
-  else if(base===6){for(var g=0;g<16;g++){var hh=d[g*4]/255*H;ctx.fillRect(g*40,H-hh,30,hh);}}
-  else if(base===7){ctx.beginPath();for(var k=0;k<64;k++){var yy=H/2+Math.sin(k*.5+Date.now()/200)*(d[k]/255*H/2);k?ctx.lineTo(k*10,yy):ctx.moveTo(0,yy);}ctx.stroke();}
-  else if(base===8){for(var m2=0;m2<64;m2++){var ang=m2/64*Math.PI*2,rr=24+d[m2]/255*42;ctx.fillRect(W/2+Math.cos(ang)*rr,H/2+Math.sin(ang)*rr*.62,5,5);}}
-  else{for(var n=0;n<64;n++){var h9=d[n]/255*H;ctx.fillRect(n*10,0,bw,h9);}}
+  var hues=[320,190,45,140,265,15,205,95,340,55,200,160,280],hue=hues[mode%13];
+  var nowMs=Date.now();
+  for(var pi=0;pi<64;pi++){var pv=d[pi]/255*H;if(pv>specPeaks[pi])specPeaks[pi]=pv;else specPeaks[pi]=Math.max(0,specPeaks[pi]-2.2);}
+  function dot(x,y,r,light,alpha){ctx.globalAlpha=alpha==null?1:alpha;ctx.fillStyle='hsl('+hue+',95%,'+light+'%)';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1;}
+  function column(cx,val,fromY,dir,step,r){var n=Math.max(0,Math.floor(val/step));for(var q=0;q<n;q++)dot(cx,fromY+dir*(q*step+step/2),r,42+q*3.2,.55+q/Math.max(1,n)*.45);}
+  if(mode===0){ /* 经典粒子柱 Windows风 */
+   for(var a=0;a<64;a++)column(a*10+5,d[a]/255*H,H,-1,11,3.4);
+  }else if(mode===1){ /* 粒子柱+峰值粒子下落 */
+   for(var b=0;b<64;b++){column(b*10+5,d[b]/255*H,H,-1,12,3.2);dot(b*10+5,H-specPeaks[b]-4,3.6,78);}
+  }else if(mode===2){ /* 中心镜像粒子 */
+   for(var c=0;c<64;c++){var v2=d[c]/255*H/2;column(c*10+5,v2,H/2,-1,11,3.2);column(c*10+5,v2,H/2,1,11,3.2);}
+  }else if(mode===3){ /* 粒子波形 */
+   for(var e=0;e<64;e++){var y3=H-d[e]/255*H;dot(e*10+5,y3,4,68);dot(e*10+5,y3+14,2.4,55,.5);dot(e*10+5,y3+28,1.7,48,.3);}
+  }else if(mode===4){ /* 环形粒子 */
+   for(var f=0;f<64;f++){var ang=f/64*Math.PI*2-Math.PI/2,rr=22+d[f]/255*48;dot(W/2+Math.cos(ang)*rr*1.9,H/2+Math.sin(ang)*rr*.72,3.4,66);dot(W/2+Math.cos(ang)*(rr*.62)*1.9,H/2+Math.sin(ang)*(rr*.62)*.72,2,52,.55);}
+  }else if(mode===5){ /* 喷泉粒子：低频越强喷越高 */
+   for(var g=0;g<64;g++){var vg=d[g]/255;for(var q5=0;q5<5;q5++){var ph=((nowMs/900)+(g*0.137)+(q5*0.2))%1;var yy=H-ph*vg*H;var xx=g*10+5+Math.sin(ph*6+g)*ph*10;dot(xx,yy,3.2-ph*1.4,70-ph*22,(1-ph)*(.25+vg*.75));}}
+  }else if(mode===6){ /* 粒子点阵大小随频谱 */
+   for(var m=0;m<32;m++)for(var n6=0;n6<6;n6++){var v6=d[m*2]/255;var on=n6/6<v6;dot(14+m*20,H-12-n6*22,on?5.2:2,on?68:34,on?1:.28);}
+  }else if(mode===7){ /* 顶部垂落粒子柱 */
+   for(var t7=0;t7<64;t7++)column(t7*10+5,d[t7]/255*H,0,1,11,3.4);
+  }else if(mode===8){ /* 左右对称粒子（苹果风镜像） */
+   for(var s8=0;s8<32;s8++){column(W/2-(s8*10+5),d[s8*2]/255*H,H,-1,11,3.4);column(W/2+(s8*10+5),d[s8*2]/255*H,H,-1,11,3.4);}
+  }else if(mode===10){ /* WMP经典条形流光 */
+   for(var w1=0;w1<64;w1++){var vh=d[w1]/255*H;ctx.globalAlpha=.85;ctx.fillStyle='hsl('+(190+w1*2)+',95%,'+(45+d[w1]/8)+'%)';ctx.fillRect(w1*10+2,H-vh,6,vh);ctx.globalAlpha=1;dot(w1*10+5,H-vh-3,2.6,80);}
+  }else if(mode===11){ /* WMP波形示波 */
+   ctx.beginPath();for(var w2=0;w2<64;w2++){var wy=H/2-(d[w2]-110)/255*H*.9;if(w2===0)ctx.moveTo(5,wy);else ctx.lineTo(w2*10+5,wy);}ctx.strokeStyle='hsl(150,95%,65%)';ctx.lineWidth=2.4;ctx.shadowBlur=12;ctx.shadowColor='#34d399';ctx.stroke();ctx.shadowBlur=0;
+   for(var w2b=0;w2b<64;w2b+=2)dot(w2b*10+5,H/2-(d[w2b]-110)/255*H*.9,2.2,75,.8);
+  }else if(mode===12){ /* WMP海洋雾气 */
+   for(var w3=0;w3<64;w3++){var vg3=d[w3]/255;for(var q3=0;q3<4;q3++){var ph3=((nowMs/1600)+(w3*0.09)+(q3*0.25))%1;dot(w3*10+5+Math.sin(ph3*5+w3)*8,H-ph3*vg3*H,4.5-ph3*2,62-ph3*18,(1-ph3)*(.2+vg3*.7));}}
+  }else{ /* mode 9 粒子轨道+中心律动 */
+   var pulse=14+level/255*30;dot(W/2,H/2,pulse*.55,72);ctx.globalAlpha=.75;ctx.strokeStyle='hsl('+hue+',95%,65%)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,H/2,pulse,0,7);ctx.stroke();ctx.globalAlpha=1;
+   for(var o=0;o<64;o++){var ao=o/64*Math.PI*2+nowMs/2400,ro=34+d[o]/255*36;dot(W/2+Math.cos(ao)*ro*2.2,H/2+Math.sin(ao)*ro*.78,3,66);}
+  }
+  ctx.restore();
+  /* AE粒子消散:流光拖尾辉光汇聚爆发 */
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(var ae=0;ae<46;ae++){var seed=ae*37.7,ph=((nowMs/2600)+(ae*0.618))%1;
+   var tx=W/2+Math.cos(seed)*(40+beatSmooth*190),ty=H/2+Math.sin(seed*1.3)*(14+beatSmooth*44);
+   var sx=(seed*53)%W,sy=H-((seed*29)%H);
+   var ax=sx+(tx-sx)*(ph<.55?ph/.55:1),ay=sy+(ty-sy)*(ph<.55?ph/.55:1);
+   if(ph>=.55){var dp=(ph-.55)/.45;ax=tx+Math.cos(seed+dp*3)*dp*(30+beatSmooth*130);ay=ty-Math.sin(dp*2.4)*dp*46+dp*dp*22;}
+   var ar=Math.max(.6,(1-Math.abs(ph-.55))*3.4*(0.5+beatSmooth));
+   ctx.globalAlpha=.16+.6*(1-Math.abs(ph-.55));ctx.fillStyle='hsl('+((hue+ae*3)%360)+',100%,72%)';
+   ctx.shadowBlur=10;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(ax,ay,ar,0,7);ctx.fill();
+   ctx.globalAlpha*=.35;ctx.beginPath();ctx.arc(ax-(tx-sx)*.012,ay+3,ar*.6,0,7);ctx.fill();}
   ctx.restore();}
  if(playing){
   var now2=Date.now();
@@ -1272,6 +1339,42 @@ function draw(ts){requestAnimationFrame(draw);
  }
 }
 draw();
+
+/* ---- v75: 战歌固定收藏/图标排/顺序随机循环/打开自动播/三按钮吸附 ---- */
+window.__playMode=0;
+function loadFavs(){try{return JSON.parse(localStorage.getItem('bingeFavs')||'[]')}catch(e){return[]}}
+function saveFavs(f){try{localStorage.setItem('bingeFavs',JSON.stringify(f))}catch(e){}}
+function warSong(){return songs.find(function(x){return x.war})||null}
+function ensureWarFav(){var w=warSong();if(!w)return;var f=loadFavs();if(!f.some(function(x){return x.war})){f.unshift({id:w.id,title:'斌哥专用战歌',artist:'斌哥',war:1});saveFavs(f);}renderFavs();}
+function renderFavs(){var box=$('#favList');if(!box)return;var f=loadFavs();
+ box.innerHTML=f.length?f.map(function(x,i){return '<div data-f="'+i+'"><span>'+(x.war?'🔥 ':'')+esc(x.title)+' - '+esc(x.artist||'')+'</span>'+(x.war?'<span>固定</span>':'<span class="favDel" data-del="'+i+'">删除</span>')+'</div>'}).join(''):'<div>暂无收藏，点爱心收藏当前歌曲</div>';
+ var cur=songs[playingIdx];var fb=$('#mFav');if(fb)fb.textContent=(cur&&(cur.war||f.some(function(x){return x.id&&cur.id&&x.id===cur.id})))?'❤️':'🤍';}
+var _ft=$('#favToggle');if(_ft)_ft.onclick=function(){var box=$('#favList');var open=box.style.display==='none';box.style.display=open?'block':'none';this.textContent='❤️ 我的收藏 '+(open?'▾':'▸');if(open)renderFavs();};
+var _fl=$('#favList');if(_fl)_fl.addEventListener('click',function(e){var del=e.target.closest('[data-del]');var f=loadFavs();
+ if(del){var x=f[+del.dataset.del];if(x&&x.war)return;f.splice(+del.dataset.del,1);saveFavs(f);renderFavs();return;}
+ var d=e.target.closest('div[data-f]');if(!d)return;var it=f[+d.dataset.f];if(!it||!it.id)return;
+ var ex=songs.findIndex(function(y){return y.id===it.id});
+ if(ex>=0)playSong(ex);else{songs=[{id:it.id,title:it.title,artist:it.artist,war:it.war}].concat(songs).slice(0,50);page=0;playSong(0);}});
+var _mf=$('#mFav');if(_mf)_mf.onclick=function(){this.classList.add('flashDim');var cur=songs[playingIdx];if(!cur)return;
+ if(cur.war){ensureWarFav();return;} /* 战歌取消收藏也默认保留 */
+ var f=loadFavs();var i=f.findIndex(function(x){return x.id&&cur.id&&x.id===cur.id});
+ if(i>=0)f.splice(i,1);else f.unshift({id:cur.id||'',title:cur.title,artist:cur.artist||'',local:cur.local?1:0});
+ saveFavs(f);renderFavs();};
+var _ps=$('#mPrevSong');if(_ps)_ps.onclick=function(){this.classList.add('flashDim');if(songs.length)playSong((playingIdx-1+songs.length)%songs.length);};
+var _ns=$('#mNextSong');if(_ns)_ns.onclick=function(){this.classList.add('flashDim');if(songs.length)playSong((playingIdx+1)%songs.length);};
+var _sh=$('#mShuffle');if(_sh)_sh.onclick=function(){this.classList.add('flashDim');window.__playMode=1;var mb2=$('#mMode');if(mb2)mb2.textContent='🔀';if(songs.length)playSong(Math.floor(Math.random()*songs.length));};
+var _md=$('#mMode');if(_md)_md.onclick=function(){this.classList.add('flashDim');window.__playMode=((window.__playMode||0)+1)%3;this.textContent=['🔁','🔀','🔂'][window.__playMode];this.title=['顺序播放','随机播放','单曲循环'][window.__playMode];};
+var _origRender=renderSongs;renderSongs=function(){_origRender();ensureWarFav();};
+/* 打开程序自动播战歌:先自动试,浏览器拦截则首次点击任意处立即播 */
+playerOpened=true;loadDefaultDJ();
+var _unlock=function(){if(audio.paused&&songs.length){if(playingIdx>=0&&audio.src)audio.play().catch(function(){});else playSong(0);}document.removeEventListener('pointerdown',_unlock,true);};
+document.addEventListener('pointerdown',_unlock,true);
+/* 三磁吸按钮5秒吸附只露20% */
+[['#musicFab'],['#aiAskBtn']].forEach(function(sel){var el=$(sel[0]);if(!el)return;var t=null;
+ function arm(){clearTimeout(t);t=setTimeout(function(){el.classList.add('tucked')},5000);}
+ el.addEventListener('pointerdown',function(){el.classList.remove('tucked');arm();});arm();});
+renderFavs();
+
 })();
 </script>
 </body></html>
