@@ -1515,7 +1515,7 @@ setInterval(function(){
  var d=audio.duration||0,c=audio.currentTime||0;
  fill.style.width=(d?Math.min(100,c/d*100):0)+'%';
  t.textContent=fmt(c)+' / '+fmt(d);
- var qp=bar.querySelector('#qPlay');if(qp)qp.textContent=audio.paused?'▶':'⏸';
+ var qp=bar.querySelector('#qPlay');if(qp)qp.textContent=audio.paused?'▶播放':'⏸暂停';
  /* lyric hide when no song */
  var lb=$('#lyricBox'),ns=$('#nowSong');
  if(lb){var noSong=!audio.src||(ns&&/未播放/.test(ns.textContent));lb.classList.toggle('noSong',!!noSong);}
@@ -1556,6 +1556,115 @@ var mo=new MutationObserver(function(muts){
 });
 mo.observe(document.body,{childList:true,subtree:true,characterData:true});
 walk(document.body);
+})();
+</script>
+
+<!-- align v81 1:1 with mobile: banner/quick/risk/search/auth -->
+<style>
+body{background:#040918!important;color:#e8ecf1!important;padding:0 12px 176px!important}
+.banner{top:0!important;margin:8px 0 4px!important;padding:8px 12px!important;border-radius:12px!important;border:1px solid rgba(255,176,58,.7)!important;background:linear-gradient(180deg,#330600,#7a1800 55%,#9c2c00)!important;box-shadow:0 4px 18px rgba(255,110,0,.45)!important}
+.banner::after{display:none!important}
+.banner .bolt,.banner .corner{display:none!important}
+#fire{display:none!important}
+#bannerSpec{opacity:.5!important;z-index:1!important;transform:scaleY(.6);transform-origin:bottom}
+#refreshTip{display:none!important}
+#refreshTip.on{display:block!important}
+.banner .inner{display:flex!important;flex-direction:column!important;gap:6px!important;z-index:5!important}
+.banner .inner>*{margin:0!important;line-height:1.15!important}
+.banner .jumpChar{line-height:1!important}
+.banner .risk{font-size:clamp(9.5px,2.7vw,14px)!important;line-height:1.25!important;color:#ffd700!important}
+.banner .risk span{animation:none!important;transform:none!important}
+.banner h1{font-size:clamp(19px,5.6vw,56px)!important;line-height:1!important;letter-spacing:.04em!important;color:#ffd700!important}
+.banner h1 .jumpChar.emoji{font-size:.75em!important;vertical-align:.08em!important;margin:0 3px!important}
+.banner .clock{font-size:clamp(15px,4.9vw,20px)!important;line-height:1.2!important;color:#ffd700!important}
+.banner .contact{padding:0!important}
+#findBingeBtn{font-size:clamp(14px,3.8vw,20px)!important;padding:2px 6px!important;color:#ffd700!important}
+#quickHint{font-size:clamp(9px,2.5vw,11px)!important;color:#ffd700!important;letter-spacing:0!important;margin-top:2px!important}
+#quickHint.dim{opacity:.45!important}
+.bannerChar{height:auto!important;width:clamp(54px,14.5vw,82px)!important;bottom:2px!important;z-index:4!important}
+#charBinge{left:3px!important}#charXinyi{right:3px!important}
+#quickWrap{position:sticky;z-index:39;margin:2px 0 8px;background:transparent}
+#quickBar{display:flex!important;gap:6px!important;margin:0!important;align-items:stretch!important}
+#quickBar button{flex:1 1 0!important;padding:8px 2px!important;font-size:13px!important;font-weight:900!important;color:#241a04!important;background:linear-gradient(180deg,#fff3b0,#ffd700 45%,#f0b90b 75%,#b97e00)!important;border:2px solid #ffe680!important;border-radius:999px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 3px 0 #7a5200,0 6px 12px rgba(0,0,0,.5)!important;white-space:nowrap!important}
+#quickBar button:active{transform:translateY(2px)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 1px 0 #7a5200!important}
+#quickBar #qSong{flex:1.15 1 0!important;font-size:11px!important;display:flex;align-items:center;justify-content:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:800;color:#ffe9a8;padding:0 2px}
+#quickBar #qExpand{flex:1 1 0!important;font-size:13px!important}
+body.quickIdle #quickBar{display:none!important}
+#idleLine{display:none;margin:14px 2px 4px!important}
+body.quickIdle #idleLine{display:block!important}
+#idleLine .t2{position:absolute;left:2px;top:-16px;font-size:10px;color:#ffe9a8;text-shadow:1px 1px 0 #000}
+#riskBox{display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:10px 8px;border-radius:16px;border:1px solid rgba(255,45,85,.8);background:linear-gradient(180deg,#2a060d,#17030a);box-shadow:0 0 14px rgba(255,45,85,.35);animation:riskPulse 1.6s ease-in-out infinite}
+@keyframes riskPulse{0%,100%{border-color:rgba(255,45,85,.45)}50%{border-color:rgba(255,45,85,1)}}
+#riskBox .warn{font-size:40px;line-height:1;flex:0 0 auto}
+#riskBox .dtxt{flex:1;text-align:center;color:#ff2d55;font-size:13px;font-weight:800;line-height:1.5}
+.searchCard{margin:8px 0 0;padding:10px;border-radius:16px;border:1px solid #1d3358;background:#0a1428}
+.searchCard .search{margin:0!important;gap:6px!important}
+.searchCard .search input{border-radius:8px!important;border:1px solid #1d3358!important;background:#101d38!important;padding:8px 12px!important;font-size:14px!important}
+.searchCard #qs{background:#f0b90b!important;color:#111!important;font-size:14px!important;font-weight:900!important;padding:8px 14px!important;border-radius:8px!important;white-space:nowrap}
+.searchCard .searchHint{margin:4px 0 0!important;font-size:12px!important;font-weight:700;color:#ffd60a!important;line-height:1.6!important}
+.searchCard .chips{margin:4px 0 0!important;gap:4px!important}
+.searchCard .chips span{font-size:12px!important;color:#e8ecf1!important}
+.searchCard .chips button{min-height:36px;padding:4px 10px!important;font-size:12px!important;font-weight:800;border-radius:999px!important;background:#101d38!important;color:#fff!important;border:1px solid #1d3358!important}
+#authBox{margin:12px 0!important;padding:12px 20px!important;border:1px solid #f0b90b!important;border-radius:16px!important;background:#0a1428!important;box-shadow:none!important}
+#authBox h2{font-size:18px!important;color:#f0b90b!important;text-shadow:none!important;margin:2px 0 6px!important}
+#authBox .meta{font-size:12px!important;color:#8b94a5!important;line-height:1.6}
+#authBox .authForm{display:flex;flex-direction:column;gap:8px;max-width:384px;margin:10px auto 0}
+#authBox input{width:100%!important;padding:8px!important;font-size:15px!important;letter-spacing:0!important;border-radius:8px!important;border:1px solid #1d3358!important;background:#101d38!important}
+#authBox button{width:100%;height:35px;padding:0!important;margin:0!important;background:#f0b90b!important;color:#111!important;font-size:15px!important;font-weight:900;border-radius:8px!important}
+.panel,.countbar{border-color:#1d3358!important;background:#0a1428!important}
+.tabs{gap:6px!important}
+.tabs button{border-radius:12px!important;padding:8px 1px!important}
+</style>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var banner=$('#banner'),bar=$('#quickBar'),line=$('#idleLine');
+if(banner&&bar&&line){
+ var wrap=document.createElement('div');wrap.id='quickWrap';
+ banner.after(wrap);wrap.appendChild(bar);wrap.appendChild(line);
+ var prev=bar.querySelector('#qPrev'),play=bar.querySelector('#qPlay'),next=bar.querySelector('#qNext'),exp=bar.querySelector('#qExpand');
+ if(prev)prev.textContent='⏮上一首';
+ if(next)next.textContent='下一首⏭';
+ if(exp)exp.textContent='🎵展开';
+ if(play)play.textContent='▶播放';
+ var song=document.createElement('span');song.id='qSong';song.textContent='🎵斌哥专用战歌';
+ if(exp)bar.insertBefore(song,exp);
+ var t2=document.createElement('span');t2.className='t2';t2.textContent='0:00';line.appendChild(t2);
+ function sync(){
+  wrap.style.top=(banner.offsetHeight+12)+'px';
+  var ns=$('#nowSong');
+  if(ns&&ns.textContent&&!/未播放|失败|点换|加载/.test(ns.textContent))song.textContent='🎵'+ns.textContent.replace(/^🎵/,'');
+  var a=$('#mAudio');
+  if(play&&a)play.textContent=a.paused?'▶播放':'⏸暂停';
+  var t=line.querySelector('.t');
+  if(t&&a){var c=a.currentTime||0;t2.textContent=Math.floor(c/60)+':'+('0'+Math.floor(c%60)).slice(-2);}
+ }
+ sync();setInterval(sync,800);window.addEventListener('resize',sync);
+ var risk=document.createElement('div');risk.id='riskBox';
+ risk.innerHTML='<span class="warn">⚠️</span><span class="dtxt">%是模型评分，不构成买卖建议，<br>不是保证拉升/高开，买卖前再确认。<br>只是辅助工具，一切后果自己承担。</span><span class="warn">⚠️</span>';
+ wrap.after(risk);
+}
+var fb=$('#findBingeBtn');
+if(fb&&fb.textContent.indexOf('✨')>=0)fb.textContent='👉👉点这里找斌哥👈👈';
+var hint=$('#quickHint');
+if(hint)hint.textContent='👇点击播放进度条可打开播放器👇';
+var search=document.querySelector('.search'),sh=document.querySelector('.searchHint'),hot=$('#hotChips'),hist=$('#histChips'),tip=$('#searchTip');
+if(search&&sh&&hot){
+ var card=document.createElement('div');card.className='searchCard';
+ search.before(card);card.appendChild(search);card.appendChild(sh);card.appendChild(hot);
+ if(hist)card.appendChild(hist);if(tip)card.appendChild(tip);
+}
+var q=$('#q');if(q)q.placeholder='🔍 搜任何东西：茅台/00700/AAPL/半导体/螺纹钢/gzmt';
+var qs=$('#qs');if(qs)qs.textContent='自动搜寻';
+var auth=$('#authBox');
+if(auth){
+ var h=auth.querySelector('h2');if(h)h.textContent='🔐收费授权使用';
+ var btn=auth.querySelector('button');if(btn)btn.textContent='验证开通';
+ var inp=$('#authCode');
+ if(inp&&btn&&inp.parentNode!==btn.parentNode){/* already same parent */}
+ if(inp&&btn){var form=document.createElement('div');form.className='authForm';
+  inp.parentNode.insertBefore(form,inp);form.appendChild(inp);form.appendChild(btn);}
+}
 })();
 </script>
 
