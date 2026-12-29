@@ -41,7 +41,7 @@ button.on{background:#00c8f0;color:#00131a}.sub{display:grid;grid-template-colum
 select{background:#121a33;color:#fff;border:1px solid #33406b;border-radius:10px;padding:9px}
 .sortbar{display:flex;gap:6px;padding:0 8px;flex-wrap:wrap}.sortbar button{font-size:13px;padding:8px 12px}.sortbar button.on{background:#ffc400;color:#1a1200}
 
-.contact{display:inline-block;background:rgba(60,10,0,.72);border-radius:999px;padding:5px 18px;margin-top:4px;box-shadow:inset 0 0 0 1px #ffaa3344}
+.contact{display:inline-flex;align-items:center;gap:8px;background:transparent;border-radius:0;padding:5px 2px;margin-top:4px;box-shadow:none}.copywx{background:#ffc400;color:#1a1200;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:900;box-shadow:0 2px 10px #0008}
 .corner{position:absolute;width:22px;height:22px;z-index:3;pointer-events:none;border-color:#ffcf5a;border-style:solid;border-width:0}
 .corner.tl{top:6px;left:6px;border-top-width:3px;border-left-width:3px;border-top-left-radius:14px}
 .corner.tr{top:6px;right:6px;border-top-width:3px;border-right-width:3px;border-top-right-radius:14px}
@@ -57,7 +57,7 @@ select{background:#121a33;color:#fff;border:1px solid #33406b;border-radius:10px
 <svg class="bolt top" viewBox="0 0 1000 14" preserveAspectRatio="none"><polyline points="0,7 120,2 180,11 320,3 390,12 540,2 610,11 760,3 830,12 1000,5" fill="none" stroke="#ffe600" stroke-width="3"/><polyline points="0,9 150,5 260,12 430,4 560,12 720,5 880,12 1000,7" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
 <svg class="bolt bot" viewBox="0 0 1000 14" preserveAspectRatio="none"><polyline points="0,7 120,2 180,11 320,3 390,12 540,2 610,11 760,3 830,12 1000,5" fill="none" stroke="#ffe600" stroke-width="3"/><polyline points="0,9 150,5 260,12 430,4 560,12 720,5 880,12 1000,7" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
 <div class="inner"><div class="risk"><span>辅助工具仅供参考 · 投资有风险 · 使用本工具一切后果自己承担 · 信号%是模型评分不是保证</span></div>
-<h1>❤️‍🔥斌哥专属A股量化指标系统❤️‍🔥</h1><div class="contact">有问题联系斌哥🌎4552277微信</div></div></div>
+<h1>❤️‍🔥斌哥专属A股量化指标系统❤️‍🔥</h1><div class="contact"><span>有问题联系斌哥🌎4552277微信</span><button class="copywx" onclick="cp('4552277',this)">📋复制</button></div></div></div>
 <div class="panel"><div class="bar"><div class="tabs" id="tabs">
 <button data-t="bond" class="on">💎可转债<span class="cnt" id="cnt-bond">提取中…</span></button><button data-t="stock">📈股票<span class="cnt" id="cnt-stock">提取中…</span></button><button data-t="etf">🔄ETF<br>T+0/T+1<span class="cnt" id="cnt-etf">提取中…</span></button><button data-t="gold">🥇黄金<br>股+ETF<span class="cnt" id="cnt-gold">提取中…</span></button></div>
 <div class="sub" id="etfsub" style="display:none"><button data-e="t0" class="on">ETF T+0<span class="cnt" id="cnt-etf-t0">-</span></button><button data-e="t1">ETF T+1<span class="cnt" id="cnt-etf-t1">-</span></button><button data-e="all">全部ETF<span class="cnt" id="cnt-etf-all">-</span></button></div>
