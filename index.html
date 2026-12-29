@@ -22,11 +22,11 @@ button.on{background:#00c8f0;color:#00131a}.sub{display:grid;grid-template-colum
 .meta{font-size:12px;color:#aebadd;line-height:1.55}.sig{font-size:13px;font-weight:800}
 .badge{display:inline-block;padding:1px 7px;border-radius:8px;font-size:11px;font-weight:800}
 .rl{background:#14532d;color:#86efac}.rm{background:#713f12;color:#fde68a}.rh{background:#7f1d1d;color:#fca5a5}
-.adds{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.adds button{padding:7px 2px;font-size:12px;background:#24315c}
+.adds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:6px}.adds button{padding:7px 1px;font-size:12px;background:#24315c}.adds button.detailBtn{background:#ffc400;color:#1a1200;font-weight:900}
 .adds button.on{background:#ffc400;color:#1a1200}
-.row{display:flex;justify-content:space-between;align-items:center;background:#151e38;border:1px solid #27335c;border-radius:12px;padding:10px;margin:0 8px 6px;gap:8px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:#151e38;border:1px solid #27335c;border-radius:12px;padding:10px;margin:0 8px 6px;gap:6px 8px}.rowmeta{flex-basis:100%;font-size:12px;color:#aebadd;line-height:1.6}.row .adds{flex-basis:100%}
 .row .nm{flex:1}.row .pct{font-size:18px}.row .pr{font-weight:800;min-width:64px;text-align:right}
-.row .adds{margin:0;width:118px}
+
 #fab{position:fixed;right:10px;bottom:90px;z-index:200;background:#ffc400;color:#1a1200;border-radius:999px;padding:12px 16px;font-weight:900;box-shadow:0 4px 16px #000;touch-action:none;transition:transform .35s,left .35s}
 #modal{display:none;position:fixed;inset:0;background:#000c;z-index:150;overflow:auto}#modal .box{background:#151e38;margin:10% 14px;border-radius:16px;padding:16px;line-height:1.8}
 select{background:#121a33;color:#fff;border:1px solid #33406b;border-radius:10px;padding:9px}
@@ -126,14 +126,19 @@ function cur(){let l=data[tab].slice();
    return (k=="premium"||k=="risk")?(sortDir=="desc"?va-vb:vb-va):(sortDir=="desc"?vb-va:va-vb)})}};
  l=(B[board]||B.all)();return board=="all"?l:l.slice(0,60)}
 function fmtAmt(a){return a>=1e8?(a/1e8).toFixed(2)+"亿":(a/1e4).toFixed(0)+"万"}
-function adds(x){return '<div class="adds"><button class="'+(watch.includes(x.code)?"on":"")+'" onclick="togW(\''+x.code+'\')">'+(watch.includes(x.code)?"⭐已自选":"☆加入自选")+'</button><button class="'+(holds.includes(x.code)?"on":"")+'" onclick="togH(\''+x.code+'\')">'+(holds.includes(x.code)?"💰已持仓":"💰加入持仓")+'</button></div>'}
+function pred(x){return '<span class="sig" style="color:#ff453a">买入信号 '+x.buy+'%</span> <span class="sig" style="color:#30d158">卖出信号 '+x.sell+'%</span><br>'
+ +'🌄隔天高开 '+x.openPct+'% · 下跌 '+x.downPct+'%<br>🚀拉升概率 '+x.pull+'%（开盘/午盘/尾盘）· 5分钟涨速 '+x.speed.toFixed(2)+'%<br>'
+ +'⚡资金异动抢筹分 '+x.flow.toFixed(0)+' · 成交 '+fmtAmt(x.amount)+'<br>'
+ +(x.premium!=null?('溢价率 '+x.premium.toFixed(2)+'%'+(x.premium<0?'（负溢价）':x.premium<10?'（低溢价）':'')+'<br>'):"")
+ +'风险 <span class="badge '+x.risk[1]+'">'+x.risk[0]+'</span>'+(x.riskN>=2?' 🔴高风险':'')+'<br>'}
+function adds(x){return '<div class="adds"><button class="detailBtn" onclick="detail(\''+x.code+'\')">👁查看详情</button><button class="'+(watch.includes(x.code)?"on":"")+'" onclick="togW(\''+x.code+'\')">'+(watch.includes(x.code)?"⭐已自选":"☆加入自选")+'</button><button class="'+(holds.includes(x.code)?"on":"")+'" onclick="togH(\''+x.code+'\')">'+(holds.includes(x.code)?"💰已持仓":"💰加入持仓")+'</button></div>'}
 function render(){$("#hn").textContent=holds.length;$("#wn").textContent=watch.length;
  document.querySelectorAll("#boards button").forEach(b=>b.classList.toggle("on",b.dataset.b==board));
  if(board=="market"){$("#list").innerHTML='<div class="grid">'+["bond","stock","etf","gold"].map(t=>{const l=data[t],up=l.filter(x=>x.pct>0).length,dn=l.filter(x=>x.pct<0).length;
-  return '<div class="card"><div class="nm">'+({bond:"可转债",stock:"股票",etf:"ETF",gold:"黄金"})[t]+'</div><div class="meta">涨 '+up+' · 跌 '+dn+'<br>领涨 '+(l.slice().sort((a,b)=>b.pct-a.pct)[0]?.name||"-")+'<br>成交 '+fmtAmt(l.reduce((s,x)=>s+x.amount,0))+'</div></div>'}).join("")+'</div>';return}
+  const lead=l.slice().sort((a,b)=>b.pct-a.pct)[0];return '<div class="card"><div class="nm">'+({bond:"可转债",stock:"股票",etf:"ETF",gold:"黄金"})[t]+'</div><div class="meta">涨 '+up+' · 跌 '+dn+'<br>领涨 '+(lead?lead.name+" "+lead.pct.toFixed(2)+"%":"-")+'<br>成交 '+fmtAmt(l.reduce((s,x)=>s+x.amount,0))+'<br>资金异动最强 '+(l.slice().sort((a,b)=>b.flow-a.flow)[0]?.name||"-")+'</div>'+(lead?adds(lead):"")+'</div>'}).join("")+'</div>';return}
  const l=cur();
  if(board=="all"&&!query){$("#list").innerHTML=l.length?l.map(x=>{const cls=x.pct>0?"up":x.pct<0?"dn":"flat";
-   return '<div class="row"><div class="nm" onclick="detail(\''+x.code+'\')">'+((x.riskN>=2)?"🔴":"")+x.name+'</div><div class="pct '+cls+'">'+(x.pct>=0?"+":"")+x.pct.toFixed(2)+'%</div><div class="pr">'+x.price+'</div>'+adds(x)+'</div>'}).join("")
+   return '<div class="row"><div class="nm" onclick="detail(\''+x.code+'\')">'+((x.riskN>=2)?"🔴":"")+x.name+'</div><div class="pct '+cls+'">'+(x.pct>=0?"+":"")+x.pct.toFixed(2)+'%</div><div class="pr">'+x.price+'</div><div class="rowmeta">'+pred(x)+(x.stockName?('正股 '+x.stockName+' '+(x.stockPct!=null?(x.stockPct>=0?"+":"")+x.stockPct.toFixed(2)+"%":"")+'<br>'):"")+'</div>'+adds(x)+'</div>'}).join("")
   :'<div class="meta" style="padding:16px">暂无数据，点刷新</div>';return}
  $("#list").innerHTML='<div class="grid">'+(l.length?l.map(x=>{const cls=x.pct>0?"up":x.pct<0?"dn":"flat";
   return '<div class="card '+(x.risk[0]=="极高"?"hi":"")+'">'
@@ -142,9 +147,7 @@ function render(){$("#hn").textContent=holds.length;$("#wn").textContent=watch.l
   +'<div class="pct '+cls+'">'+(x.pct>=0?"+":"")+x.pct.toFixed(2)+'%</div>'
   +'<div class="meta">现价 '+x.price+' · 成交 '+fmtAmt(x.amount)+'<br>'
   +(x.stockName?('正股 '+x.stockName+' '+(x.stockPct!=null?(x.stockPct>=0?"+":"")+x.stockPct.toFixed(2)+"%":"")+'<br>溢价率 '+(x.premium!=null?x.premium.toFixed(2)+"%":"-")+'<br>'):"")
-  +'<span class="sig" style="color:#ff453a">买入信号 '+x.buy+'%</span> <span class="sig" style="color:#30d158">卖出 '+x.sell+'%</span><br>'
-  +'隔天高开 '+x.openPct+'% · 下跌 '+x.downPct+'%<br>拉升概率 '+x.pull+'% · 5分钟涨速 '+x.speed.toFixed(2)+'%<br>'
-  +'风险 <span class="badge '+x.risk[1]+'">'+x.risk[0]+'</span> 资金异动分 '+x.flow.toFixed(0)+'<br>'
+  +pred(x)
   +(board=="fast"?('<b>买入点 '+x.price+'</b> · 卖出点 '+(x.price*1.03).toFixed(3)+'<br>止损 '+(x.price*0.98).toFixed(3)+' · 15分钟不涨卖<br>'):"")
   +'</div>'+adds(x)+'</div>'}).join("")
  :'<div class="meta" style="padding:16px">'+(board=="hold"?"持仓默认0，点「加入持仓」自己添加":board=="watch"?"自选默认0，点「加入自选」自己添加":"暂无数据，点刷新")+'</div>')+'</div>'}
@@ -154,8 +157,10 @@ function togH(c){holds=holds.includes(c)?holds.filter(x=>x!=c):holds.concat([c])
 function detail(c){let x=null;for(const t in data){x=data[t].find(y=>y.code==c);if(x)break}if(!x)return;
  $("#mbox").innerHTML='<b style="font-size:20px">'+x.name+' '+x.code+'</b><br>现价 '+x.price+' 涨幅 '+x.pct.toFixed(2)+'% · 开 '+x.open+' 高 '+x.high+' 低 '+x.low+'<br>'
  +(x.stockName?('正股 '+x.stockName+' '+x.stockCode+' 现价 '+(x.stockPrice||"-")+' 涨幅 '+(x.stockPct!=null?x.stockPct.toFixed(2)+"%":"-")+'<br>溢价率 '+(x.premium!=null?x.premium.toFixed(2)+"%":"-")+'<br>'):"")
- +'买入信号 '+x.buy+'% · 卖出信号 '+x.sell+'%<br>买入点 '+x.price+' · 卖出点+3% '+(x.price*1.03).toFixed(3)+' · 止损-2% '+(x.price*0.98).toFixed(3)+'<br>'
- +'隔天高开 '+x.openPct+'% · 下跌 '+x.downPct+'% · 拉升概率 '+x.pull+'%<br>风险 '+x.risk[0]+' · 成交 '+fmtAmt(x.amount)+' · 资金异动分 '+x.flow.toFixed(0)+'<br>'
+ +pred(x)
+ +'快买快卖：买入点 '+x.price+' · 卖出点+3% '+(x.price*1.03).toFixed(3)+' · 止损-2% '+(x.price*0.98).toFixed(3)+' · 15分钟不涨卖<br>'
+ +'上涨概率 '+x.buy+'% · 妖榜活跃度 '+fmtAmt(x.amount*(1+Math.abs(x.pct)/10))+' · 成交量/人气 '+fmtAmt(x.amount)+'<br>'
+ +'集合竞价参考量 '+fmtAmt(x.amount)+' · 资金异动抢筹分 '+x.flow.toFixed(0)+'<br>'
  +'<button style="width:100%;margin-top:8px" onclick="cp(\''+x.code+'\',this)">📋复制代码 '+x.code+'</button>'+adds(x)
  +'<button style="width:100%;margin-top:10px;background:#ffc400;color:#000" onclick="document.querySelector(\'#modal\').style.display=\'none\'">关闭</button>';
  $("#modal").style.display="block"}
