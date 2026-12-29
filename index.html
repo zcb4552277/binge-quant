@@ -655,6 +655,9 @@ async function loadChart(code,mode,selDay){const box=document.getElementById("ch
   +'<button class="reloadBtn" onclick="event.stopPropagation();loadChart(\''+code+'\',\''+mode+'\')">↻ 重新提取数据</button></div>';
  }}
 function maArr(rows,n){return rows.map((r,i)=>i<n-1?null:rows.slice(i-n+1,i+1).reduce((s,a)=>s+a.close,0)/n)}
+function chartFrac(c,e){const r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;const w=c.closest(".kwrap");
+ if(w&&w.classList.contains("landscape")&&matchMedia("(orientation:portrait)").matches)return (p.clientY-r.top)/r.height;
+ return (p.clientX-r.left)/r.width}
 function drawK(code){const st=chartState[code],box=document.getElementById("chart-"+code);if(!st||!box)return;
  const rows=st.rows,show=st.show||60,view=rows.slice(-show),off=rows.length-view.length;
  const sel=Math.max(off,Math.min(st.sel,rows.length-1));st.sel=sel;const a=rows[sel];
@@ -683,8 +686,8 @@ function drawK(code){const st=chartState[code],box=document.getElementById("char
   view.forEach((r,i)=>{const v=mas[n][off+i];if(v==null)return;const cx=padL+bw*i+bw/2;if(!started){g.moveTo(cx,Y(v));started=true}else g.lineTo(cx,Y(v))});g.stroke();g.lineWidth=1});
  const sx=padL+bw*(sel-off)+bw/2;g.strokeStyle="#ffd60a";g.setLineDash([6,5]);g.beginPath();g.moveTo(sx,padT);g.lineTo(sx,H-24);g.stroke();g.setLineDash([]);
  g.fillStyle="#9fb0d8";g.fillText(view[0].day,padL,H-4);const ld=view[view.length-1].day;g.fillText(ld,W-padR-g.measureText(ld).width,H-4);
- const pick=e=>{const r=c.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
-  const i=Math.max(0,Math.min(view.length-1,Math.floor(cx/r.width*W/bw)));st.sel=off+i;drawK(code)};
+ const pick=e=>{const f=chartFrac(c,e);
+  const i=Math.max(0,Math.min(view.length-1,Math.floor(f*W/bw)));st.sel=off+i;drawK(code)};
  c.onpointerdown=c.onpointermove=e=>{if(e.type=="pointermove"&&!e.buttons)return;e.preventDefault();pick(e)};attachZoom(c,code);
 }
 function drawMinute(code){const st=chartState[code],box=document.getElementById("chart-"+code);if(!st||!box)return;
@@ -709,8 +712,8 @@ function drawMinute(code){const st=chartState[code],box=document.getElementById(
  const sx=X(sel-v0);g.strokeStyle="#ffd60a";g.setLineDash([6,5]);g.beginPath();g.moveTo(sx,padT);g.lineTo(sx,H-24);g.stroke();
  g.beginPath();g.moveTo(padL,Y(a.price));g.lineTo(W-padR,Y(a.price));g.stroke();g.setLineDash([]);
  g.fillStyle="#9fb0d8";["09:30","10:30","11:30/13:00","14:00","15:00"].forEach((t,i)=>g.fillText(t,padL+(W-padL-padR)*i/4-24,H-4));
- const pick=e=>{const r=c.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
-  st.sel=v0+Math.max(0,Math.min(rows.length-1,Math.round(cx/r.width*W/(W-padL-padR)*(rows.length-1))));drawMinute(code)};
+ const pick=e=>{const f=chartFrac(c,e);
+  st.sel=v0+Math.max(0,Math.min(rows.length-1,Math.round(f*W/(W-padL-padR)*(rows.length-1))));drawMinute(code)};
  c.onpointerdown=c.onpointermove=e=>{if(e.type=="pointermove"&&!e.buttons)return;e.preventDefault();pick(e)};attachZoom(c,code);
 }
 </script></body></html>
