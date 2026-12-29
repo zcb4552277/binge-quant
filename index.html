@@ -51,7 +51,7 @@ select{background:#121a33;color:#fff;border:1px solid #33406b;border-radius:10px
 .desc{font-size:13px;color:#c3cdea;line-height:1.65;padding:10px 4px 2px}
 .search{margin:8px}.cnt{display:block;font-size:12px;font-weight:800;opacity:.85;margin-top:2px}.countbar{margin:8px;padding:10px 12px;background:#151e38;border:1px solid #27335c;border-radius:12px;font-weight:900;color:#ffd60a}
 .banner{transition:padding .25s}.banner.compact{padding:5px 4px 4px}.banner.compact .risk{display:none}.banner.compact h1{font-size:19px;margin:0}.banner.compact .contact{font-size:12px;margin-top:0;padding:1px 2px}.banner.compact .copywx{padding:3px 10px;font-size:12px}
-html{scroll-padding-top:86px}#countbar,.panel{scroll-margin-top:86px}
+html{scroll-padding-top:86px}#countbar,.panel{scroll-margin-top:86px}.panelHead{display:flex;justify-content:flex-end;margin-bottom:8px}.panelToggle{background:#1b2440;color:#ffc400;border:1px solid #ffc40088;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:900}.panel.collapsed .bar{display:none}.panel.collapsed .panelHead{margin-bottom:0}
 </style></head><body>
 <div class="banner" id="banner"><canvas id="fire"></canvas><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
 <svg class="bolt top" viewBox="0 0 1000 14" preserveAspectRatio="none"><polyline points="0,7 120,2 180,11 320,3 390,12 540,2 610,11 760,3 830,12 1000,5" fill="none" stroke="#ffe600" stroke-width="3"/><polyline points="0,9 150,5 260,12 430,4 560,12 720,5 880,12 1000,7" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
@@ -59,7 +59,7 @@ html{scroll-padding-top:86px}#countbar,.panel{scroll-margin-top:86px}
 <div class="inner"><div class="risk"><span>辅助工具仅供参考 · 投资有风险 · 使用本工具一切后果自己承担 · 信号%是模型评分不是保证</span></div>
 <h1>❤️‍🔥斌哥专属A股量化指标系统❤️‍🔥</h1><div class="contact"><span>有问题联系斌哥🌎4552277微信</span><button class="copywx" onclick="cp('4552277',this)">📋复制</button></div></div></div>
 <div class="search"><input id="q" placeholder="搜全市场:可转债/股票/ETF/黄金 名称/代码/拼音首字母"><button id="qs">确认搜索</button></div>
-<div class="panel"><div class="bar"><div class="tabs" id="tabs">
+<div class="panel" id="panel"><div class="panelHead"><button class="panelToggle" id="panelToggle" onclick="togglePanel()">收起 ∧</button></div><div class="bar"><div class="tabs" id="tabs">
 <button data-t="bond" class="on">💎可转债<span class="cnt" id="cnt-bond">提取中…</span></button><button data-t="stock">📈股票<span class="cnt" id="cnt-stock">提取中…</span></button><button data-t="etf" data-e="t0">🔄ETF<br>T+0<span class="cnt" id="cnt-etf-t0">提取中…</span></button><button data-t="etf" data-e="t1">🔄ETF<br>T+1<span class="cnt" id="cnt-etf-t1">提取中…</span></button><button data-t="gold">🥇黄金<br>股+ETF<span class="cnt" id="cnt-gold">提取中…</span></button></div>
 <div class="sub" id="goldsub" style="display:none"><button data-g="all" class="on">全部黄金<span class="cnt" id="cnt-gold-all">-</span></button><button data-g="stock">黄金股<span class="cnt" id="cnt-gold-stock">-</span></button><button data-g="etf">黄金ETF<span class="cnt" id="cnt-gold-etf">-</span></button></div>
 <div class="sub" id="boards">
@@ -252,6 +252,8 @@ function fabUp(){if(!drag)return;const vx=drag.vx,vy=drag.vy;drag=null;
   else setTimeout(fabSnapHide,250)})();
  fabResetIdle()}
 fab.addEventListener("pointerup",fabUp);fab.addEventListener("pointercancel",fabUp);fabResetIdle();
+function togglePanel(){const p=document.getElementById("panel"),b=document.getElementById("panelToggle");p.classList.toggle("collapsed");const c=p.classList.contains("collapsed");b.textContent=c?"展开 ∨":"收起 ∧";try{localStorage.setItem("panelCollapsed",c?"1":"0")}catch(e){}}
+try{if(localStorage.getItem("panelCollapsed")=="1"){document.getElementById("panel").classList.add("collapsed");document.getElementById("panelToggle").textContent="展开 ∨"}}catch(e){}
 addEventListener("scroll",()=>{document.getElementById("banner").classList.toggle("compact",scrollY>30);if(board=="all"&&innerHeight+scrollY>document.body.scrollHeight-800){const tot=cur().length;if(showN<tot){showN+=200;render()}}},{passive:true});
 fromSnap();try{render()}catch(e){$("#list").innerHTML='<div class="meta" style="padding:16px">列表加载中…</div>'}$("#status").textContent="显示"+SNAP.time+"数据，后台自动提取全部…";loadAll();
 setInterval(()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes(),day=d.getDay();
