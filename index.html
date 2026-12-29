@@ -150,7 +150,7 @@ function updateCounts(){const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
  const t0=data.etf.filter(x=>isT0(x.code,x.name)).length;set("#cnt-etf-t0","共 "+t0+" 只"+(fullDone.etf?"":"·提取中"));set("#cnt-etf-t1","共 "+(data.etf.length-t0)+" 只"+(fullDone.etf?"":"·提取中"));
  const ge=data.gold.filter(x=>/ETF/.test(x.name)).length;set("#cnt-gold-all","共 "+data.gold.length+" 只");set("#cnt-gold-stock","共 "+(data.gold.length-ge)+" 只");set("#cnt-gold-etf","共 "+ge+" 只");
  const sub=tab=="etf"?(etf=="t0"?" T+0":etf=="t1"?" T+1":" 全部"):tab=="gold"?(gold=="stock"?" 黄金股":gold=="etf"?" 黄金ETF":" 全部"):"";
- const cb=$("#countbar");if(cb)cb.textContent=query?("🔍全市场搜索「"+query+"」：共 "+cur().length+" 只"):(!catOn?"👆 点上面大分组查看对应全部票，再点一次取消选择":(CAT[tab]+sub+"：共 "+catTotal(tab)+" 只")+(loading?"（自动提取中，数量继续增加）":"")+(board!="all"?" · 当前榜单显示前60只":" · 默认打开全部票"));}
+ const cb=$("#countbar");const _hideStockAll=(tab=="stock"&&board=="all"&&!query);if(cb)cb.style.display=_hideStockAll?"none":"";const _st2=$("#status");if(_st2)_st2.style.display=(_hideStockAll&&!/拉取/.test(_st2.textContent))?"none":"";if(cb)cb.textContent=query?("🔍全市场搜索「"+query+"」：共 "+cur().length+" 只"):(!catOn?"👆 点上面大分组查看对应全部票，再点一次取消选择":(CAT[tab]+sub+"：共 "+catTotal(tab)+" 只")+(loading?"（自动提取中，数量继续增加）":"")+(board!="all"?" · 当前榜单显示前60只":" · 默认打开全部票"));}
 
 function sym(c){return (c[0]=="6"||c[0]=="5"||c[0]=="9"||c.startsWith("11")?"sh":"sz")+c}
 async function nodeT(n,num,page){for(let att=0;att<3;att++){try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),12000);
