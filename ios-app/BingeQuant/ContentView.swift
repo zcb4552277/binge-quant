@@ -2,9 +2,9 @@ import SwiftUI
 import WebKit
 import UIKit
 
-// 斌哥量化监控工具 iOS 壳：WKWebView 加载腾讯云版
-// 网页版更新后 APP 打开即最新，不用重新打包。
-let kHomeURL = URL(string: "http://119.28.186.144/")!
+// 斌哥量化监控工具 iOS 壳：WKWebView 加载 Muse 手机版公开链接（与手机版同一套代码）
+// 手机版更新后需在 Muse 点 Sync updates，APP 打开即最新，不用重新打包。
+let kHomeURL = URL(string: "https://muse.ai/s/zhuan-zhai-yi-jia-jian-kong-gong-ju-dv7bxgo1xzmlh/i4ktQ5YO7sk8rA_61GvFuVGBkpCgPfbB7pxH0zHmNHA")!
 
 struct ContentView: View {
     var body: some View {
@@ -31,7 +31,7 @@ struct WebView: UIViewRepresentable {
         wv.scrollView.contentInsetAdjustmentBehavior = .never
         wv.isOpaque = false
         wv.backgroundColor = UIColor(red: 0.04, green: 0.05, blue: 0.12, alpha: 1)
-        wv.customUserAgent = (wv.value(forKey: "userAgent") as? String ?? "") + " BingeQuantApp/1.0"
+        wv.customUserAgent = (wv.value(forKey: "userAgent") as? String ?? "") + " BingeQuantApp/1.1"
         var req = URLRequest(url: url)
         req.cachePolicy = .reloadRevalidatingCacheData
         wv.load(req)
